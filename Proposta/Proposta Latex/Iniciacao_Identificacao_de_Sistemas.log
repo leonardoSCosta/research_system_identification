@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.18 (TeX Live 2017/Debian) (preloaded format=pdflatex 2019.1.17)  9 FEB 2019 16:50
+This is pdfTeX, Version 3.14159265-2.6-1.40.18 (TeX Live 2017/Debian) (preloaded format=pdflatex 2019.1.17)  20 APR 2019 12:40
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1911,21 +1911,21 @@ File: english.lbx 2017/12/19 v3.10 biblatex localization (PK/JW/AB)
 (./Iniciacao_Identificacao_de_Sistemas.aux)
 \openout1 = `Iniciacao_Identificacao_de_Sistemas.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Try loading font information for T1+ptm on input line 24.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 26.
+LaTeX Font Info:    ... okay on input line 26.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 26.
+LaTeX Font Info:    ... okay on input line 26.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 26.
+LaTeX Font Info:    ... okay on input line 26.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 26.
+LaTeX Font Info:    ... okay on input line 26.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 26.
+LaTeX Font Info:    ... okay on input line 26.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 26.
+LaTeX Font Info:    ... okay on input line 26.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 26.
+LaTeX Font Info:    ... okay on input line 26.
+LaTeX Font Info:    Try loading font information for T1+ptm on input line 26.
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/t1ptm.fd
 File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
@@ -1975,7 +1975,7 @@ Package: lscape 2000/10/22 v3.01 Landscape Pages (DPC)
 )
 Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
 )
-Package hyperref Info: Link coloring OFF on input line 24.
+Package hyperref Info: Link coloring OFF on input line 26.
 
 (/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
 Package: nameref 2016/05/21 v2.44 Cross-referencing by name of section
@@ -1987,10 +1987,10 @@ Package: gettitlestring 2016/05/16 v1.5 Cleanup title references (HO)
 )
 Redoing nameref's sectioning
 Redoing nameref's label
-LaTeX Info: Redefining \nameref on input line 24.
-LaTeX Info: Redefining \ref on input line 24.
-LaTeX Info: Redefining \pageref on input line 24.
-LaTeX Info: Redefining \nameref on input line 24.
+LaTeX Info: Redefining \nameref on input line 26.
+LaTeX Info: Redefining \ref on input line 26.
+LaTeX Info: Redefining \pageref on input line 26.
+LaTeX Info: Redefining \nameref on input line 26.
 (./Iniciacao_Identificacao_de_Sistemas.out)
 (./Iniciacao_Identificacao_de_Sistemas.out)
 \@outlinefile=\write21
@@ -2012,18 +2012,18 @@ Package biblatex Info: ... file 'Iniciacao_Identificacao_de_Sistemas.bbl' found
 .
 
 (./Iniciacao_Identificacao_de_Sistemas.bbl)
-Package biblatex Info: Reference section=0 on input line 24.
-Package biblatex Info: Reference segment=0 on input line 24.
+Package biblatex Info: Reference section=0 on input line 26.
+Package biblatex Info: Reference segment=0 on input line 26.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 LaTeX Font Info:    Font shape `T1/ptm/bx/n' in size <12> not available
-(Font)              Font shape `T1/ptm/b/n' tried instead on input line 26.
+(Font)              Font shape `T1/ptm/b/n' tried instead on input line 28.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 26.
+(babel)             in language  on input line 28.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 26.
+(babel)             in language  on input line 28.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
  [1
@@ -2032,43 +2032,43 @@ Package babel Info: Redefining portuges shorthand "|
 _de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-LaTeX Font Info:    Try loading font information for OT1+lmr on input line 28.
+LaTeX Font Info:    Try loading font information for OT1+lmr on input line 30.
 
 (/usr/share/texmf/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
-LaTeX Font Info:    Try loading font information for OML+lmm on input line 28.
+LaTeX Font Info:    Try loading font information for OML+lmm on input line 30.
 
 (/usr/share/texmf/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
-LaTeX Font Info:    Try loading font information for OMS+lmsy on input line 28.
+LaTeX Font Info:    Try loading font information for OMS+lmsy on input line 30.
 
 
 (/usr/share/texmf/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
-LaTeX Font Info:    Try loading font information for OMX+lmex on input line 28.
+LaTeX Font Info:    Try loading font information for OMX+lmex on input line 30.
 
 
 (/usr/share/texmf/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 28.
+(Font)              <12> on input line 30.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 28.
+(Font)              <8> on input line 30.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 28.
+(Font)              <6> on input line 30.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 28.
+(babel)             in language  on input line 30.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 28.
+(babel)             in language  on input line 30.
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.28 \end{folhaderosto}
+l.30 \end{folhaderosto}
                        
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
@@ -2078,9 +2078,9 @@ l.28 \end{folhaderosto}
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 33.
+(babel)             in language  on input line 35.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 33.
+(babel)             in language  on input line 35.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
  [2
@@ -2101,9 +2101,9 @@ LaTeX Font Info:    Font shape `OMS/ptm/m/n' in size <12> not available
 (Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 9.
 )
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 35.
+(babel)             in language  on input line 37.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 35.
+(babel)             in language  on input line 37.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
  [3
@@ -2119,9 +2119,9 @@ LaTeX Font Info:    Font shape `T1/ptm/bx/it' in size <12> not available
 (Font)              Font shape `T1/ptm/b/it' tried instead on input line 33.
 )
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 38.
+(babel)             in language  on input line 40.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 38.
+(babel)             in language  on input line 40.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
  [4
@@ -2132,19 +2132,19 @@ Package babel Info: Redefining portuges shorthand "|
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 40.
+(babel)             in language  on input line 42.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 45.
+(Font)              <10> on input line 47.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 45.
+(Font)              <7> on input line 47.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 45.
+(Font)              <5> on input line 47.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 47.
+(babel)             in language  on input line 49.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2182,11 +2182,11 @@ Package babel Info: Redefining portuges shorthand "|
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 51.
+(babel)             in language  on input line 53.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 54.
+(babel)             in language  on input line 56.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 54.
+(babel)             in language  on input line 56.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
  [5
@@ -2217,16 +2217,16 @@ Package babel Info: Redefining portuges shorthand "|
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 59.
+(babel)             in language  on input line 61.
 <./Imagens/robo.png, id=176, 101.835pt x 124.173pt>
 File: ./Imagens/robo.png Graphic file (type png)
 <use ./Imagens/robo.png>
-Package pdftex.def Info: ./Imagens/robo.png  used on input line 66.
+Package pdftex.def Info: ./Imagens/robo.png  used on input line 68.
 (pdftex.def)             Requested size: 136.50139pt x 166.45346pt.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 74.
+(babel)             in language  on input line 76.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 74.
+(babel)             in language  on input line 76.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
  [6 <./Imagens/robo.png>]
@@ -2238,9 +2238,9 @@ Package babel Info: Redefining portuges shorthand "|
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 77.
+(babel)             in language  on input line 79.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 77.
+(babel)             in language  on input line 79.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
  [7]
@@ -2248,11 +2248,11 @@ Package babel Info: Redefining portuges shorthand "|
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 77.
-Package babel Info: Redefining portuges shorthand "|
 (babel)             in language  on input line 79.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 80.
+(babel)             in language  on input line 81.
+Package babel Info: Redefining portuges shorthand "|
+(babel)             in language  on input line 82.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2286,7 +2286,7 @@ Package babel Info: Redefining portuges shorthand "|
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 88.
+(babel)             in language  on input line 90.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2296,9 +2296,9 @@ Package babel Info: Redefining portuges shorthand "|
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 95.
+(babel)             in language  on input line 97.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 95.
+(babel)             in language  on input line 97.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
  [8
@@ -2352,13 +2352,13 @@ Package babel Info: Redefining portuges shorthand "|
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 102.
+(babel)             in language  on input line 104.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 109.
+(babel)             in language  on input line 111.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2366,7 +2366,7 @@ Package babel Info: Redefining portuges shorthand "|
 <./Imagens/PRBS.png, id=224, 403.5075pt x 143.78719pt>
 File: ./Imagens/PRBS.png Graphic file (type png)
 <use ./Imagens/PRBS.png>
-Package pdftex.def Info: ./Imagens/PRBS.png  used on input line 134.
+Package pdftex.def Info: ./Imagens/PRBS.png  used on input line 136.
 (pdftex.def)             Requested size: 182.00069pt x 64.85501pt.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
@@ -2379,7 +2379,7 @@ Package pdftex.def Info: ./Imagens/PRBS.png  used on input line 134.
 <./Imagens/PRBS_signal.png, id=227, 421.575pt x 316.18124pt>
 File: ./Imagens/PRBS_signal.png Graphic file (type png)
 <use ./Imagens/PRBS_signal.png>
-Package pdftex.def Info: ./Imagens/PRBS_signal.png  used on input line 141.
+Package pdftex.def Info: ./Imagens/PRBS_signal.png  used on input line 143.
 (pdftex.def)             Requested size: 182.00069pt x 136.50044pt.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
@@ -2394,9 +2394,9 @@ Package pdftex.def Info: ./Imagens/PRBS_signal.png  used on input line 141.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 148.
+(babel)             in language  on input line 150.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 148.
+(babel)             in language  on input line 150.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
  [9]
@@ -2412,7 +2412,7 @@ Package babel Info: Redefining portuges shorthand "|
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 149.
+(babel)             in language  on input line 151.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2432,7 +2432,7 @@ Package babel Info: Redefining portuges shorthand "|
 <./Imagens/GBN_signal.PNG, id=246, 348.55219pt x 253.69781pt>
 File: ./Imagens/GBN_signal.PNG Graphic file (type png)
 <use ./Imagens/GBN_signal.PNG>
-Package pdftex.def Info: ./Imagens/GBN_signal.PNG  used on input line 156.
+Package pdftex.def Info: ./Imagens/GBN_signal.PNG  used on input line 158.
 (pdftex.def)             Requested size: 227.5pt x 165.5868pt.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
@@ -2443,11 +2443,11 @@ Package pdftex.def Info: ./Imagens/GBN_signal.PNG  used on input line 156.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 163.
+(babel)             in language  on input line 165.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 166.
+(babel)             in language  on input line 168.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 166.
+(babel)             in language  on input line 168.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
  [10 <./Imagens/PRBS.png> <./Imagens/PRBS_signal.png (PNG copy)> <./Imagens/GBN
@@ -2460,7 +2460,7 @@ _signal.PNG>]
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 167.
+(babel)             in language  on input line 169.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2482,7 +2482,7 @@ Package babel Info: Redefining portuges shorthand "|
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 182.
+(babel)             in language  on input line 184.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2492,9 +2492,9 @@ Package babel Info: Redefining portuges shorthand "|
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 189.
+(babel)             in language  on input line 191.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 189.
+(babel)             in language  on input line 191.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
  [11]
@@ -2518,7 +2518,7 @@ Package babel Info: Redefining portuges shorthand "|
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 224.
+(babel)             in language  on input line 226.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2536,11 +2536,11 @@ Package babel Info: Redefining portuges shorthand "|
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 237.
+(babel)             in language  on input line 239.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 241.
+(babel)             in language  on input line 243.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 241.
+(babel)             in language  on input line 243.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
  [12]
@@ -2568,7 +2568,7 @@ Package babel Info: Redefining portuges shorthand "|
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 250.
+(babel)             in language  on input line 252.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2586,7 +2586,7 @@ Package babel Info: Redefining portuges shorthand "|
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 263.
+(babel)             in language  on input line 265.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2600,9 +2600,9 @@ Package babel Info: Redefining portuges shorthand "|
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 273.
+(babel)             in language  on input line 275.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 273.
+(babel)             in language  on input line 275.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
  [13]
@@ -2638,9 +2638,9 @@ Package babel Info: Redefining portuges shorthand "|
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 276.
+(babel)             in language  on input line 278.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 276.
+(babel)             in language  on input line 278.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
  [14]
@@ -2648,7 +2648,7 @@ Package babel Info: Redefining portuges shorthand "|
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 276.
+(babel)             in language  on input line 278.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2659,18 +2659,18 @@ Package babel Info: Redefining portuges shorthand "|
 
 
 
-LaTeX Warning: Command \^ invalid in math mode on input line 283.
+LaTeX Warning: Command \^ invalid in math mode on input line 285.
 
 
-LaTeX Warning: Command \^ invalid in math mode on input line 288.
+LaTeX Warning: Command \^ invalid in math mode on input line 290.
 
 
-LaTeX Warning: Command \^ invalid in math mode on input line 292.
+LaTeX Warning: Command \^ invalid in math mode on input line 294.
 
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 296.
+(babel)             in language  on input line 298.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 296.
+(babel)             in language  on input line 298.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 [15
@@ -2683,25 +2683,19 @@ Package babel Info: Redefining portuges shorthand "|
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 296.
-<./Imagens/cronograma.png, id=352, 925.4575pt x 341.275pt>
+(babel)             in language  on input line 298.
+<./Imagens/cronograma.png, id=352, 919.435pt x 335.2525pt>
 File: ./Imagens/cronograma.png Graphic file (type png)
 <use ./Imagens/cronograma.png>
-Package pdftex.def Info: ./Imagens/cronograma.png  used on input line 300.
-(pdftex.def)             Requested size: 455.0pt x 167.7886pt.
-
-Overfull \hbox (10.58252pt too wide) in paragraph at lines 309--310
-\T1/ptm/m/n/12 fi-ca-ção es-co-lhi-dos e tam-bém re-a-li-zar as pri-mei-ras es-
-ti-ma-ções de pa-râ-me-tros uti-li-zado o MatLab[]. 
- []
-
+Package pdftex.def Info: ./Imagens/cronograma.png  used on input line 302.
+(pdftex.def)             Requested size: 455.0pt x 165.90701pt.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 315.
+(babel)             in language  on input line 318.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 315.
+(babel)             in language  on input line 318.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-[16
+ [16
 
  <./Imagens/cronograma.png>] (./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2711,12 +2705,12 @@ Package babel Info: Redefining portuges shorthand "|
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 315.
+(babel)             in language  on input line 318.
 
 ! Undefined control sequence.
 <argument> Disserta{\c {c}}{\~{a}}o (Mestrado)\x 
                                                  {0097}Universidade Federal ...
-l.316 
+l.319 
       
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2725,9 +2719,9 @@ spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 317.
+(babel)             in language  on input line 320.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 317.
+(babel)             in language  on input line 320.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 [17
@@ -2746,8 +2740,8 @@ Package babel Info: Redefining portuges shorthand "|
 \tf@toc=\write23
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.toc'.
 
-Package atveryend Info: Empty hook `BeforeClearDocument' on input line 317.
-Package atveryend Info: Empty hook `AfterLastShipout' on input line 317.
+Package atveryend Info: Empty hook `BeforeClearDocument' on input line 320.
+Package atveryend Info: Empty hook `AfterLastShipout' on input line 320.
 
 (./Iniciacao_Identificacao_de_Sistemas.aux
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2975,8 +2969,8 @@ Package atveryend Info: Empty hook `AfterLastShipout' on input line 317.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 )
-Package atveryend Info: Executing hook `AtVeryEndDocument' on input line 317.
-Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 317.
+Package atveryend Info: Executing hook `AtVeryEndDocument' on input line 320.
+Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 320.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.out'.
 
 Package rerunfilecheck Info: File `Iniciacao_Identificacao_de_Sistemas.out' has
@@ -3018,7 +3012,7 @@ ype1/public/lm/lmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/u
 tmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive
 /texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on Iniciacao_Identificacao_de_Sistemas.pdf (18 pages, 483982 byt
+Output written on Iniciacao_Identificacao_de_Sistemas.pdf (18 pages, 483633 byt
 es).
 PDF statistics:
  429 PDF objects out of 1000 (max. 8388607)
