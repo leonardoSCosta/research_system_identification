@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.18 (TeX Live 2017/Debian) (preloaded format=pdflatex 2019.1.17)  20 APR 2019 13:36
+This is pdfTeX, Version 3.14159265-2.6-1.40.18 (TeX Live 2017/Debian) (preloaded format=pdflatex 2018.10.16)  22 APR 2019 19:47
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2720,14 +2720,33 @@ File: ./Imagens/cronograma.png Graphic file (type png)
 Package pdftex.def Info: ./Imagens/cronograma.png  used on input line 341.
 (pdftex.def)             Requested size: 455.0pt x 165.90701pt.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 359.
+(babel)             in language  on input line 357.
 Package babel Info: Redefining portuges shorthand "|
-(babel)             in language  on input line 359.
+(babel)             in language  on input line 357.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
  [17
 
  <./Imagens/cronograma.png>] (./Iniciacao_Identificacao_de_Sistemas.mw)
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+Package babel Info: Redefining portuges shorthand "|
+(babel)             in language  on input line 357.
+Package babel Info: Redefining portuges shorthand "|
+(babel)             in language  on input line 359.
+Package babel Info: Redefining portuges shorthand "|
+(babel)             in language  on input line 359.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+ [18
+
+
+]
+(./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2992,14 +3011,37 @@ Package atveryend Info: Empty hook `AfterLastShipout' on input line 359.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
 )
 Package atveryend Info: Executing hook `AtVeryEndDocument' on input line 359.
 Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 359.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.out'.
 
-Package rerunfilecheck Info: File `Iniciacao_Identificacao_de_Sistemas.out' has
- not changed.
-(rerunfilecheck)             Checksum: 16CD352AACC807A8807B80277E7DFB61;1564.
+
+
+Package rerunfilecheck Warning: File `Iniciacao_Identificacao_de_Sistemas.out' 
+has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `Iniciacao_Identificacao_de_Sistemas
+.out':
+(rerunfilecheck)             Before: 16CD352AACC807A8807B80277E7DFB61;1564
+(rerunfilecheck)             After:  6A3094CC17BE1FC596C51194B2AB1529;1617.
+
+LaTeX Warning: There were undefined references.
+
+
+Package biblatex Warning: Please rerun LaTeX.
+(biblatex)                Page breaks have changed.
+
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -3016,67 +3058,31 @@ un.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 31758 strings out of 492982
- 554213 string characters out of 6134896
- 1304684 words of memory out of 5000000
- 34817 multiletter control sequences out of 15000+600000
+ 31778 strings out of 492982
+ 554961 string characters out of 6134895
+ 1304685 words of memory out of 5000000
+ 34833 multiletter control sequences out of 15000+600000
  578578 words of font info for 63 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  61i,13n,81p,10389b,2293s stack positions out of 5000i,500n,10000p,200000b,80000s
-pdfTeX warning (dest): name{cite.0@mcleod1977improved} has been referenced bu
-t does not exist, replaced by a fixed one
-
-pdfTeX warning (dest): name{cite.0@hipel1977advances} has been referenced but d
-oes not exist, replaced by a fixed one
-
-pdfTeX warning (dest): name{cite.0@tulleken1990generalized} has been referenced
- but does not exist, replaced by a fixed one
-
-pdfTeX warning (dest): name{cite.0@orenstein2013procedimento} has been referenc
-ed but does not exist, replaced by a fixed one
-
-pdfTeX warning (dest): name{cite.0@haber1985nonlinearity} has been referenced b
-ut does not exist, replaced by a fixed one
-
-pdfTeX warning (dest): name{cite.0@hosseini2011comparison} has been referenced 
-but does not exist, replaced by a fixed one
-
-pdfTeX warning (dest): name{cite.0@sriniwas1995nonlinear} has been referenced b
-ut does not exist, replaced by a fixed one
-
-pdfTeX warning (dest): name{cite.0@ljung1987system} has been referenced but doe
-s not exist, replaced by a fixed one
-
-pdfTeX warning (dest): name{cite.0@raimundo2013simulaccao} has been referenced 
-but does not exist, replaced by a fixed one
-
-pdfTeX warning (dest): name{cite.0@ogata2002modern} has been referenced but doe
-s not exist, replaced by a fixed one
-
-pdfTeX warning (dest): name{cite.0@aguirre2004introduccao} has been referenced 
-but does not exist, replaced by a fixed one
-
-pdfTeX warning (dest): name{cite.0@ljung1998system} has been referenced but doe
-s not exist, replaced by a fixed one
-
-{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc}{/usr/share/texmf/fonts/enc/
-dvips/lm/lm-mathsy.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr
-/share/texmf/fonts/enc/dvips/lm/lm-rm.enc}{/usr/share/texlive/texmf-dist/fonts/
-enc/dvips/base/8r.enc}</usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
-s/cm/cmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmex10.pfb></usr/share/
-texmf/fonts/type1/public/lm/lmmi12.pfb></usr/share/texmf/fonts/type1/public/lm/
-lmmi6.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi8.pfb></usr/share/texmf/f
-onts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb
-></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/typ
-e1/public/lm/lmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utm
-b8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/
-share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/t
-exmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on Iniciacao_Identificacao_de_Sistemas.pdf (18 pages, 626557 byt
+{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc}{/usr/share/texmf/fonts/en
+c/dvips/lm/lm-mathsy.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/u
+sr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc}{/usr/share/texlive/texmf-dist/font
+s/enc/dvips/base/8r.enc}</usr/share/texlive/texmf-dist/fonts/type1/public/amsfo
+nts/cm/cmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmex10.pfb></usr/shar
+e/texmf/fonts/type1/public/lm/lmmi12.pfb></usr/share/texmf/fonts/type1/public/l
+m/lmmi6.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi8.pfb></usr/share/texmf
+/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.p
+fb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/t
+ype1/public/lm/lmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/u
+tmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></us
+r/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive
+/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on Iniciacao_Identificacao_de_Sistemas.pdf (19 pages, 629914 byt
 es).
 PDF statistics:
- 439 PDF objects out of 1000 (max. 8388607)
- 390 compressed objects within 4 object streams
- 71 named destinations out of 1000 (max. 500000)
+ 447 PDF objects out of 1000 (max. 8388607)
+ 397 compressed objects within 4 object streams
+ 73 named destinations out of 1000 (max. 500000)
  206 words of extra memory for PDF output out of 10000 (max. 10000000)
 

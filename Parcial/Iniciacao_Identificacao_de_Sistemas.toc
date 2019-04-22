@@ -41,3 +41,5 @@
 \contentsline {chapter}{\numberline {3}Metodologia}{16}{chapter.3}
 \defcounter {refsection}{0}\relax
 \contentsline {chapter}{\numberline {4}Cronograma}{17}{chapter.4}
+\defcounter {refsection}{0}\relax
+\contentsline {chapter}{\bfseries \hspace {4em}REFER\^ENCIAS}{18}{section*.11}
