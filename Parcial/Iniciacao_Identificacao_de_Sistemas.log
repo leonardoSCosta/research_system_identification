@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.18 (TeX Live 2017/Debian) (preloaded format=pdflatex 2018.10.16)  22 APR 2019 19:47
+This is pdfTeX, Version 3.14159265-2.6-1.40.18 (TeX Live 2017/Debian) (preloaded format=pdflatex 2019.1.17)  11 MAY 2019 18:53
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2218,7 +2218,7 @@ Package babel Info: Redefining portuges shorthand "|
 
 Package babel Info: Redefining portuges shorthand "|
 (babel)             in language  on input line 61.
-<./Imagens/robo.png, id=178, 101.835pt x 124.173pt>
+<./Imagens/robo.png, id=183, 101.835pt x 124.173pt>
 File: ./Imagens/robo.png Graphic file (type png)
 <use ./Imagens/robo.png>
 Package pdftex.def Info: ./Imagens/robo.png  used on input line 68.
@@ -2351,12 +2351,12 @@ Package babel Info: Redefining portuges shorthand "|
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-<./Imagens/Vx.png, id=222, 753.5653pt x 444.15938pt>
+<./Imagens/Vx.png, id=227, 753.5653pt x 444.15938pt>
 File: ./Imagens/Vx.png Graphic file (type png)
 <use ./Imagens/Vx.png>
 Package pdftex.def Info: ./Imagens/Vx.png  used on input line 107.
 (pdftex.def)             Requested size: 455.0pt x 268.17845pt.
-<./Imagens/Vy.png, id=223, 645.91313pt x 364.36125pt>
+<./Imagens/Vy.png, id=228, 645.91313pt x 364.36125pt>
 File: ./Imagens/Vy.png Graphic file (type png)
 <use ./Imagens/Vy.png>
 Package pdftex.def Info: ./Imagens/Vy.png  used on input line 115.
@@ -2371,12 +2371,12 @@ Package babel Info: Redefining portuges shorthand "|
 (./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-<./Imagens/DFT_Vx.png, id=235, 421.575pt x 316.18124pt>
+<./Imagens/DFT_Vx.png, id=240, 421.575pt x 316.18124pt>
 File: ./Imagens/DFT_Vx.png Graphic file (type png)
 <use ./Imagens/DFT_Vx.png>
 Package pdftex.def Info: ./Imagens/DFT_Vx.png  used on input line 130.
 (pdftex.def)             Requested size: 227.5pt x 170.62918pt.
-<./Imagens/DFT_Vy.png, id=236, 421.575pt x 316.18124pt>
+<./Imagens/DFT_Vy.png, id=241, 421.575pt x 316.18124pt>
 File: ./Imagens/DFT_Vy.png Graphic file (type png)
 <use ./Imagens/DFT_Vy.png>
 Package pdftex.def Info: ./Imagens/DFT_Vy.png  used on input line 137.
@@ -2404,7 +2404,7 @@ Package babel Info: Redefining portuges shorthand "|
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-<./Imagens/PRBS.png, id=247, 403.5075pt x 143.78719pt>
+<./Imagens/PRBS.png, id=252, 403.5075pt x 143.78719pt>
 File: ./Imagens/PRBS.png Graphic file (type png)
 <use ./Imagens/PRBS.png>
 Package pdftex.def Info: ./Imagens/PRBS.png  used on input line 175.
@@ -2417,7 +2417,7 @@ Package pdftex.def Info: ./Imagens/PRBS.png  used on input line 175.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-<./Imagens/PRBS_signal.png, id=250, 421.575pt x 316.18124pt>
+<./Imagens/PRBS_signal.png, id=255, 421.575pt x 316.18124pt>
 File: ./Imagens/PRBS_signal.png Graphic file (type png)
 <use ./Imagens/PRBS_signal.png>
 Package pdftex.def Info: ./Imagens/PRBS_signal.png  used on input line 182.
@@ -2470,7 +2470,7 @@ Package babel Info: Redefining portuges shorthand "|
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-<./Imagens/GBN_signal.PNG, id=264, 348.55219pt x 253.69781pt>
+<./Imagens/GBN_signal.PNG, id=269, 348.55219pt x 253.69781pt>
 File: ./Imagens/GBN_signal.PNG Graphic file (type png)
 <use ./Imagens/GBN_signal.PNG>
 Package pdftex.def Info: ./Imagens/GBN_signal.PNG  used on input line 197.
@@ -2714,7 +2714,7 @@ Package babel Info: Redefining portuges shorthand "|
 
 Package babel Info: Redefining portuges shorthand "|
 (babel)             in language  on input line 337.
-<./Imagens/cronograma.png, id=366, 919.435pt x 335.2525pt>
+<./Imagens/cronograma.png, id=371, 919.435pt x 335.2525pt>
 File: ./Imagens/cronograma.png Graphic file (type png)
 <use ./Imagens/cronograma.png>
 Package pdftex.def Info: ./Imagens/cronograma.png  used on input line 341.
@@ -3024,24 +3024,9 @@ Package atveryend Info: Executing hook `AtVeryEndDocument' on input line 359.
 Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 359.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.out'.
 
-
-
-Package rerunfilecheck Warning: File `Iniciacao_Identificacao_de_Sistemas.out' 
-has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `Iniciacao_Identificacao_de_Sistemas
-.out':
-(rerunfilecheck)             Before: 16CD352AACC807A8807B80277E7DFB61;1564
-(rerunfilecheck)             After:  6A3094CC17BE1FC596C51194B2AB1529;1617.
-
-LaTeX Warning: There were undefined references.
-
-
-Package biblatex Warning: Please rerun LaTeX.
-(biblatex)                Page breaks have changed.
-
+Package rerunfilecheck Info: File `Iniciacao_Identificacao_de_Sistemas.out' has
+ not changed.
+(rerunfilecheck)             Checksum: 6A3094CC17BE1FC596C51194B2AB1529;1617.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -3058,10 +3043,10 @@ un.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 31778 strings out of 492982
- 554961 string characters out of 6134895
- 1304685 words of memory out of 5000000
- 34833 multiletter control sequences out of 15000+600000
+ 31791 strings out of 492982
+ 555106 string characters out of 6134896
+ 1305068 words of memory out of 5000000
+ 34846 multiletter control sequences out of 15000+600000
  578578 words of font info for 63 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  61i,13n,81p,10389b,2293s stack positions out of 5000i,500n,10000p,200000b,80000s
@@ -3078,11 +3063,11 @@ ype1/public/lm/lmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/u
 tmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive
 /texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on Iniciacao_Identificacao_de_Sistemas.pdf (19 pages, 629914 byt
+Output written on Iniciacao_Identificacao_de_Sistemas.pdf (19 pages, 630217 byt
 es).
 PDF statistics:
- 447 PDF objects out of 1000 (max. 8388607)
- 397 compressed objects within 4 object streams
+ 452 PDF objects out of 1000 (max. 8388607)
+ 401 compressed objects within 5 object streams
  73 named destinations out of 1000 (max. 500000)
- 206 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 214 words of extra memory for PDF output out of 10000 (max. 10000000)
 
