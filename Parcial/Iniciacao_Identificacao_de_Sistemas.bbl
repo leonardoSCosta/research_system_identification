@@ -1,5 +1,5 @@
 % $ biblatex auxiliary file $
-% $ biblatex bbl format version 2.9 $
+% $ biblatex bbl format version 3.0 $
 % Do not modify the above lines!
 %
 % This is an auxiliary file used by the 'biblatex' package.
@@ -21,7 +21,7 @@
   \datalist[entry]{nty/global//global/global}
     \entry{aguirre2004introduccao}{book}{}
       \name{author}{1}{}{%
-        {{uniquename=0,uniquepart=base,hash=9f24d0738508720f09cc646d926f4b34}{%
+        {{uniquename=0,uniquepart=base,hash=b4d42ff9392c11077504dd91ed907df0}{%
            family={Aguirre},
            familyi={A\bibinitperiod},
            given={Luis\bibnamedelima Antonio},
@@ -31,12 +31,12 @@
       \list{publisher}{1}{%
         {Editora UFMG}%
       }
-      \strng{namehash}{9f24d0738508720f09cc646d926f4b34}
-      \strng{fullhash}{9f24d0738508720f09cc646d926f4b34}
-      \strng{bibnamehash}{9f24d0738508720f09cc646d926f4b34}
-      \strng{authorbibnamehash}{9f24d0738508720f09cc646d926f4b34}
-      \strng{authornamehash}{9f24d0738508720f09cc646d926f4b34}
-      \strng{authorfullhash}{9f24d0738508720f09cc646d926f4b34}
+      \strng{namehash}{b4d42ff9392c11077504dd91ed907df0}
+      \strng{fullhash}{b4d42ff9392c11077504dd91ed907df0}
+      \strng{bibnamehash}{b4d42ff9392c11077504dd91ed907df0}
+      \strng{authorbibnamehash}{b4d42ff9392c11077504dd91ed907df0}
+      \strng{authornamehash}{b4d42ff9392c11077504dd91ed907df0}
+      \strng{authorfullhash}{b4d42ff9392c11077504dd91ed907df0}
       \field{sortinit}{A}
       \field{sortinithash}{d77c7cdd82ff690d4c3ef13216f92f0b}
       \field{extradatescope}{labelyear}
@@ -45,6 +45,7 @@
       \field{labeltitlesource}{title}
       \field{title}{Introdu{\c{c}}{\~{a}}o {\`{a}} identifica{\c{c}}{\~{a}}o de sistemas--T{\'{e}}cnicas lineares e n{\~{a}}o-lineares aplicadas a sistemas reais}
       \field{year}{2004}
+      \true{nocite}
     \endentry
     \entry{haber1985nonlinearity}{article}{}
       \name{author}{1}{}{%
@@ -75,24 +76,25 @@
       \field{title}{Nonlinearity tests for dynamic processes}
       \field{volume}{18}
       \field{year}{1985}
+      \true{nocite}
       \field{pages}{409\bibrangedash 414}
       \range{pages}{6}
     \endentry
     \entry{hipel1977advances}{article}{}
       \name{author}{3}{}{%
-        {{uniquename=0,uniquepart=base,hash=0a80224e3d6b51d5b33cfec0381090ae}{%
+        {{uniquename=0,uniquepart=base,hash=acad284308a93132a1d890345a96d5f3}{%
            family={Hipel},
            familyi={H\bibinitperiod},
            given={Keith\bibnamedelima William},
            giveni={K\bibinitperiod\bibinitdelim W\bibinitperiod},
            givenun=0}}%
-        {{uniquename=0,uniquepart=base,hash=cbbeb24a56e4a67aebf9809842bd0b5f}{%
+        {{uniquename=0,uniquepart=base,hash=63d0f75b6d4cbd44262bc15dee15724f}{%
            family={McLeod},
            familyi={M\bibinitperiod},
            given={Angus\bibnamedelima Ian},
            giveni={A\bibinitperiod\bibinitdelim I\bibinitperiod},
            givenun=0}}%
-        {{uniquename=0,uniquepart=base,hash=46f844cb43a041333f86af772b78217d}{%
+        {{uniquename=0,uniquepart=base,hash=a2f0f492d9a2042e64faf11741341e6b}{%
            family={Lennox},
            familyi={L\bibinitperiod},
            given={William\bibnamedelima C},
@@ -102,12 +104,12 @@
       \list{publisher}{1}{%
         {Wiley Online Library}%
       }
-      \strng{namehash}{6a3d10aa6ffd0e5d6b04f0d4b93c19e5}
-      \strng{fullhash}{6a3d10aa6ffd0e5d6b04f0d4b93c19e5}
-      \strng{bibnamehash}{6a3d10aa6ffd0e5d6b04f0d4b93c19e5}
-      \strng{authorbibnamehash}{6a3d10aa6ffd0e5d6b04f0d4b93c19e5}
-      \strng{authornamehash}{6a3d10aa6ffd0e5d6b04f0d4b93c19e5}
-      \strng{authorfullhash}{6a3d10aa6ffd0e5d6b04f0d4b93c19e5}
+      \strng{namehash}{c466c0e02863fec3db905690682ac87e}
+      \strng{fullhash}{c466c0e02863fec3db905690682ac87e}
+      \strng{bibnamehash}{c466c0e02863fec3db905690682ac87e}
+      \strng{authorbibnamehash}{c466c0e02863fec3db905690682ac87e}
+      \strng{authornamehash}{c466c0e02863fec3db905690682ac87e}
+      \strng{authorfullhash}{c466c0e02863fec3db905690682ac87e}
       \field{sortinit}{H}
       \field{sortinithash}{5f15a7bc777ad49ff15aa4d2831b1681}
       \field{extradatescope}{labelyear}
@@ -119,18 +121,19 @@
       \field{title}{Advances in Box-Jenkins modeling: 1. Model construction}
       \field{volume}{13}
       \field{year}{1977}
+      \true{nocite}
       \field{pages}{567\bibrangedash 575}
       \range{pages}{9}
     \endentry
     \entry{hosseini2011comparison}{article}{}
       \name{author}{3}{}{%
-        {{uniquename=0,uniquepart=base,hash=f2de03b7c2199f9c909c0475000a4b11}{%
+        {{uniquename=0,uniquepart=base,hash=4be3801bcdd46107ebf230490e632bf4}{%
            family={Hosseini},
            familyi={H\bibinitperiod},
            given={Seyed\bibnamedelima M},
            giveni={S\bibinitperiod\bibinitdelim M\bibinitperiod},
            givenun=0}}%
-        {{uniquename=0,uniquepart=base,hash=2ba84b9a18008ddc36803542ffe122b8}{%
+        {{uniquename=0,uniquepart=base,hash=a9a86ebeca0cd008a601339e86e19fae}{%
            family={Johansen},
            familyi={J\bibinitperiod},
            given={Tor\bibnamedelima A},
@@ -143,12 +146,12 @@
            giveni={A\bibinitperiod},
            givenun=0}}%
       }
-      \strng{namehash}{533c2a79aec95c2efcdc759280e50bdf}
-      \strng{fullhash}{533c2a79aec95c2efcdc759280e50bdf}
-      \strng{bibnamehash}{533c2a79aec95c2efcdc759280e50bdf}
-      \strng{authorbibnamehash}{533c2a79aec95c2efcdc759280e50bdf}
-      \strng{authornamehash}{533c2a79aec95c2efcdc759280e50bdf}
-      \strng{authorfullhash}{533c2a79aec95c2efcdc759280e50bdf}
+      \strng{namehash}{1dc0832aaffb4ed66f35675c63d804dd}
+      \strng{fullhash}{1dc0832aaffb4ed66f35675c63d804dd}
+      \strng{bibnamehash}{1dc0832aaffb4ed66f35675c63d804dd}
+      \strng{authorbibnamehash}{1dc0832aaffb4ed66f35675c63d804dd}
+      \strng{authornamehash}{1dc0832aaffb4ed66f35675c63d804dd}
+      \strng{authorfullhash}{1dc0832aaffb4ed66f35675c63d804dd}
       \field{sortinit}{H}
       \field{sortinithash}{5f15a7bc777ad49ff15aa4d2831b1681}
       \field{extradatescope}{labelyear}
@@ -157,6 +160,7 @@
       \field{labeltitlesource}{title}
       \field{title}{Comparison of nonlinearity measures based on time series analysis for nonlinearity detection}
       \field{year}{2011}
+      \true{nocite}
     \endentry
     \entry{ljung1998system}{incollection}{}
       \name{author}{1}{}{%
@@ -176,6 +180,7 @@
       \strng{authorbibnamehash}{f7cffd38dd9d98d3fd91ec52f00c4c77}
       \strng{authornamehash}{f7cffd38dd9d98d3fd91ec52f00c4c77}
       \strng{authorfullhash}{f7cffd38dd9d98d3fd91ec52f00c4c77}
+      \field{extraname}{1}
       \field{sortinit}{L}
       \field{sortinithash}{2c7981aaabc885868aba60f0c09ee20f}
       \field{extradatescope}{labelyear}
@@ -185,6 +190,7 @@
       \field{booktitle}{Signal analysis and prediction}
       \field{title}{System identification}
       \field{year}{1998}
+      \true{nocite}
       \field{pages}{163\bibrangedash 173}
       \range{pages}{11}
     \endentry
@@ -206,6 +212,7 @@
       \strng{authorbibnamehash}{f7cffd38dd9d98d3fd91ec52f00c4c77}
       \strng{authornamehash}{f7cffd38dd9d98d3fd91ec52f00c4c77}
       \strng{authorfullhash}{f7cffd38dd9d98d3fd91ec52f00c4c77}
+      \field{extraname}{2}
       \field{sortinit}{L}
       \field{sortinithash}{2c7981aaabc885868aba60f0c09ee20f}
       \field{extradatescope}{labelyear}
@@ -214,6 +221,7 @@
       \field{labeltitlesource}{title}
       \field{title}{System identification: theory for the user}
       \field{year}{1987}
+      \true{nocite}
     \endentry
     \entry{mcleod1977improved}{article}{}
       \name{author}{1}{}{%
@@ -244,6 +252,7 @@
       \field{title}{Improved Box--Jenkins estimators}
       \field{volume}{64}
       \field{year}{1977}
+      \true{nocite}
       \field{pages}{531\bibrangedash 534}
       \range{pages}{4}
     \endentry
@@ -280,10 +289,11 @@
       \field{title}{Modern control engineering}
       \field{volume}{4}
       \field{year}{2002}
+      \true{nocite}
     \endentry
     \entry{orenstein2013procedimento}{thesis}{}
       \name{author}{1}{}{%
-        {{uniquename=0,uniquepart=base,hash=513cc45c5ebf4178dc58087b23b7a4a1}{%
+        {{uniquename=0,uniquepart=base,hash=d2e0bc87108721671fff3176e583431c}{%
            family={Orenstein},
            familyi={O\bibinitperiod},
            given={Leonardo\bibnamedelima Poubel},
@@ -293,12 +303,12 @@
       \list{institution}{1}{%
         {Disserta{\c{c}}{\~{a}}o (Mestrado)Universidade Federal do Rio de Janeiro-UFRJ}%
       }
-      \strng{namehash}{513cc45c5ebf4178dc58087b23b7a4a1}
-      \strng{fullhash}{513cc45c5ebf4178dc58087b23b7a4a1}
-      \strng{bibnamehash}{513cc45c5ebf4178dc58087b23b7a4a1}
-      \strng{authorbibnamehash}{513cc45c5ebf4178dc58087b23b7a4a1}
-      \strng{authornamehash}{513cc45c5ebf4178dc58087b23b7a4a1}
-      \strng{authorfullhash}{513cc45c5ebf4178dc58087b23b7a4a1}
+      \strng{namehash}{d2e0bc87108721671fff3176e583431c}
+      \strng{fullhash}{d2e0bc87108721671fff3176e583431c}
+      \strng{bibnamehash}{d2e0bc87108721671fff3176e583431c}
+      \strng{authorbibnamehash}{d2e0bc87108721671fff3176e583431c}
+      \strng{authornamehash}{d2e0bc87108721671fff3176e583431c}
+      \strng{authorfullhash}{d2e0bc87108721671fff3176e583431c}
       \field{sortinit}{O}
       \field{sortinithash}{dad3efd0836470093a7b4a7bb756eb8c}
       \field{extradatescope}{labelyear}
@@ -309,22 +319,23 @@
       \field{title}{Procedimento para identifica{\c{c}}{\~{a}}o de sistemas din{\^{a}}micos em ambiente industrial}
       \field{type}{phdthesis}
       \field{year}{2013}
+      \true{nocite}
     \endentry
     \entry{raimundo2013simulaccao}{article}{}
       \name{author}{1}{}{%
-        {{uniquename=0,uniquepart=base,hash=9d007650460ddcef2d8fb9b7f3774564}{%
+        {{uniquename=0,uniquepart=base,hash=c0ed506547bcae2bda0f46a2c044677e}{%
            family={Raimundo},
            familyi={R\bibinitperiod},
            given={Augusto\bibnamedelimb dos\bibnamedelima Santos},
            giveni={A\bibinitperiod\bibinitdelim d\bibinitperiod\bibinitdelim S\bibinitperiod},
            givenun=0}}%
       }
-      \strng{namehash}{9d007650460ddcef2d8fb9b7f3774564}
-      \strng{fullhash}{9d007650460ddcef2d8fb9b7f3774564}
-      \strng{bibnamehash}{9d007650460ddcef2d8fb9b7f3774564}
-      \strng{authorbibnamehash}{9d007650460ddcef2d8fb9b7f3774564}
-      \strng{authornamehash}{9d007650460ddcef2d8fb9b7f3774564}
-      \strng{authorfullhash}{9d007650460ddcef2d8fb9b7f3774564}
+      \strng{namehash}{c0ed506547bcae2bda0f46a2c044677e}
+      \strng{fullhash}{c0ed506547bcae2bda0f46a2c044677e}
+      \strng{bibnamehash}{c0ed506547bcae2bda0f46a2c044677e}
+      \strng{authorbibnamehash}{c0ed506547bcae2bda0f46a2c044677e}
+      \strng{authornamehash}{c0ed506547bcae2bda0f46a2c044677e}
+      \strng{authorfullhash}{c0ed506547bcae2bda0f46a2c044677e}
       \field{sortinit}{R}
       \field{sortinithash}{da6b42bd3ab22fee61abed031ee405f7}
       \field{extradatescope}{labelyear}
@@ -333,10 +344,11 @@
       \field{labeltitlesource}{title}
       \field{title}{Simula\c{c}{\~{a}}o de um controlador preditivo baseado em modelo com termo integral}
       \field{year}{2013}
+      \true{nocite}
     \endentry
     \entry{sriniwas1995nonlinear}{article}{}
       \name{author}{4}{}{%
-        {{uniquename=0,uniquepart=base,hash=3242370cd27e189def35c564fac3cea5}{%
+        {{uniquename=0,uniquepart=base,hash=3c27f5981e01cb70e98a9cb08ae6700b}{%
            family={Sriniwas},
            familyi={S\bibinitperiod},
            given={G\bibnamedelima Ravi},
@@ -354,7 +366,7 @@
            given={I-Lung},
            giveni={I\bibinithyphendelim L\bibinitperiod},
            givenun=0}}%
-        {{uniquename=0,uniquepart=base,hash=8055fe2bdbf20f448a89eaf1cfe2a352}{%
+        {{uniquename=0,uniquepart=base,hash=18ee26d988f1c93b05e37632ccf0803a}{%
            family={Ogunnaike},
            familyi={O\bibinitperiod},
            given={Bubatunde\bibnamedelima A},
@@ -364,12 +376,12 @@
       \list{publisher}{1}{%
         {Elsevier}%
       }
-      \strng{namehash}{118c42b4e777eb7a83dadce255a46a0a}
-      \strng{fullhash}{9d53912440d99678f9596b827fbcd8b3}
-      \strng{bibnamehash}{118c42b4e777eb7a83dadce255a46a0a}
-      \strng{authorbibnamehash}{118c42b4e777eb7a83dadce255a46a0a}
-      \strng{authornamehash}{118c42b4e777eb7a83dadce255a46a0a}
-      \strng{authorfullhash}{9d53912440d99678f9596b827fbcd8b3}
+      \strng{namehash}{8f2e712756ef7672370ff1cceab7fd3f}
+      \strng{fullhash}{99e099fad387201d9a05d8fb7331843d}
+      \strng{bibnamehash}{8f2e712756ef7672370ff1cceab7fd3f}
+      \strng{authorbibnamehash}{8f2e712756ef7672370ff1cceab7fd3f}
+      \strng{authornamehash}{8f2e712756ef7672370ff1cceab7fd3f}
+      \strng{authorfullhash}{99e099fad387201d9a05d8fb7331843d}
       \field{sortinit}{S}
       \field{sortinithash}{322b1d5276f2f6c1bccdcd15920dbee6}
       \field{extradatescope}{labelyear}
@@ -381,12 +393,13 @@
       \field{title}{Nonlinear identification and control of a high-purity distillation column: a case study}
       \field{volume}{5}
       \field{year}{1995}
+      \true{nocite}
       \field{pages}{149\bibrangedash 162}
       \range{pages}{14}
     \endentry
     \entry{tulleken1990generalized}{article}{}
       \name{author}{1}{}{%
-        {{uniquename=0,uniquepart=base,hash=a3ad2c3f91afd04d84f5a348d05cfbbc}{%
+        {{uniquename=0,uniquepart=base,hash=c9f40ff20e5b7e42b7af9082745da42b}{%
            family={Tulleken},
            familyi={T\bibinitperiod},
            given={Herbert\bibnamedelima JAF},
@@ -396,12 +409,12 @@
       \list{publisher}{1}{%
         {Elsevier}%
       }
-      \strng{namehash}{a3ad2c3f91afd04d84f5a348d05cfbbc}
-      \strng{fullhash}{a3ad2c3f91afd04d84f5a348d05cfbbc}
-      \strng{bibnamehash}{a3ad2c3f91afd04d84f5a348d05cfbbc}
-      \strng{authorbibnamehash}{a3ad2c3f91afd04d84f5a348d05cfbbc}
-      \strng{authornamehash}{a3ad2c3f91afd04d84f5a348d05cfbbc}
-      \strng{authorfullhash}{a3ad2c3f91afd04d84f5a348d05cfbbc}
+      \strng{namehash}{c9f40ff20e5b7e42b7af9082745da42b}
+      \strng{fullhash}{c9f40ff20e5b7e42b7af9082745da42b}
+      \strng{bibnamehash}{c9f40ff20e5b7e42b7af9082745da42b}
+      \strng{authorbibnamehash}{c9f40ff20e5b7e42b7af9082745da42b}
+      \strng{authornamehash}{c9f40ff20e5b7e42b7af9082745da42b}
+      \strng{authorfullhash}{c9f40ff20e5b7e42b7af9082745da42b}
       \field{sortinit}{T}
       \field{sortinithash}{6f7aff9db9dcfeb7f95fd5bbd2f78df9}
       \field{extradatescope}{labelyear}
@@ -413,6 +426,7 @@
       \field{title}{Generalized binary noise test-signal concept for improved identification-experiment design}
       \field{volume}{26}
       \field{year}{1990}
+      \true{nocite}
       \field{pages}{37\bibrangedash 49}
       \range{pages}{13}
     \endentry

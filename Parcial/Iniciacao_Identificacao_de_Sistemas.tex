@@ -74,7 +74,7 @@ O robô utiliza um sistema de movimentação omnidirecional composto de quatro r
 
 O sistema é controlado através do \textit{software} de estratégia da equipe, que capta as informações dos robôs em campo (Posição em X, Y e ângulo) através de câmeras fixadas acima do campo, processa essas informações e envia, através do sistema de rádio, os dados necessários para que os robôs chutem, driblem e se movimentem.
 
-Embora trate-se um sistema de múltiplas entradas e múltiplas saídas (\textit{Multiple Input Multiple Output} - MIMO), devido à capacidade de o robô conseguir se movimentar de forma independente em cada eixo é possível tratá-lo como três sistemas separados, um para o eixo X, eixo Y e rotação. Dessa forma a excitação do sistema será feita de forma independente para cada um dos eixos, assim, espera-se obter os dados necessários para construir o modelo de cada um dos eixos de movimentação.
+Embora trate-se um sistema de múltiplas entradas e múltiplas saídas (\textit{Multiple Input Multiple Output} - MIMO), devido à capacidade de o robô conseguir se movimentar de forma independente em cada eixo espera-se que seja possível tratá-lo como três sistemas separados, um para o eixo X, eixo Y e rotação. Dessa forma a excitação do sistema será feita de forma independente para cada um dos eixos, serão feitos testes a fim de determinar se isto pode ser feito de fato. Com isto resolvido, espera-se obter os dados necessários para construir o modelo de cada um dos eixos de movimentação.
 
 \chapter{Revisão Bibliográfica}
 
@@ -99,7 +99,7 @@ Para que seja possível escolher um modelo que seja capaz de representar o siste
 
 Sabendo que o sistema obedece à estas propriedades podem ser utilizadas algumas simplificações que facilitam a decisão sobre qual tipo de modelo utilizar.
 	
-Em \textcite{hosseini2011comparison}, têm-se uma coletânea de métodos utilizados na detecção do grau de não-linearidade de um sistema. A fim de identificar se o robô a ser utilizado pode ser considerado como um Sistema Linear Invariante no Tempo (SLIT) foi utilizada a técnica de Análise Harmônica \cite{hosseini2011comparison}. Esta é uma técnica que aparenta ser bem simples de ser aplicada e pode ser feita no domínio do tempo. Para utilizá-la basta excitar o sistema utilizando um sinal senoidal da forma $ y(t) = A*sen(\omega*t) $, e então, de acordo com \textcite{haber1985nonlinearity}, se o sistema é SLIT então não deve aparecer nenhuma sub harmônica no sinal de saída diferente das quais estão no sinal de entrada. Nas Figuras \ref{fig:Vx_SLIT} e \ref{fig:Vy_SLIT} têm-se o resultado obtido com os testes realizados, para a entrada o sinal utilizado foi de $ V_{x,y}(t) = 0.75*sin(t) $.
+Em \textcite{hosseini2011comparison}, têm-se uma coletânea de métodos utilizados na detecção do grau de não-linearidade de um sistema. A fim de identificar se o robô a ser utilizado pode ser considerado como um Sistema Linear Invariante no Tempo (SLIT). Neste trabalho foi utilizada a técnica de Análise Harmônica \cite{hosseini2011comparison}. Esta é uma técnica que aparenta ser bem simples de ser aplicada e pode ser feita no domínio do tempo. Para utilizá-la basta excitar o sistema utilizando um sinal senoidal da forma $ y(t) = A*sen(\omega*t) $, e então, de acordo com \textcite{haber1985nonlinearity}, se o sistema é SLIT então não deve aparecer nenhuma sub harmônica no sinal de saída diferente das quais estão no sinal de entrada. Nas Figuras \ref{fig:Vx_SLIT} e \ref{fig:Vy_SLIT} têm-se o resultado obtido com os testes realizados, para a entrada o sinal utilizado foi de $ V_{x,y}(t) = 0.75*sin(t) $.
 
 \begin{figure}[!ht]
 	\centering
@@ -120,7 +120,7 @@ Em \textcite{hosseini2011comparison}, têm-se uma coletânea de métodos utiliza
 
 Nos testes realizados, ao desconsiderar os ruídos presentes na leitura, nota-se que não há grandes distorções no sinal de saída.
 
-Também é possível confirmar que não há presença de sub harmônicas no sinal de saída ao calcular a Transformada Discreta de Fourier (TDF). Nas Figura \ref{fig:DFTVX} e \ref{fig:DFTVY} é possível ver o resultado deste cálculo. Isso mostra que pode ser feita uma aproximação do sistema para um sistema linear sem grandes perdas na precisão do modelo.
+Também é possível confirmar que não há presença de sub harmônicas no sinal de saída ao calcular a Transformada Discreta de Fourier (TDF). Nas Figuras \ref{fig:DFTVX} e \ref{fig:DFTVY} é possível ver o resultado deste cálculo. Isso mostra que pode ser feita uma aproximação do sistema para um sistema linear sem grandes perdas na precisão do modelo.
 
 \begin{figure}[!ht]
 	\centering
@@ -151,22 +151,6 @@ Nesta seção serão apresentadas duas formas de perturbação utilizando sinais
 
 É o tipo mais comum de sinal binário pseudoaleatório devido ao seu simples funcionamento. Embora seu comportamento seja pseudoaleatório, a forma como a sequência de valores é gerada é determinística, isso significa que o mesmo sinal pode ser gerado diversas vezes. Como mostrado na Figura \ref{fig:PRBS_Circ}, um simples circuito digital é capaz de gerar um PRBS e na Figura \ref{fig:PRBS_Sig} têm-se um exemplo de um PRBS com duração de $ 128 $ intervalos, a quantidade de intervalos gerada depende do número de bits do registrador de deslocamento, podendo ser calculado através da seguinte expressão: $ N=2^{n}-1 $, onde $ n $ é o número de bits \cite{aguirre2004introduccao}.
 
-%\begin{figure}[!htb]
-%	\centerline{
-%		\subfigure[Gerador de sinais PRBS]{\includegraphics[width=0.5\linewidth,height=0.5
-%			\linewidth]{./Imagens/PRBS.png}
-%			\smallcaption{Fonte: Adaptado de \textcite{aguirre2004introduccao}.}
-%			\label{fig:PRBS_Circ}}
-%		\hfil
-%		\subfigure[PRBS gerado através do MatLab\textregistered]{\includegraphics[width=0.5\linewidth,height=0.5
-%			\linewidth]{./Imagens/PRBS_signal.png}
-%			\smallcaption{Fonte: Autor.}
-%			\label{fig:PRBS_Sig}}   
-%	}
-%	\caption{Step response.}
-%	\smallcaption{Fonte: Autor.}
-%\end{figure}
-
 \begin{figure}[!ht]
 	\centering
 	\begin{minipage}{.5\textwidth}
@@ -186,6 +170,8 @@ Nesta seção serão apresentadas duas formas de perturbação utilizando sinais
 \end{figure}
 
 Como dito anteriormente, nem todo sinal pode ser utilizado para se obter um bom modelo, em \textcite{ljung1987system} são mostradas diversas propriedades estatísticas de um sinal que o tornam ótimo para a identificação de sistemas. No caso do PRBS, duas propriedades interessantes são que sua média tende assintoticamente à zero e sua covariância se aproxima à do ruído branco à medida que sua duração tende ao infinito \cite{orenstein2013procedimento}.
+
+
 
 \subsection{Generalized Binary Noise (GBN)}
 
