@@ -4,6 +4,7 @@
 \usepackage{float}
 \usepackage[portuguese]{algorithm2e}
 \usepackage{biblatex}
+\usepackage{amsmath}
 %\usepackage[utf8]{inputenc}
 \usepackage{chngcntr} %Faz com que o numero das notas de rodape aumente crescentemente
 \counterwithout{footnote}{chapter}% "
@@ -72,7 +73,25 @@ O sistema a ser estudado neste trabalho trata-se do robô F180 da categoria SSL 
 
 O robô utiliza um sistema de movimentação omnidirecional composto de quatro rodas com uma angulação de $ 33 $º , desta forma é possível que ele se movimente em qualquer direção de forma independente.
 
-O sistema é controlado através do \textit{software} de estratégia da equipe, que capta as informações dos robôs em campo (Posição em X, Y e ângulo) através de câmeras fixadas acima do campo, processa essas informações e envia, através do sistema de rádio, os dados necessários para que os robôs chutem, driblem e se movimentem.
+O sistema é controlado através do \textit{software} de estratégia da equipe, que capta as informações dos robôs em campo (Posição em X, Y e ângulo) através de câmeras fixadas acima do campo, processa essas informações e envia, através do sistema de rádio, os dados necessários para que os robôs chutem, driblem e se movimentem. Na Figura \ref{fig:blocoSistema} é possível ver um diagrama de blocos que representa o sistema de controle de posição dos robôs. É importante ter conhecimento sobre como o sistema opera, pois, existem algumas diferenças ao realizar o processo de identificação em malha aberta e malha fechada. Em \textcite{yuwana1982new} têm-se um exemplo do uso de identificação em malha fechada, neste trabalho utilizou-se do método de identificação de sistemas para facilitar o processo de calibração de um controlador a partir da resposta ao degrau do sistema real em malha fechada.
+
+\begin{figure}[!ht]
+	\centering
+	\caption{ Diagrama de blocos do sistema de controle de posição.}
+	\includegraphics[width=1\textwidth]{./Imagens/DiagramaSistema.png}
+	\smallcaption{Fonte: Autor.}
+	\label{fig:blocoSistema}
+\end{figure}
+
+Como o objetivo deste projeto é obter somente o modelo do robô, o processo de identificação será feito em malha aberta, i.e. não haverá um controlador fazendo o controle das velocidades do robô. Este sistema pode ser visto no diagrama da Figura \ref{fig:openLoop}.
+
+\begin{figure}[!ht]
+	\centering
+	\caption{ Diagrama de blocos do software de aquisição de dados.}
+	\includegraphics[width=1\textwidth]{./Imagens/DiagramaSistemaOpen.png}
+	\smallcaption{Fonte: Autor.}
+	\label{fig:openLoop}
+\end{figure}
 
 Embora trate-se um sistema de múltiplas entradas e múltiplas saídas (\textit{Multiple Input Multiple Output} - MIMO), devido à capacidade de o robô conseguir se movimentar de forma independente em cada eixo espera-se que seja possível tratá-lo como três sistemas separados, um para o eixo X, eixo Y e rotação. Dessa forma a excitação do sistema será feita de forma independente para cada um dos eixos, serão feitos testes a fim de determinar se isto pode ser feito de fato. Com isto resolvido, espera-se obter os dados necessários para construir o modelo de cada um dos eixos de movimentação.
 
@@ -189,7 +208,7 @@ De acordo com \textcite{orenstein2013procedimento}, o ruído binário é um tipo
 
 \section{Representações Utilizadas para Identificação de Sistemas}
 
-No processo de identificação de um sistema deve-se escolher qual a forma a ser utilizada da equação matemática que descreve o sistema, ou seja, o tipo de representação do modelo do sistema, para realizar esta decisão é necessário um certo conhecimento a respeito das características do sistema (Invariância no tempo e Linearidade). Após a conclusão dos testes mostrados na seção 2.3.2 será posição saber com certeza se o sistema é linear ou não. Por questões didáticas, nesta proposta serão apresentadas técnicas para sistemas lineares. Cinco das técnicas mais utilizadas serão discutidas a seguir com a finalidade de escolher três para aplicação neste trabalho.
+No processo de identificação de um sistema deve-se escolher qual a forma a ser utilizada da equação matemática que descreve o sistema, ou seja, o tipo de representação do modelo do sistema, para realizar esta decisão é necessário um certo conhecimento a respeito das características do sistema (Invariância no tempo e Linearidade). Após a conclusão dos testes mostrados na seção 2.1.2 será posição saber com certeza se o sistema é linear ou não. Por questões didáticas, nesta proposta serão apresentadas técnicas para sistemas lineares. Cinco das técnicas mais utilizadas serão discutidas a seguir com a finalidade de escolher três para aplicação neste trabalho.
 
 \subsection{Função de Transferência}
 
@@ -246,20 +265,59 @@ Sendo $ n_{c} $, $ n_{d} $ e $ n_{f} $ a ordem dos polinômios $ C(q) $, $ D(q) 
 
 Desta forma fica claro que os polinômios $ A(q) $, $ B(q) $, $ C(q) $, $ D(q) $ e $ F(q) $ são os coeficientes das entradas, saídas e ruídos anteriores, a partir dos quais determina-se o estado atual da saída.
 
-A partir do modelo geral descrito na Equação \ref{eq:modeloGeral} surgem diversos casos especiais, que serão mostrados a seguir.
+A partir do modelo geral descrito na Equação \ref{eq:modeloGeral} surgem diversos casos especiais, que serão mostrados nas seções seguintes.
+
+Vale a pena notar que a Equação \ref{eq:modeloGeral} foi derivada considerando-se apenas uma entrada ($u(k)$) e uma saída ($y(k)$). Por estar lidando com um sistema MIMO de três entrada e três saídas, ao obter os modelos, no lugar de polinômios serão obtidas matrizes de polinômios. Dessa forma, os polinômios $ A(q) $, $ B(q) $, $ C(q) $, $ D(q) $ e $ F(q) $ serão matrizes de tamanho $mxn$, onde $m$ é o número de de linhas e é determinado pela quantidade de entradas ou saídas, e $n$ é o número de colunas e é determinado pela ordem do modelo identificado.
 
 \subsubsection{AutoRegressive with eXogenous Inputs (ARX)}
 
 Utilizando $ C(q)=D(q)=F(q)=1 $ obtém-se o modelo auto regressivo com entradas externas ou \textit{AutoRegressive with eXogenous inputs} (ARX). Dessa forma obtém-se a seguinte representação (Equação \ref{eq:modeloARX}) \cite{aguirre2004introduccao}.
 
 \begin{equation}
-y(k)=\frac{B(q)}{A(q)}u(k)+\frac{1}{A(q)}v(k)
+y(k)=\frac{B(q)}{A(q)}u(k)+\frac{1}{A(q)}v(k)  \textrm{ ou }  A(q)y(k)=B(q)u(k)+v(k)
 \label{eq:modeloARX}	
 \end{equation}
 
 Nesta representação assume-se que o sistema e o ruído possuem polos comuns e nenhum tipo de dinâmica no numerador do ruído. Este tipo de representação também é considerado um modelo de erro na equação, devido aos polos comuns entre o sistema e o ruído, é dito que o ruído é incluído junto com o sinal de entrada no sistema \cite{aguirre2004introduccao, ljung1998system}.
 
 Para este tipo de modelo os coeficientes dos polinômios utilizados podem ser obtidos utilizando o método dos mínimos quadrados \cite{ljung1998system}.
+
+Levando em conta que o modelo obtido terá um formato matricial. Para o sistema abordado, utilizando um modelo ARX de ordem dois, será obtido algo com o formato da Equação \ref{eq:modeloARXMatricial}. 
+
+\begin{equation}
+\label{eq:modeloARXMatricial}
+\begin{split}
+\begin{bmatrix}
+1+a_{1_{x}}q^{-1}+a_{2_{x}}q^{-2} & 0+a_{3_{x}}q^{-1}+a_{4_{x}}q^{-2} & 0+a_{5_{x}}q^{-1}+a_{6_{x}}q^{-2}\\ 
+0+a_{1_{y}}q^{-1}+a_{2_{y}}q^{-2} & 1+a_{3_{y}}q^{-1}+a_{4_{y}}q^{-2} & 0+a_{5_{y}}q^{-1}+a_{6_{y}}q^{-2}\\ 
+0+a_{1_{\theta}}q^{-1}+a_{2_{\theta}}q^{-2} & 0+a_{3_{\theta}}q^{-1}+a_{4_{\theta}}q^{-2} & 1+a_{5_{\theta}}q^{-1}+a_{6_{\theta}}q^{-2}
+\end{bmatrix}
+*
+\begin{bmatrix}
+X(k)\\ 
+Y(k)\\ 
+\theta(k)
+\end{bmatrix} 
+= \\
+\begin{bmatrix}
+1+b_{1_{x}}q^{-1}+b_{2_{x}}q^{-2} & 0+b_{3_{x}}q^{-1}+b_{4_{x}}q^{-2} & 0+b_{5_{x}}q^{-1}+b_{6_{x}}q^{-2}\\ 
+0+b_{1_{y}}q^{-1}+b_{2_{y}}q^{-2} & 1+b_{3_{y}}q^{-1}+b_{4_{y}}q^{-2} & 0+b_{5_{y}}q^{-1}+b_{6_{y}}q^{-2}\\ 
+0+b_{1_{\theta}}q^{-1}+b_{2_{\theta}}q^{-2} & 0+b_{3_{\theta}}q^{-1}+b_{4_{\theta}}q^{-2} & 1+b_{5_{\theta}}q^{-1}+b_{6_{\theta}}q^{-2}
+\end{bmatrix}
+*
+\begin{bmatrix}
+u_{x}(k)\\ 
+u_{y}(k)\\ 
+u_{\theta}(k)
+\end{bmatrix}
++ \\
+\begin{bmatrix}
+v_{x}(k)\\ 
+v_{y}(k)\\ 
+v_{\theta}(k)
+\end{bmatrix}
+\end{split}
+\end{equation}
 
 \subsubsection{AutoRegressive Moving Average with eXogenous Inputs (ARMAX)}
 
@@ -287,6 +345,8 @@ y(k)=\frac{B(q)}{F(q)}u(k)+v(k)
 
 Devido à não linearidade nos parâmetros a serem encontrados neste tipo de modelo, utiliza-se geralmente o método de minimização de Gauss-Newton \cite{ljung1998system}.
 
+Uma característica que deve ser levada em conta neste tipo de modelo, é que ele não leva em consideração os valores anteriores da saída para gerar um resultado. Esta é uma informação muito importante, pois, ao não considerar os valores de saída anteriores, a precisão do modelo sofre uma grande penalidade, por este motivo este modelo não é o mais adequado para o sistema estudado neste trabalho.
+
 \subsubsection{Box-Jenkins (BJ)}
 
 A partir do modelo geral (Equação \ref{eq:modeloGeral}), utilizando $ A(q)=1 $, obtém-se o modelo Box-Jenkins (BJ), mostrado na Equação \ref{eq:modeloBJ}.
@@ -299,6 +359,8 @@ y(k)=\frac{B(q)}{F(q)}u(k)+\frac{C(q)}{D(q)}v(k)
 Assim como o modelo OE, o BJ também é considerado um modelo do tipo erro na saída, porém, nele considera-se toda a dinâmica presente no ruído. Diferente do modelo ARMAX, a FT do ruído ($ \frac{C(q)}{D(q)} $) não possui parâmetros em comum com a FT do sistema ($ \frac{B(q)}{F(q)} $) \cite{aguirre2004introduccao}. De acordo com \textcite{ljung1998system} esta representação se adapta melhor às situações em que o ruído é inserido no final do processo, por exemplo, ruído de medição, que é uma característica interessante para a aplicação atual devido à presença de ruído na medição da posição dos robôs, causado pelas regiões de \textit{overlap}.
 
 De acordo com \textcite{hipel1977advances}, o método proposto em \textcite{mcleod1977improved} é capaz de produzir resultados satisfatórios na estimação dos parâmetros para este modelo.
+
+\section{Trabalhos correlatos}
 
 \chapter{Metodologia}
 
@@ -318,7 +380,9 @@ MVAF = \frac{1}{k}\sum_{i=1}^{k}(1-\frac{var(\^{e}_{ij}^{2})}{var(y_{ij}^{2})})1
 
 Onde $ k $ é o número de saídas do sistema, $ N $ é o número de pontos medidos, $ \^{e} $ é o erro da medida menos a previsão no instante $ j $ e $ y $ é a medida no instante $ j $.
 
-Como o objetivo da pesquisa não é desenvolver um sistema de controle a partir dos modelos gerados, neste primeiro momento os modelos serão testados somente através das métricas estabelecidas, o procedimento será feito da seguinte maneira: serão coletadas cerca de três amostras de dados para diferentes perturbações na entrada, com uma dessas amostras serão gerados os modelos do robô, com as outras duas amostras o modelo será testado. Todos os testes citados serão feitos utilizando o MatLab®.
+Como o objetivo da pesquisa não é desenvolver um sistema de controle a partir dos modelos gerados, neste primeiro momento os modelos serão testados somente através das métricas estabelecidas, o procedimento será feito utilizando o método de validação cruzada. De acordo com \textcite{ljung1987system} este método consiste em gerar o modelo a partir de um conjunto de dados, e simular a resposta do modelo utilizando um segundo conjunto de dados obtido através de um outro experimento. Para isso, serão coletadas cerca de três amostras de dados para diferentes perturbações na entrada, com uma dessas amostras serão gerados os modelos do robô, com as outras duas amostras o modelo será testado. Todos os testes citados serão feitos utilizando o MatLab®.
+
+Em \textcite{ljung1987system} também é definido o método de simulação para a validação do modelo. Nesse método é feito o cálculo da resposta do modelo sem utilizar as saídas anteriores (como num modelo do tipo OE). Embora este método de validação não seja interessante no caso estudado, é importante saber que o MatLab®, ao simular um modelo, utiliza esta técnica independentemente da estrutura utilizada, ou seja, ao simular um modelo ARX, o mesmo irá apresentar o mesmo comportamento de um modelo OE de mesma ordem. Portanto, para observar a resposta real do modelo é preciso fazer com que o MatLab® faça a predição um passo à frente, dessa forma, a resposta do modelo será calculada usando os valores de entrada e saída anteriores.
 
 \chapter{Cronograma}
 

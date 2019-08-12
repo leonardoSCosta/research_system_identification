@@ -430,6 +430,45 @@
       \field{pages}{37\bibrangedash 49}
       \range{pages}{13}
     \endentry
+    \entry{yuwana1982new}{article}{}
+      \name{author}{2}{}{%
+        {{uniquename=0,uniquepart=base,hash=92faed417bf78ddf639aa7aa617fed0b}{%
+           family={Yuwana},
+           familyi={Y\bibinitperiod},
+           given={Minta},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{uniquename=0,uniquepart=base,hash=1386b7a5bd0410a4b55520c2f88473bf}{%
+           family={Seborg},
+           familyi={S\bibinitperiod},
+           given={Dale\bibnamedelima E},
+           giveni={D\bibinitperiod\bibinitdelim E\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Wiley Online Library}%
+      }
+      \strng{namehash}{876d4f1b4d0e98de12f0c6d3e167259c}
+      \strng{fullhash}{876d4f1b4d0e98de12f0c6d3e167259c}
+      \strng{bibnamehash}{876d4f1b4d0e98de12f0c6d3e167259c}
+      \strng{authorbibnamehash}{876d4f1b4d0e98de12f0c6d3e167259c}
+      \strng{authornamehash}{876d4f1b4d0e98de12f0c6d3e167259c}
+      \strng{authorfullhash}{876d4f1b4d0e98de12f0c6d3e167259c}
+      \field{sortinit}{Y}
+      \field{sortinithash}{b8d711a035f7be9840c721c82920477e}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{AIChE Journal}
+      \field{number}{3}
+      \field{title}{A new method for on-line controller tuning}
+      \field{volume}{28}
+      \field{year}{1982}
+      \true{nocite}
+      \field{pages}{434\bibrangedash 440}
+      \range{pages}{7}
+    \endentry
   \enddatalist
 \endrefsection
 \endinput
