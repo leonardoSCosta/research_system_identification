@@ -267,7 +267,7 @@ Desta forma fica claro que os polinômios $ A(q) $, $ B(q) $, $ C(q) $, $ D(q) $
 
 A partir do modelo geral descrito na Equação \ref{eq:modeloGeral} surgem diversos casos especiais, que serão mostrados nas seções seguintes.
 
-Vale a pena notar que a Equação \ref{eq:modeloGeral} foi derivada considerando-se apenas uma entrada ($u(k)$) e uma saída ($y(k)$). Por estar lidando com um sistema MIMO de três entrada e três saídas, ao obter os modelos, no lugar de polinômios serão obtidas matrizes de polinômios. Dessa forma, os polinômios $ A(q) $, $ B(q) $, $ C(q) $, $ D(q) $ e $ F(q) $ serão matrizes de tamanho $mxn$, onde $m$ é o número de de linhas e é determinado pela quantidade de entradas ou saídas, e $n$ é o número de colunas e é determinado pela ordem do modelo identificado.
+Vale a pena notar que a Equação \ref{eq:modeloGeral} foi derivada considerando-se apenas uma entrada ($u(k)$) e uma saída ($y(k)$). Por estar lidando com um sistema MIMO de três entrada e três saídas, ao obter os modelos, no lugar de polinômios serão obtidas matrizes de polinômios. Dessa forma, os polinômios $ A(q) $, $ B(q) $, $ C(q) $, $ D(q) $ e $ F(q) $ serão matrizes de tamanho $mxn$, onde $m$ é o número de linhas, $n$ é o número de colunas. Para o sistema estudado $m = n$ e ambos são iguais ao número de entradas e saídas do sistema (três).
 
 \subsubsection{AutoRegressive with eXogenous Inputs (ARX)}
 
@@ -374,11 +374,11 @@ MRSE = \frac{1}{k}\sum_{i=1}^{k} \sqrt{\frac{\sum_{j=1}^{N} \^{e}_{ij}^{2}}{\sum
 \end{equation}
 
 \begin{equation}
-MVAF = \frac{1}{k}\sum_{i=1}^{k}(1-\frac{var(\^{e}_{ij}^{2})}{var(y_{ij}^{2})})100\%
+MVAF = \frac{1}{k}\sum_{i=1}^{k}(1-\frac{var(\^{e}_{ij})}{var(y_{ij})})100\%
 \label{eq:MVAF}
 \end{equation}
 
-Onde $ k $ é o número de saídas do sistema, $ N $ é o número de pontos medidos, $ \^{e} $ é o erro da medida menos a previsão no instante $ j $ e $ y $ é a medida no instante $ j $.
+Onde $ k $ é o número de saídas do sistema, $ N $ é o número de pontos medidos, $ \^{e} $ é o erro da medida menos a previsão no instante $ j $ e $ y $ é a medida no instante $ j $. Para um modelo bem ajustado aos dados, o valor do MRSE tende à $0\%$ e o MVAF tende à $100\%$.
 
 Como o objetivo da pesquisa não é desenvolver um sistema de controle a partir dos modelos gerados, neste primeiro momento os modelos serão testados somente através das métricas estabelecidas, o procedimento será feito utilizando o método de validação cruzada. De acordo com \textcite{ljung1987system} este método consiste em gerar o modelo a partir de um conjunto de dados, e simular a resposta do modelo utilizando um segundo conjunto de dados obtido através de um outro experimento. Para isso, serão coletadas cerca de três amostras de dados para diferentes perturbações na entrada, com uma dessas amostras serão gerados os modelos do robô, com as outras duas amostras o modelo será testado. Todos os testes citados serão feitos utilizando o MatLab®.
 

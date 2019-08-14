@@ -1,0 +1,6 @@
+Signal Type: PRBS
+Linear Amplitude: 60 %
+Angular Amplitude: 70 %
+Switching time: 50 ms
+Linear Offset: -30 %
+Angular Offset: -35 %
