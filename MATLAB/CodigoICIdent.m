@@ -1,10 +1,19 @@
-clear all; close all;
+clear; close all;
+Robo = "RoboReal/"; 
+%Robo = "gRSim/";
 
-Endereco = "/home/leonardo/ic_identificacao/Testes/Linear_R0/Data_";
+%Sinal = "GBN/GBN_R0"; 
+ Sinal = "PRBS/PRBS_R0_";
+% Sinal = "SINE/SINE_R0_";
+% Sinal = "STEP/STEP_R0_";
+
+nTeste = "3/";
+
+Endereco = "/home/leonardo/ic_identificacao/Testes/" + Robo + Sinal + nTeste ;
 %Carrega os dados do experimento
-[  ~   , VelX, VelXMed, PosXX,   ~  ] = importfileXY(Endereco+"X.csv", [2, Inf]);
-[  ~   , VelY, VelYMed, ~    , PosYY] = importfileXY(Endereco+"Y.csv", [2, Inf]);
-[Tempo , VelW, VelWMed, Angle]        =  importfileW(Endereco+"W.csv", [2, Inf]);
+[  ~   , VelX, VelXMed, PosXX,   ~  ] = importfileXY(Endereco+"Data_"+"X.csv", [2, Inf]);
+[  ~   , VelY, VelYMed, ~    , PosYY] = importfileXY(Endereco+"Data_"+"Y.csv", [2, Inf]);
+[Tempo , VelW, VelWMed, Angle]        =  importfileW(Endereco+"Data_"+"W.csv", [2, Inf]);
 
 %% Cria as estruturas de dados para usar na identificação dos modelos
 XRobo = iddata([PosXX,PosYY,Angle],[VelX,VelY,VelW],32e-3);
@@ -24,14 +33,14 @@ OptArx.Focus = 'prediction';
 OptArmax = armaxOptions;
 OptArmax.Focus = 'prediction';
 
-Order = 5;
+Order = 2;
  NA = [Order Order Order;Order Order Order;Order Order Order];
  NB = [Order Order Order;Order Order Order;Order Order Order];
  NC = [Order ; Order ; Order ];
  NK = [1 1 1;1 1 1;1 1 1];
 
-armaxModel = {};
-arxModel = {};
+armaxModel = cell(Order);
+arxModel = cell(Order);
 
 for n=1:1:Order
     NA = [n+4 n+4 n+4;n+4 n+4 n+4;n+4 n+4 n+4];
@@ -53,72 +62,64 @@ else
     meio = meio/2;
 end
 
-% meio = 1;
+grafico = figure;
+grafico.WindowState = 'maximized';
+compare(XRobo(meio:length(PosXX))  , ...
+       arxModel{1}  , arxModel{2}  , ...
+       armaxModel{1}, armaxModel{2}, 1);
+grid on;
+saveas(gcf,Endereco+"Fig1.png");
 
-figure;
-subplot(3,1,1);
-% [YPred1 ,fitPred1 ,] = 
-compare(XRobo(meio:length(PosXX)),...
-       arxModel{1}, arxModel{2}, arxModel{3}, arxModel{4}, arxModel{5}, ...
-       armaxModel{1}, armaxModel{2}, armaxModel{3}, armaxModel{4}, armaxModel{5}, 1);
-grid on;
-subplot(3,1,2);
+grafico = figure;
+grafico.WindowState = 'maximized';
 % [YPred  ,fitPred  ,] = 
-compare(XRobo(meio:length(PosXX)),...
-       arxModel{1}, arxModel{2}, arxModel{3}, arxModel{4}, arxModel{5}, ...
-       armaxModel{1}, armaxModel{2}, armaxModel{3}, armaxModel{4}, armaxModel{5}, nPred);
+compare(XRobo(meio:length(PosXX))  , ...
+       arxModel{1}  , arxModel{2}  , ...
+       armaxModel{1}, armaxModel{2}, nPred);
 grid on;
-%subplot(3,1,2);
-% [Y2Pred ,fit2Pred ,] = 
-% compare(XRobo(meio:length(PosXX)), arxModel, armaxModel, 2*nPred);
-% grid on;
-subplot(3,1,3);
+saveas(gcf,Endereco+"Fig2.png");
+
+grafico = figure;
+grafico.WindowState = 'maximized';
 % [Y10Pred,fit10Pred,] = 
-compare(XRobo(meio:length(PosXX)),...
-       arxModel{1}, arxModel{2}, arxModel{3}, arxModel{4}, arxModel{5}, ...
-       armaxModel{1}, armaxModel{2}, armaxModel{3}, armaxModel{4}, armaxModel{5}, 10*nPred);
+compare(XRobo(meio:length(PosXX))  , ...
+       arxModel{1}  , arxModel{2}  , ...
+       armaxModel{1}, armaxModel{2}, 10*nPred);
 grid on;
+saveas(gcf,Endereco+"Fig3.png");
 
 % aux = get(Y2Pred, 'OutputData');
 % Xpred = aux(:,1);
 % Ypred = aux(:,2);
 % AngPred = aux(:,3);
-% 
+
 % mrse = MRSE(Xpred, PosXX, Ypred, PosYY, AngPred, Angle)
 % mvaf = MVAF(Xpred, PosXX, Ypred, PosYY, AngPred, Angle)
 
 % figure;
 % bodeplot(idtf(m1arxX));
-% figure;
-% subplot(2,1,1);
-% compare(XRobo2(1:length(PosXX2)),m1arxX,nPred);
-% grid on;
-% subplot(2,1,2);
-% compare(XRobo2(1:length(PosXX2)),m1arxX,1);
-% grid on;
 
 % YF = forecast(m1arxX, XRobo(meio:length(PosXX)), 100);
 % figure;
 % plot(YF); 
 
 %% Salva o modelo gerado num arquivo
-ASize = size(arxModel.A);
-BSize = size(arxModel.B);
-
-fileID = fopen('ARXModel.arx','w');
-%fprintf(fileID, 'Generated Arx Model\n');
-fprintf(fileID, 'Matrix A=%dx%d\n', ASize(1,1), ASize(1,2));
-fprintf(fileID, '%d %d %d ,%d %d %d ,%d %d %d :\n%d %d %d ,%d %d %d ,%d %d %d :\n%d %d %d ,%d %d %d ,%d %d %d ;\n',...
-    arxModel.A{1,1}, arxModel.A{1,2}, arxModel.A{1,3},...
-    arxModel.A{2,1}, arxModel.A{2,2}, arxModel.A{2,3},...
-    arxModel.A{3,1}, arxModel.A{3,2}, arxModel.A{3,3});
-fprintf(fileID, '\nMatrix B=%dx%d\n', BSize(1,1), BSize(1,2));
-fprintf(fileID, '%d %d %d ,%d %d %d ,%d %d %d :\n%d %d %d ,%d %d %d ,%d %d %d :\n%d %d %d ,%d %d %d ,%d %d %d ;\n',...
-    arxModel.B{1,1}, arxModel.B{1,2}, arxModel.B{1,3},...
-    arxModel.B{2,1}, arxModel.B{2,2}, arxModel.B{2,3},...
-    arxModel.B{3,1}, arxModel.B{3,2}, arxModel.B{3,3});
-fclose(fileID);
-type ARXModel.arx
+% ASize = size(arxModel.A);
+% BSize = size(arxModel.B);
+% 
+% fileID = fopen('ARXModel.arx','w');
+% fprintf(fileID, 'Matrix A=%dx%d\n', ASize(1,1), ASize(1,2));
+% fprintf(fileID, '%d %d %d ,%d %d %d ,%d %d %d :\n%d %d %d ,%d %d %d ,%d %d %d :\n%d %d %d ,%d %d %d ,%d %d %d ;\n',...
+%     arxModel.A{1,1}, arxModel.A{1,2}, arxModel.A{1,3},...
+%     arxModel.A{2,1}, arxModel.A{2,2}, arxModel.A{2,3},...
+%     arxModel.A{3,1}, arxModel.A{3,2}, arxModel.A{3,3});
+% fprintf(fileID, '\nMatrix B=%dx%d\n', BSize(1,1), BSize(1,2));
+% fprintf(fileID, '%d %d %d ,%d %d %d ,%d %d %d :\n%d %d %d ,%d %d %d ,%d %d %d :\n%d %d %d ,%d %d %d ,%d %d %d ;\n',...
+%     arxModel.B{1,1}, arxModel.B{1,2}, arxModel.B{1,3},...
+%     arxModel.B{2,1}, arxModel.B{2,2}, arxModel.B{2,3},...
+%     arxModel.B{3,1}, arxModel.B{3,2}, arxModel.B{3,3});
+% fclose(fileID);
+% type ARXModel.arx
 
 % tf = d2c(idtf(m1arxX));
 % ss = idss(m1arxX);
