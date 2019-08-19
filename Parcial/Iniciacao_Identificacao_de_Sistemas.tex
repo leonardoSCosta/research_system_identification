@@ -118,39 +118,50 @@ Para que seja possível escolher um modelo que seja capaz de representar o siste
 
 Sabendo que o sistema obedece à estas propriedades podem ser utilizadas algumas simplificações que facilitam a decisão sobre qual tipo de modelo utilizar.
 	
-Em \textcite{hosseini2011comparison}, têm-se uma coletânea de métodos utilizados na detecção do grau de não-linearidade de um sistema. A fim de identificar se o robô a ser utilizado pode ser considerado como um Sistema Linear Invariante no Tempo (SLIT). Neste trabalho foi utilizada a técnica de Análise Harmônica \cite{hosseini2011comparison}. Esta é uma técnica que aparenta ser bem simples de ser aplicada e pode ser feita no domínio do tempo. Para utilizá-la basta excitar o sistema utilizando um sinal senoidal da forma $ y(t) = A*sen(\omega*t) $, e então, de acordo com \textcite{haber1985nonlinearity}, se o sistema é SLIT então não deve aparecer nenhuma sub harmônica no sinal de saída diferente das quais estão no sinal de entrada. Nas Figuras \ref{fig:Vx_SLIT} e \ref{fig:Vy_SLIT} têm-se o resultado obtido com os testes realizados, para a entrada o sinal utilizado foi de $ V_{x,y}(t) = 0.75*sin(t) $.
+Em \textcite{hosseini2011comparison}, têm-se uma coletânea de métodos utilizados na detecção do grau de não-linearidade de um sistema. A fim de identificar se o robô a ser utilizado pode ser considerado como um Sistema Linear Invariante no Tempo (SLIT). Neste trabalho foi utilizada a técnica de Análise Harmônica \cite{hosseini2011comparison}. Esta é uma técnica que aparenta ser bem simples de ser aplicada e pode ser feita no domínio do tempo. Para utilizá-la basta excitar o sistema utilizando um sinal senoidal da forma $ y(t) = A*sen(\omega*t) $, e então, de acordo com \textcite{haber1985nonlinearity}, se o sistema é SLIT então não deve aparecer nenhuma sub harmônica no sinal de saída diferente das quais estão no sinal de entrada. Nas Figuras \ref{fig:Vx_SLIT}, \ref{fig:Vy_SLIT} e \ref{fig:Vw_SLIT} têm-se o resultado obtido com os testes realizados, para a entrada o sinal utilizado foi de $ V_{x,y}(t) = 0.75*sin(t) $ e $V_{\theta}(t) = 5.4*sin(t)$.
 
 \begin{figure}[!ht]
 	\centering
-	\captionof{figure}{Resultado do teste de linearidade para o eixo X.}
-	\includegraphics[width=1\linewidth]{./Imagens/Vx.png}
-	\smallcaption{Fonte: Autor.}
-	\label{fig:Vx_SLIT}
-\end{figure} 
+	\begin{minipage}{.495\textwidth}
+		\centering
+		\captionof{figure}{Resultado do teste de linearidade para o eixo X.}
+		\includegraphics[width=1\linewidth]{./Imagens/Vx.png}
+		\smallcaption{Fonte: Autor.}
+		\label{fig:Vx_SLIT}
+	\end{minipage}
+	\begin{minipage}{.495\textwidth}
+		\centering
+		\captionof{figure}{Resultado do teste de linearidade para o eixo Y.}
+		\includegraphics[width=1\linewidth]{./Imagens/Vy.png}
+		\smallcaption{Fonte: Autor.}
+		\label{fig:Vy_SLIT}
+	\end{minipage}%
+\end{figure}
 
 \begin{figure}[!ht]
 	\centering
-	\captionof{figure}{Resultado do teste de linearidade para o eixo Y.}
-	\includegraphics[width=1\linewidth]{./Imagens/Vy.png}
+	\captionof{figure}{Resultado do teste de linearidade para o ângulo.}
+	\includegraphics[width=0.5\linewidth]{./Imagens/Vw.png}
 	\smallcaption{Fonte: Autor.}
-	\smallcaption{Legenda: Próximo da marca de 13.5s e 18.5s observa-se um grande ruído no sinal de saída, esse ruído é devido à região de \textit{overlap} das câmeras que captam a posição do robô, nessa região ocorre que a posição do robô é captada por duas ou mais câmeras diferentes, isso gera um erro de leitura na posição do robô, que acaba gerando este ruído na velocidade do mesmo.}
-	\label{fig:Vy_SLIT}
+	\label{fig:Vw_SLIT}
 \end{figure} 
+
+
 
 Nos testes realizados, ao desconsiderar os ruídos presentes na leitura, nota-se que não há grandes distorções no sinal de saída.
 
-Também é possível confirmar que não há presença de sub harmônicas no sinal de saída ao calcular a Transformada Discreta de Fourier (TDF). Nas Figuras \ref{fig:DFTVX} e \ref{fig:DFTVY} é possível ver o resultado deste cálculo. Isso mostra que pode ser feita uma aproximação do sistema para um sistema linear sem grandes perdas na precisão do modelo.
+Também é possível confirmar que não há presença de sub harmônicas no sinal de saída ao calcular a Transformada Discreta de Fourier (TDF). Nas Figuras \ref{fig:DFTVX}, \ref{fig:DFTVY} e \ref{fig:DFTVW} é possível ver o resultado deste cálculo. Isso mostra que o sistema pode ser considerado linear sem grandes perdas na precisão do modelo.
 
 \begin{figure}[!ht]
 	\centering
-	\begin{minipage}{.5\textwidth}
+	\begin{minipage}{.49\textwidth}
 		\centering
 		\captionof{figure}{TDF do sinal de entrada e saída em X.}
 		\includegraphics[width=1\linewidth]{./Imagens/DFT_Vx.png}
 		\smallcaption{Fonte: Autor.}
 		\label{fig:DFTVX}
 	\end{minipage}%
-	\begin{minipage}{.5\textwidth}
+	\begin{minipage}{.49\textwidth}
 		\centering
 		\captionof{figure}{TDF do sinal de entrada e saída em Y.}
 		\includegraphics[width=1\linewidth]{./Imagens/DFT_Vy.png}
@@ -158,6 +169,14 @@ Também é possível confirmar que não há presença de sub harmônicas no sina
 		\label{fig:DFTVY}
 	\end{minipage}
 \end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\captionof{figure}{TDF do sinal de entrada e saída em $\theta$.}
+	\includegraphics[width=0.49\linewidth]{./Imagens/DFT_Vw.png}
+	\smallcaption{Fonte: Autor.}
+	\label{fig:DFTVW}
+\end{figure} 
 
 
 \section{Formas de Perturbação de um Sistema}

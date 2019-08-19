@@ -3,7 +3,7 @@ Robo = "RoboReal/";
 %Robo = "gRSim/";
 
 %Sinal = "GBN/GBN_R0"; 
- Sinal = "PRBS/PRBS_R0_";
+Sinal = "PRBS/PRBS_R0_";
 % Sinal = "SINE/SINE_R0_";
 % Sinal = "STEP/STEP_R0_";
 
@@ -64,6 +64,7 @@ end
 
 grafico = figure;
 grafico.WindowState = 'maximized';
+[YP1 ,~,~] = ...
 compare(XRobo(meio:length(PosXX))  , ...
        arxModel{1}  , arxModel{2}  , ...
        armaxModel{1}, armaxModel{2}, 1);
@@ -72,7 +73,7 @@ saveas(gcf,Endereco+"Fig1.png");
 
 grafico = figure;
 grafico.WindowState = 'maximized';
-% [YPred  ,fitPred  ,] = 
+% [YPred  ,fitPred  ,] = ...
 compare(XRobo(meio:length(PosXX))  , ...
        arxModel{1}  , arxModel{2}  , ...
        armaxModel{1}, armaxModel{2}, nPred);
@@ -81,20 +82,20 @@ saveas(gcf,Endereco+"Fig2.png");
 
 grafico = figure;
 grafico.WindowState = 'maximized';
-% [Y10Pred,fit10Pred,] = 
+% [Y10Pred,fit10Pred,] = ...
 compare(XRobo(meio:length(PosXX))  , ...
        arxModel{1}  , arxModel{2}  , ...
        armaxModel{1}, armaxModel{2}, 10*nPred);
 grid on;
 saveas(gcf,Endereco+"Fig3.png");
 
-% aux = get(Y2Pred, 'OutputData');
-% Xpred = aux(:,1);
-% Ypred = aux(:,2);
-% AngPred = aux(:,3);
+aux = get(YP1{1}, 'OutputData');
+Xpred = aux(:,1);
+Ypred = aux(:,2);
+AngPred = aux(:,3);
 
-% mrse = MRSE(Xpred, PosXX, Ypred, PosYY, AngPred, Angle)
-% mvaf = MVAF(Xpred, PosXX, Ypred, PosYY, AngPred, Angle)
+mrse = MRSE(Xpred, PosXX(meio:end), Ypred, PosYY(meio:end), AngPred, Angle(meio:end))
+mvaf = MVAF(Xpred, PosXX(meio:end), Ypred, PosYY(meio:end), AngPred, Angle(meio:end))
 
 % figure;
 % bodeplot(idtf(m1arxX));

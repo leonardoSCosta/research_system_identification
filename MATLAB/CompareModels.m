@@ -13,15 +13,6 @@ EnderecoBase = "/home/leonardo/ic_identificacao/Testes/" + Robo + "/";
 testesPRBS = getTestFolderNames(EnderecoBase + "PRBS"); 
 testesGBN  = getTestFolderNames(EnderecoBase + "GBN");
 
-%% Opções dos modelos
-% Para o modelo ARX
-OptArx = arxOptions;
-OptArx.Focus = 'prediction';
-
-% Para o modelo ARMAX
-OptArmax = armaxOptions;
-OptArmax.Focus = 'prediction';
-
 %% Ordem dos modelos
 % Para o modelo ARX
 nOrdemInicialARX = 2;
@@ -33,97 +24,27 @@ nOrdemFinalARMAX = 5;
 
 %% Dados utilizados na identificação
 % Armazena os dados de todos os experimentos
-dadosRoboPRBS = cell(length(testesPRBS),1); 
-dadosRoboGBN  = cell(length(testesGBN) ,1); 
+% dadosRoboPRBS;
+% dadosRoboGBN;
 % Armazena a quantidade de dados de todos os experimentos
-nDadosPRBS = cell(length(testesPRBS),1); 
-nDadosGBN  = cell(length(testesGBN) ,1);
+% nDadosPRBS;
+% nDadosGBN;
 
 %% Geração dos modelos
 % Armazena os modelos gerados em uma matriz
 % do formato {Experimento,Ordem do modelo}
-arxModelPRBS   = cell(length(testesPRBS), nOrdemFinalARX-nOrdemInicialARX); 
-arxModelGBN    = cell(length(testesGBN) , nOrdemFinalARX-nOrdemInicialARX); 
-armaxModelPRBS = cell(length(testesPRBS), nOrdemFinalARMAX-nOrdemInicialARMAX);
-armaxModelGBN  = cell(length(testesGBN) , nOrdemFinalARMAX-nOrdemInicialARMAX); 
-                   
-EnderecoTeste = EnderecoBase + "PRBS/";
-NK = [1 1 1;1 1 1;1 1 1];
 
-% Utilizando o PRBS
-for n=1 :1: length(testesPRBS)
-    [dadosRoboPRBS{n},nDadosPRBS{n}]= getIDData(EnderecoTeste + testesPRBS(n) + "/");
-    for ordem = nOrdemInicialARX :1: nOrdemFinalARX
-        NA = [ordem ordem ordem;...
-              ordem ordem ordem;...
-              ordem ordem ordem];
-          
-        NB = [ordem ordem ordem;...
-              ordem ordem ordem;...
-              ordem ordem ordem];
-          
-        NC = [ordem ;...
-              ordem ;...
-              ordem ];
-                  
-        arxModelPRBS{n,ordem - nOrdemInicialARX+1} = arx(dadosRoboPRBS{n}(1:nDadosPRBS{n}/2),[NA, NB, NK], OptArx);
-        arxModelPRBS{n,ordem - nOrdemInicialARX+1}.Name = "ARX_PRBS_" + n;
-    end
-    
-    for ordem = nOrdemInicialARMAX :1: nOrdemFinalARMAX
-        NA = [ordem ordem ordem;...
-              ordem ordem ordem;...
-              ordem ordem ordem];
-          
-        NB = [ordem ordem ordem;...
-              ordem ordem ordem;...
-              ordem ordem ordem];
-          
-        NC = [ordem ;...
-              ordem ;...
-              ordem ];
-                  
-        armaxModelPRBS{n,ordem - nOrdemInicialARMAX+1} = armax(dadosRoboPRBS{n}(1:nDadosPRBS{n}/2),[NA NB NC NK], OptArmax);
-        armaxModelPRBS{n,ordem - nOrdemInicialARMAX+1}.Name = "ARMAX_PRBS_" + n;
-    end
-end
+[arxModelPRBS, armaxModelPRBS, dadosRoboPRBS, nDadosPRBS] = ...
+    createArxArmaxModels(testesPRBS, 'PRBS' ,...
+    nOrdemInicialARX  , nOrdemFinalARX      ,...
+    nOrdemInicialARMAX, nOrdemFinalARMAX    ,...
+    EnderecoBase);
 
-EnderecoTeste = EnderecoBase + "GBN/";
-
-% Utilizando o GBN
-for n=1 :1: length(testesGBN)
-    [dadosRoboGBN{n},nDadosGBN{n}]= getIDData(EnderecoTeste + testesGBN(n) + "/");
-    for ordem = nOrdemInicialARX :1: nOrdemFinalARX
-        NA = [ordem ordem ordem;...
-              ordem ordem ordem;...
-              ordem ordem ordem];
-          
-        NB = [ordem ordem ordem;...
-              ordem ordem ordem;...
-              ordem ordem ordem];
-          
-        
-        arxModelGBN{n,ordem - nOrdemInicialARX+1} = arx(dadosRoboGBN{n}(1:nDadosGBN{n}/2),[NA, NB, NK], OptArx);
-        arxModelGBN{n,ordem - nOrdemInicialARX+1}.Name = "ARX_GBN_" + n;
-    end
-    
-    for ordem = nOrdemInicialARMAX :1: nOrdemFinalARMAX
-        NA = [ordem ordem ordem;...
-              ordem ordem ordem;...
-              ordem ordem ordem];
-          
-        NB = [ordem ordem ordem;...
-              ordem ordem ordem;...
-              ordem ordem ordem];
-        
-        NC = [ordem ;...
-              ordem ;...
-              ordem ];  
-          
-        armaxModelGBN{n,ordem - nOrdemInicialARMAX+1} = armax(dadosRoboGBN{n}(1:nDadosGBN{n}/2),[NA NB NC NK], OptArmax);
-        armaxModelGBN{n,ordem - nOrdemInicialARMAX+1}.Name = "ARMAX_GBN_" + n;
-    end
-end
+[arxModelGBN, armaxModelGBN, dadosRoboGBN, nDadosGBN] = ...
+    createArxArmaxModels(testesGBN, 'GBN',...
+    nOrdemInicialARX  , nOrdemFinalARX   ,...
+    nOrdemInicialARMAX, nOrdemFinalARMAX ,...
+    EnderecoBase);
 
 %% Analisa os modelos gerados para determinar os melhores
 melhoresARXPRBS   = zeros(length(testesPRBS), nOrdemFinalARX-nOrdemInicialARX    );
@@ -184,78 +105,33 @@ end
 nPredicoes = 10; % Número de incremento das predições
 nMultMax = 5; % Multiplicador do número máximo de predições
 
-% Modelo ARX
-melhoresARXPRBS = returnIndex(find(melhoresARXPRBS), int16(length(testesPRBS)));
+melhoresARXPRBS   = returnIndex(find(melhoresARXPRBS)    ,...
+                                int16(length(testesPRBS)));
+melhoresARMAXPRBS = returnIndex(find(melhoresARMAXPRBS)  ,...
+                                int16(length(testesPRBS)));
+melhoresARXGBN    = returnIndex(find(melhoresARXGBN)     ,... 
+                                int16(length(testesGBN)));
+melhoresARMAXGBN  = returnIndex(find(melhoresARMAXGBN)   ,... 
+                                int16(length(testesGBN)));
 
-EnderecoTeste = EnderecoBase + "PRBS/";
-
-for p=1 :nPredicoes: nPredicoes*nMultMax
-    
-    grafico = figure;
-    grafico.WindowState = 'maximized';
-    
-    %legenda = cell(length(melhoresARXPRBS)+1,1);    
-    
-    for n=1 :1: length(melhoresARXPRBS)
-        exp = int16(melhoresARXPRBS(2,n));
-
-        [auxComp, fit, ~] = compare(dadosRoboPRBS{exp}(int16(findMiddle(nDadosPRBS{exp})):int16(nDadosPRBS{exp})), ...
-                            arxModelPRBS{exp, melhoresARXPRBS(1,n)},...
-                            p);
-                        
-        saidaReal = get(dadosRoboPRBS{exp}, 'OutputData');% X, Y, Angulo
-        saidaReal = saidaReal(findMiddle(nDadosPRBS{exp}):nDadosPRBS{exp}, :);
-        saidaModelo = get(auxComp, 'OutputData');% X, Y, Angulo
-        tempo = findMiddle(nDadosPRBS{exp}) :1: nDadosPRBS{exp};
-        tempo = tempo .*0.032;
-                
-        if n==1
-            subplot(3,1,1);
-            title(p + " Step Prediction");
-            hold on; grid on;
-            plot(tempo, saidaReal(:,1));
-            legenda{1} = "Dados de validação";
-            legend(legenda);
-
-            subplot(3,1,2);
-            hold on; grid on;
-            plot(tempo, saidaReal(:,2));
-            legenda{1} = "Dados de validação";
-            legend(legenda);
-
-            subplot(3,1,3);
-            hold on; grid on;
-            plot(tempo, saidaReal(:,3));
-            legenda{1} = "Dados de validação";
-            legend(legenda);
-        end
+EnderecoTeste = EnderecoBase + "PRBS/ARX_PRBS";
+createGraph(arxModelPRBS , melhoresARXPRBS, nPredicoes   , nMultMax, ...
+            dadosRoboPRBS, nDadosPRBS     , EnderecoTeste, ....
+            nOrdemInicialARX, 'ARX PRBS');
         
-        subplot(3,1,1);
-        hold on; grid on;
-        plot(tempo,  saidaModelo(:,1));
-        ylabel('Posição X');
-        legenda{n+1} = "Ordem:" + melhoresARXPRBS(1,n) + " Exp:" + exp + " Fit:" + fit(1) + "%";
-        legend(legenda);
+EnderecoTeste = EnderecoBase + "PRBS/ARMAX_PRBS";
+createGraph(armaxModelPRBS, melhoresARMAXPRBS, nPredicoes   , nMultMax, ...
+            dadosRoboPRBS , nDadosPRBS       , EnderecoTeste, ...
+            nOrdemInicialARMAX, 'ARMAX PRBS');
         
-        subplot(3,1,2);
-        hold on; grid on;
-        plot(tempo,  saidaModelo(:,2));
-        ylabel('Posição Y');
-        legenda{n+1} = "Ordem:" + melhoresARXPRBS(1,n) + " Exp:" + exp + " Fit:" + fit(2) + "%";
-        legend(legenda);
+EnderecoTeste = EnderecoBase + "GBN/ARX_GBN";
+createGraph(arxModelGBN , melhoresARXGBN, nPredicoes   , nMultMax, ...
+            dadosRoboGBN, nDadosGBN     , EnderecoTeste, ...
+            nOrdemInicialARX, 'ARX GBN');
         
-        subplot(3,1,3);
-        hold on; grid on;
-        plot(tempo,  saidaModelo(:,3));
-        ylabel('Ângulo');
-        legenda{n+1} = "Ordem:" + melhoresARXPRBS(1,n) + " Exp:" + exp + " Fit:" + fit(3) + "%";
-        legend(legenda);
+EnderecoTeste = EnderecoBase + "GBN/ARMAX_GBN";
+createGraph(armaxModelGBN, melhoresARMAXGBN, nPredicoes   , nMultMax, ...
+            dadosRoboGBN , nDadosGBN       , EnderecoTeste, ...
+            nOrdemInicialARMAX, 'ARMAX GBN');
 
-    end
-    
-    saveas(gcf,EnderecoTeste+"ARX_PRBS"+".png");
-end
-
-
-
-%Modelo ARMAX
+%% Gera gráficos de performance dos modelos
