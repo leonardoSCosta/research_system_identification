@@ -135,3 +135,5 @@ createGraph(armaxModelGBN, melhoresARMAXGBN, nPredicoes   , nMultMax, ...
             nOrdemInicialARMAX, 'ARMAX GBN');
 
 %% Gera gráficos de performance dos modelos
+
+createFitBarGraph(arxModelPRBS, armaxModelPRBS, arxModelGBN, armaxModelGBN, EnderecoBase);
