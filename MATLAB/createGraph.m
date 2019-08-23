@@ -1,10 +1,11 @@
-function createGraph(models, bestModels, nPred, nMultMax, robotData, nData, baseAddress, initialOrder, modelName)
+function createGraph(models, bestModels, nPred, nMultMax, robotData, nData, baseAddress, initialOrder, modelName, inputParam)
 %createGraph Cria os graficos para o modelo fornecido e teste fornecido
 
 for p=1 :nPred: nPred*nMultMax
     
     grafico = figure;
     grafico.WindowState = 'maximized';
+    pause(1);
         
     for n=1 :1: length(bestModels)
         exp = int16(bestModels(2,n));
@@ -43,19 +44,19 @@ for p=1 :nPred: nPred*nMultMax
         subplot(3,1,1);
         plot(tempo,  saidaModelo(:,1));
         ylabel('Posição X [m]');
-        legendaX{n+1} = "Ordem:" + (bestModels(1,n)+initialOrder-1) + " Exp:" + exp + " Fit:" + fit(1) + "%";
+        legendaX{n+1} = "Ordem:" + (bestModels(1,n)+initialOrder-1) + " Exp:" + exp + " Fit:" + fit(1) + "% " + inputParam{exp}{3,1};
         legend(legendaX);
         
         subplot(3,1,2);
         plot(tempo,  saidaModelo(:,2));
         ylabel('Posição Y [m]');
-        legendaY{n+1} = "Ordem:" + (bestModels(1,n)+initialOrder-1) + " Exp:" + exp + " Fit:" + fit(2) + "%";
+        legendaY{n+1} = "Ordem:" + (bestModels(1,n)+initialOrder-1) + " Exp:" + exp + " Fit:" + fit(2) + "% " + inputParam{exp}{3,1};
         legend(legendaY);
         
         subplot(3,1,3);
         plot(tempo,  saidaModelo(:,3));
         ylabel('Ângulo [rad]');
-        legendaA{n+1} = "Ordem:" + (bestModels(1,n)+initialOrder-1) + " Exp:" + exp + " Fit:" + fit(3) + "%";
+        legendaA{n+1} = "Ordem:" + (bestModels(1,n)+initialOrder-1) + " Exp:" + exp + " Fit:" + fit(3) + "% " + inputParam{exp}{3,1};
         legend(legendaA);
 
     end

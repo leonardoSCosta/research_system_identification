@@ -1,13 +1,14 @@
 clear; close all;
-Robo = "RoboReal/"; 
-%Robo = "gRSim/";
+%Robo = "RoboReal/"; 
+Robo = "gRSim/";
+%Robo = "TestesVelhos/";
 
 %Sinal = "GBN/GBN_R0"; 
-Sinal = "PRBS/PRBS_R0_";
+%Sinal = "PRBS/PRBS_R0_";
 % Sinal = "SINE/SINE_R0_";
 % Sinal = "STEP/STEP_R0_";
-
-nTeste = "3/";
+Sinal = "Teste_Reparametrizado";
+nTeste = "/";
 
 Endereco = "/home/leonardo/ic_identificacao/Testes/" + Robo + Sinal + nTeste ;
 %Carrega os dados do experimento
@@ -62,32 +63,34 @@ else
     meio = meio/2;
 end
 
+tf = tfest(XRobo,10)%(idtf(arxModel{1}))
+
 grafico = figure;
 grafico.WindowState = 'maximized';
 [YP1 ,~,~] = ...
 compare(XRobo(meio:length(PosXX))  , ...
        arxModel{1}  , arxModel{2}  , ...
-       armaxModel{1}, armaxModel{2}, 1);
+       armaxModel{1}, tf, 1);
 grid on;
 saveas(gcf,Endereco+"Fig1.png");
 
-grafico = figure;
-grafico.WindowState = 'maximized';
-% [YPred  ,fitPred  ,] = ...
-compare(XRobo(meio:length(PosXX))  , ...
-       arxModel{1}  , arxModel{2}  , ...
-       armaxModel{1}, armaxModel{2}, nPred);
-grid on;
-saveas(gcf,Endereco+"Fig2.png");
-
-grafico = figure;
-grafico.WindowState = 'maximized';
-% [Y10Pred,fit10Pred,] = ...
-compare(XRobo(meio:length(PosXX))  , ...
-       arxModel{1}  , arxModel{2}  , ...
-       armaxModel{1}, armaxModel{2}, 10*nPred);
-grid on;
-saveas(gcf,Endereco+"Fig3.png");
+% grafico = figure;
+% grafico.WindowState = 'maximized';
+% % [YPred  ,fitPred  ,] = ...
+% compare(XRobo(meio:length(PosXX))  , ...
+%        arxModel{1}  , arxModel{2}  , ...
+%        armaxModel{1}, armaxModel{2}, nPred);
+% grid on;
+% saveas(gcf,Endereco+"Fig2.png");
+% 
+% grafico = figure;
+% grafico.WindowState = 'maximized';
+% % [Y10Pred,fit10Pred,] = ...
+% compare(XRobo(meio:length(PosXX))  , ...
+%        arxModel{1}  , arxModel{2}  , ...
+%        armaxModel{1}, armaxModel{2}, 10*nPred);
+% grid on;
+% saveas(gcf,Endereco+"Fig3.png");
 
 aux = get(YP1{1}, 'OutputData');
 Xpred = aux(:,1);
@@ -122,7 +125,6 @@ mvaf = MVAF(Xpred, PosXX(meio:end), Ypred, PosYY(meio:end), AngPred, Angle(meio:
 % fclose(fileID);
 % type ARXModel.arx
 
-% tf = d2c(idtf(m1arxX));
 % ss = idss(m1arxX);
 % tfXN = tf.Numerator{1,1}+tf.Numerator{1,2}+tf.Numerator{1,3};
 % tfXD = tf.Denominator{1,1}+tf.Denominator{1,2}+tf.Denominator{1,3};

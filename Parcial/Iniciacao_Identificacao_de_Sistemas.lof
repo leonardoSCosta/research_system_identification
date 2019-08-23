@@ -2,26 +2,42 @@
 \boolfalse {citerequest}\boolfalse {citetracker}\boolfalse {pagetracker}\boolfalse {backtracker}\relax
 \babel@toc {brazil}{}
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {1}{\ignorespaces Rob\IeC {\^o} utilizado pela equipe RoboFEI.\relax }}{6}{figure.caption.4}%
+\contentsline {figure}{\numberline {1}{\ignorespaces Rob\IeC {\^o} utilizado pela equipe RoboFEI.\relax }}{8}{figure.caption.5}%
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {2}{\ignorespaces Diagrama de blocos do sistema de controle de posi\IeC {\c c}\IeC {\~a}o.\relax }}{7}{figure.caption.5}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Diagrama de blocos do sistema de controle de posi\IeC {\c c}\IeC {\~a}o.\relax }}{8}{figure.caption.6}%
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {3}{\ignorespaces Diagrama de blocos do software de aquisi\IeC {\c c}\IeC {\~a}o de dados.\relax }}{7}{figure.caption.6}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Diagrama de blocos do software de aquisi\IeC {\c c}\IeC {\~a}o de dados.\relax }}{9}{figure.caption.7}%
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {4}{\ignorespaces Resultado do teste de linearidade para o eixo X.\relax }}{9}{figure.caption.7}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Resultado do teste de linearidade para o eixo X.\relax }}{11}{figure.caption.8}%
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {5}{\ignorespaces Resultado do teste de linearidade para o eixo Y.\relax }}{9}{figure.caption.7}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Resultado do teste de linearidade para o eixo Y.\relax }}{11}{figure.caption.8}%
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {6}{\ignorespaces Resultado do teste de linearidade para o \IeC {\^a}ngulo.\relax }}{10}{figure.caption.8}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Resultado do teste de linearidade para o \IeC {\^a}ngulo.\relax }}{12}{figure.caption.9}%
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {7}{\ignorespaces TDF do sinal de entrada e sa\IeC {\'\i }da em X.\relax }}{10}{figure.caption.9}%
+\contentsline {figure}{\numberline {7}{\ignorespaces TDF do sinal de entrada e sa\IeC {\'\i }da em X.\relax }}{12}{figure.caption.10}%
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {8}{\ignorespaces TDF do sinal de entrada e sa\IeC {\'\i }da em Y.\relax }}{10}{figure.caption.9}%
+\contentsline {figure}{\numberline {8}{\ignorespaces TDF do sinal de entrada e sa\IeC {\'\i }da em Y.\relax }}{12}{figure.caption.10}%
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {9}{\ignorespaces TDF do sinal de entrada e sa\IeC {\'\i }da em $\theta $.\relax }}{10}{figure.caption.10}%
+\contentsline {figure}{\numberline {9}{\ignorespaces TDF do sinal de entrada e sa\IeC {\'\i }da em $\theta $.\relax }}{12}{figure.caption.11}%
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {10}{\ignorespaces Gerador de sinais PRBS\relax }}{11}{figure.caption.11}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Gerador de sinais PRBS\relax }}{13}{figure.caption.12}%
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {11}{\ignorespaces PRBS gerado atrav\IeC {\'e}s do MatLab\IeC {\textregistered }\relax }}{11}{figure.caption.11}%
+\contentsline {figure}{\numberline {11}{\ignorespaces PRBS gerado atrav\IeC {\'e}s do MatLab\IeC {\textregistered }\relax }}{13}{figure.caption.12}%
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {12}{\ignorespaces Exemplo de sinal GBN.\relax }}{12}{figure.caption.12}%
+\contentsline {figure}{\numberline {12}{\ignorespaces Exemplo de sinal GBN.\relax }}{14}{figure.caption.13}%
+\defcounter {refsection}{0}\relax
+\contentsline {figure}{\numberline {13}{\ignorespaces Software de aquisi\IeC {\c c}\IeC {\~a}o de dados.\relax }}{23}{figure.caption.15}%
+\defcounter {refsection}{0}\relax
+\contentsline {figure}{\numberline {14}{\ignorespaces Teste inicial do modelo gerado no grSim.\relax }}{24}{figure.caption.16}%
+\defcounter {refsection}{0}\relax
+\contentsline {figure}{\numberline {15}{\ignorespaces Descontinuidade de $\theta $.\relax }}{25}{figure.caption.17}%
+\defcounter {refsection}{0}\relax
+\contentsline {figure}{\numberline {16}{\ignorespaces Varia\IeC {\c c}\IeC {\~a}o cont\IeC {\'\i }nua de $\theta $.\relax }}{25}{figure.caption.17}%
+\defcounter {refsection}{0}\relax
+\contentsline {figure}{\numberline {17}{\ignorespaces Performance dos modelos ARX gerados a partir de um sinal PRBS.\relax }}{26}{figure.caption.18}%
+\defcounter {refsection}{0}\relax
+\contentsline {figure}{\numberline {18}{\ignorespaces Performance dos modelos ARX gerados a partir de um sinal GBN.\relax }}{27}{figure.caption.19}%
+\defcounter {refsection}{0}\relax
+\contentsline {figure}{\numberline {19}{\ignorespaces Performance dos modelos ARMAX gerados a partir de um sinal PRBS.\relax }}{28}{figure.caption.20}%
+\defcounter {refsection}{0}\relax
+\contentsline {figure}{\numberline {20}{\ignorespaces Performance dos modelos ARMAX gerados a partir de um sinal GBN.\relax }}{28}{figure.caption.21}%

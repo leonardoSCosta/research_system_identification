@@ -16,8 +16,8 @@ fitModelosPRBS = arxPRBS{1, 1}.Report.Fit.FitPercent';
 fitModelosGBN  =  arxGBN{1, 1}.Report.Fit.FitPercent';
 
 boxFig = figure;
-
-figure;
+boxFig.WindowState = 'maximized';
+pause(1);
 for test = 1 :1: prbsSize
     for order = 1 :1: arxOrderSize
         if test+order ~= 2
@@ -29,10 +29,14 @@ end
 createBar(fitModelosPRBS, prbsSize*arxOrderSize,...
     'Índice NRMSE para cada modelo do tipo ARX gerado com PRBS');
 
+saveas(gcf,baseAddress+"ARXPRBS_bar.png");
+
 auxFit = fitModelosPRBS;
 fitModelosPRBS = armaxPRBS{1, 1}.Report.Fit.FitPercent';
 
-figure;
+boxFig = figure;
+boxFig.WindowState = 'maximized';
+pause(1);
 for test = 1 :1: prbsSize
     for order = 1 :1: armaxOrderSize
         if test+order ~= 2
@@ -43,11 +47,14 @@ end
 
 createBar(fitModelosPRBS, prbsSize*armaxOrderSize,...
     'Índice NRMSE para cada modelo do tipo ARMAX gerado com PRBS');
+saveas(gcf,baseAddress+"ARMAXPRBS_bar.png");
 
 auxFit = [auxFit , fitModelosPRBS];
 
 % GBN
-figure;
+boxFig = figure;
+boxFig.WindowState = 'maximized';
+pause(1);
 for test = 1 :1: gbnSize
     for order = 1 :1: arxOrderSize
         if test+order ~= 2
@@ -58,12 +65,15 @@ end
 
 createBar(fitModelosGBN, gbnSize*arxOrderSize,...
     'Índice NRMSE para cada modelo do tipo ARX gerado com GBN');
+saveas(gcf,baseAddress+"ARXGBN_bar.png");
 
 auxFit = [auxFit, fitModelosGBN];
 
 fitModelosGBN  =  armaxGBN{1, 1}.Report.Fit.FitPercent';
 
-figure;
+boxFig = figure;
+boxFig.WindowState = 'maximized';
+pause(1);
 for test = 1 :1: gbnSize
     for order = 1 :1: armaxOrderSize
         if test+order ~= 2
@@ -74,10 +84,11 @@ end
 
 createBar(fitModelosGBN, gbnSize*armaxOrderSize,...
     'Índice NRMSE para cada modelo do tipo ARMAX gerado com GBN');
+saveas(gcf,baseAddress+"ARMAXGBN_bar.png");
 
 %% Gera boxplot dos fits
 
-figure(boxFig);
+figure;
 auxFit = [auxFit,fitModelosGBN];
 boxplot(auxFit, 'Colors','mkg'); hold on; grid on;
 title('Box Plot de cada tipo de modelo para o eixos $X,Y$ e $\theta$', 'Interpreter', 'Latex', 'FontSize', 12);

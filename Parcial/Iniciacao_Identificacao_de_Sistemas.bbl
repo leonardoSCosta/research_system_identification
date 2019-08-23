@@ -47,6 +47,40 @@
       \field{year}{2004}
       \true{nocite}
     \endentry
+    \entry{beer1991er}{misc}{}
+      \name{author}{2}{}{%
+        {{uniquename=0,uniquepart=base,hash=1ea66b12ea8cce01af2efa57579505d6}{%
+           family={BEER},
+           familyi={B\bibinitperiod},
+           given={FERDINAND\bibnamedelima PIERRE},
+           giveni={F\bibinitperiod\bibinitdelim P\bibinitperiod},
+           givenun=0}}%
+        {{uniquename=0,uniquepart=base,hash=3eccbd35232ac59cbd05069bb6ae94e1}{%
+           family={JOHNSTON},
+           familyi={J\bibinitperiod},
+           given={Jr},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {McGraw-Hill, Brasil}%
+      }
+      \strng{namehash}{ba41b7afbce28a00e4e31041eddc28d7}
+      \strng{fullhash}{ba41b7afbce28a00e4e31041eddc28d7}
+      \strng{bibnamehash}{ba41b7afbce28a00e4e31041eddc28d7}
+      \strng{authorbibnamehash}{ba41b7afbce28a00e4e31041eddc28d7}
+      \strng{authornamehash}{ba41b7afbce28a00e4e31041eddc28d7}
+      \strng{authorfullhash}{ba41b7afbce28a00e4e31041eddc28d7}
+      \field{sortinit}{B}
+      \field{sortinithash}{276475738cc058478c1677046f857703}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{ER Mec{\^{a}}nica Vetorial para Engenheiros, v. 1 e 2, S{\~{a}}o Paulo: Makron}
+      \field{year}{1991}
+      \true{nocite}
+    \endentry
     \entry{haber1985nonlinearity}{article}{}
       \name{author}{1}{}{%
         {{uniquename=0,uniquepart=base,hash=276f65368dd48fe0853c91c3957ce46f}{%
@@ -256,6 +290,36 @@
       \field{pages}{531\bibrangedash 534}
       \range{pages}{4}
     \endentry
+    \entry{verySmallMendes}{thesis}{}
+      \name{author}{1}{}{%
+        {{uniquename=0,uniquepart=base,hash=6bfa153394e1b8ed8f3c3a155a734ca1}{%
+           family={Mendes},
+           familyi={M\bibinitperiod},
+           given={Ellon\bibnamedelima Paiva},
+           giveni={E\bibinitperiod\bibinitdelim P\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{institution}{1}{%
+        {Universidade Federal do Rio Grande do Norte}%
+      }
+      \strng{namehash}{6bfa153394e1b8ed8f3c3a155a734ca1}
+      \strng{fullhash}{6bfa153394e1b8ed8f3c3a155a734ca1}
+      \strng{bibnamehash}{6bfa153394e1b8ed8f3c3a155a734ca1}
+      \strng{authorbibnamehash}{6bfa153394e1b8ed8f3c3a155a734ca1}
+      \strng{authornamehash}{6bfa153394e1b8ed8f3c3a155a734ca1}
+      \strng{authorfullhash}{6bfa153394e1b8ed8f3c3a155a734ca1}
+      \field{sortinit}{M}
+      \field{sortinithash}{cfd219b90152c06204fab207bc6c7cab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{bookpagination}{sheet}
+      \field{title}{Identifica{\c{c}}{\~{a}}o em tempo real de modelo din{\^{a}}mico de rob{\^{o}} m{\'{o}}vel com acionamento diferencial e zona morta}
+      \field{type}{mathesis}
+      \field{year}{2012}
+      \true{nocite}
+    \endentry
     \entry{ogata2002modern}{book}{}
       \name{author}{2}{}{%
         {{uniquename=0,uniquepart=base,hash=72cb1e667ce543119df1b777c0db24de}{%
@@ -319,6 +383,32 @@
       \field{title}{Procedimento para identifica{\c{c}}{\~{a}}o de sistemas din{\^{a}}micos em ambiente industrial}
       \field{type}{phdthesis}
       \field{year}{2013}
+      \true{nocite}
+    \endentry
+    \entry{verySmallPereira}{article}{}
+      \name{author}{1}{}{%
+        {{uniquename=0,uniquepart=base,hash=bfca11ff92a765c3da0328792312ff6c}{%
+           family={Pereira},
+           familyi={P\bibinitperiod},
+           given={GAS},
+           giveni={G\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{bfca11ff92a765c3da0328792312ff6c}
+      \strng{fullhash}{bfca11ff92a765c3da0328792312ff6c}
+      \strng{bibnamehash}{bfca11ff92a765c3da0328792312ff6c}
+      \strng{authorbibnamehash}{bfca11ff92a765c3da0328792312ff6c}
+      \strng{authornamehash}{bfca11ff92a765c3da0328792312ff6c}
+      \strng{authorfullhash}{bfca11ff92a765c3da0328792312ff6c}
+      \field{sortinit}{P}
+      \field{sortinithash}{8d51b3d5b78d75b54308d706b9bbe285}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Belo Horizonte, UFMG}
+      \field{title}{Identifica{\c{c}}{\~{a}}o e controle de micro-rob{\^{o}}s m{\'{o}}veis}
+      \field{year}{2000}
       \true{nocite}
     \endentry
     \entry{raimundo2013simulaccao}{article}{}
@@ -396,6 +486,34 @@
       \true{nocite}
       \field{pages}{149\bibrangedash 162}
       \range{pages}{14}
+    \endentry
+    \entry{tangirala2014principles}{book}{}
+      \name{author}{1}{}{%
+        {{uniquename=0,uniquepart=base,hash=6a9e441507f1fda0bb8b2b290a27c17a}{%
+           family={Tangirala},
+           familyi={T\bibinitperiod},
+           given={Arun\bibnamedelima K},
+           giveni={A\bibinitperiod\bibinitdelim K\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Crc Press}%
+      }
+      \strng{namehash}{6a9e441507f1fda0bb8b2b290a27c17a}
+      \strng{fullhash}{6a9e441507f1fda0bb8b2b290a27c17a}
+      \strng{bibnamehash}{6a9e441507f1fda0bb8b2b290a27c17a}
+      \strng{authorbibnamehash}{6a9e441507f1fda0bb8b2b290a27c17a}
+      \strng{authornamehash}{6a9e441507f1fda0bb8b2b290a27c17a}
+      \strng{authorfullhash}{6a9e441507f1fda0bb8b2b290a27c17a}
+      \field{sortinit}{T}
+      \field{sortinithash}{6f7aff9db9dcfeb7f95fd5bbd2f78df9}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Principles of system identification: theory and practice}
+      \field{year}{2014}
+      \true{nocite}
     \endentry
     \entry{tulleken1990generalized}{article}{}
       \name{author}{1}{}{%
