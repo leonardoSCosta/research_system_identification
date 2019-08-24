@@ -210,6 +210,13 @@ Nesta seção serão apresentadas duas formas de perturbação utilizando sinais
 
 Como dito anteriormente, nem todo sinal pode ser utilizado para se obter um bom modelo, em \textcite{ljung1987system} são mostradas diversas propriedades estatísticas de um sinal que o tornam ótimo para a identificação de sistemas. No caso do PRBS, duas propriedades interessantes são que sua média tende assintoticamente à zero e sua covariância se aproxima à do ruído branco à medida que sua duração tende ao infinito \cite{orenstein2013procedimento}.
 
+A parametrização de qualquer sinal para a excitação de um sistema não é uma tarefa simples e pode variar consideravelmente de um sistema para o outro, porém, existem algumas dicas que podem ser aplicadas de forma geral. De acordo com \textcite{aguirre2004introduccao}, é importante que o período do sinal PRBS não seja menor que a menor constante de tempo do sistema $(\tau_{min})$. Além disso, \textcite{aguirre2004introduccao} propõe uma forma de estimar o tempo de troca de nível $(T_{b})$. Esse é um parâmetro importante, pois, caso seja muito pequeno, o sistema não terá tempo suficiente para responder às mudanças de nível e se for muito longo o sinal irá ficar semelhante à um degrau, o que não é interessante para o processo de identificação do modelo. Portanto, para \textcite{aguirre2004introduccao}, o valor de $T_{b}$ pode ser determinado a partir da Equação \ref{eq:TB}. Onde para sistemas lineares é comum escolher um valor próximo do limite inferior.
+
+\begin{equation}
+\label{eq:TB}
+\frac{\tau_{min}}{10} \leq T_{b} \leq \frac{\tau_{min}}{3}
+\end{equation}
+
 \subsection{Generalized Binary Noise (GBN)}
 
 De acordo com \textcite{orenstein2013procedimento}, o ruído binário é um tipo de sinal que pode assumir somente dois níveis. Diferente do PRBS o GBN é totalmente aleatório, a probabilidade de troca de nível $ p $ é o que define se no próximo instante o nível atual será mantido, em \textcite{tulleken1990generalized} mostra-se que o valor de $ p $ deve ser definido de acordo com o tipo de sistema a ser identificado, variando de acordo com a ordem do sistema. Na Figura \ref{fig:GBN_Sig} tem-se um exemplo de um GBN com $ p=0.95 $.
@@ -530,6 +537,8 @@ Nesta seção serão apresentados os modelos estimados, assim como a análise do
 
 Todos os dados obtidos foram coletados utilizando o robô real no laboratório da equipe RoboFEI, os testes foram feitos em sequência utilizando o mesmo robô. Devido ao tamanho reduzido do campo, em alguns momentos houveram pequenas colisões do robô com os limites do campo mas não foi algo que prejudicasse significativamente os dados obtidos.
 
+Nos modelos identificados, foi considerado como sendo a saída a posição do robô $(X,Y,\theta)$ e como entrada a velocidade enviada. A velocidade medida não foi considerada devido ao ruído presente nas leituras. Para checar se a inclusão da velocidade medida causará impactos positivos no modelo serão feitos alguns testes no futuro.
+
 Foram realizados $14$ testes, sendo, $7$ utilizando o GBN como sinal de entrada e $7$ com o PRBS, todos foram amostrados num período de $32 ms$ e os sinais foram aplicados simultaneamente nas três entradas do robô.
 
 Para o GBN os valores de $p$ utilizados foram $p = \{0.5,0.8,0.9,0.35,0.5,0.7,0.9\}$, para cada teste, e $T = 100ms$. Foram feitos alguns testes utilizando um valores menores de $T$, porém, os modelos obtidos com esses dados não foram satisfatórios.
@@ -562,7 +571,7 @@ Também é possível ver que o melhor dos modelos foi gerado utilizando o sinal 
 
 \subsection{ARMAX}
 
-Assim como para o modelo ARX, para o ARMAX também foram estimados modelos de ordem $2$ a $5$. Nas Figuras \ref{fig:barARMAXPBS} e \ref{fig:barARMAXGBN} têm-se a performance de cada um dos modelos gerados para os sinais PRBS e GBN, respectivamente. Novamente, os gráficos dessas figuras representam o índice nRMSE para cada eixo de cada modelo gerado.
+Para o ARMAX também foram estimados modelos de ordem $2$ a $5$. Nas Figuras \ref{fig:barARMAXPBS} e \ref{fig:barARMAXGBN} têm-se a performance de cada um dos modelos gerados para os sinais PRBS e GBN, respectivamente. Novamente, os gráficos dessas figuras representam o índice nRMSE para cada eixo de cada modelo gerado.
 
 \begin{figure}[!ht]
 	\centering
@@ -579,6 +588,10 @@ Assim como para o modelo ARX, para o ARMAX também foram estimados modelos de or
 	\smallcaption{ Fonte: Autor.}
 	\label{fig:barARMAXGBN}
 \end{figure}
+
+Assim como o que ocorreu para os modelos ARX, para o modelo ARMAX também nota-se que não há um aumento expressivo na precisão do modelo ao utilizar uma ordem maior do que $2$.
+
+Ao comparar os melhores modelos ARX e ARMAX, i.e. 13,14,15 e 16 da Figura \ref{fig:barARMAXGBN} e \ref{fig:barARXGBN}, respectivamente, também não há uma diferença maior que $1\%$. O que torna o modelo ARX melhor, devido à sua simplicidade em relação ao ARMAX.
 
 \chapter{Cronograma}
 
@@ -600,6 +613,22 @@ Na sexta etapa serão realizados os testes utilizando os modelos adquiridos ante
 A sétima etapa consiste em aprofundar a pesquisa sobre o terceiro método de identificação escolhido e realizar a estimação de seus parâmetros.
 
 \chapter{Considerações Finais}
+
+Até o momento os resultados obtidos são bastante promissores. De modo geral grande parte dos modelos estimados foram capazes de representar de forma satisfatória o comportamento do sistema para uma predição de um passo à frente. Porém, como é de grande utilidade ser capaz de realizar predições mais longas, ainda serão feitos mais testes procurando melhorar as predições de pelo menos seis passos à frente. Para isso, acredita-se que é necessário uma parametrização ainda melhor dos sinais de entrada e até mesmo uma parametrização individual para cada entrada do robô, o que ainda não foi feito.
+
+Na Figura \ref{fig:boxPlotGeral} é possível ver uma comparação geral entre todos os $112$ modelos gerados até o momento. Dessa forma é mais simples a análise a respeito de qual modelo obteve os melhores resultados. Por exemplo, é fácil constatar que ambos modelos gerados a partir do sinal GBN obtiveram valores máximos maiores que os que foram gerados a partir do sinal PRBS, a média para os modelos é bem próxima e os que foram gerados a partir do sinal PRBS obtiveram as menores performances para o eixo $Y$.
+
+\begin{figure}[!ht]
+	\centering
+	\caption{ Gráfico de caixas/velas para os dois tipos de modelos utilizados e os dois tipos de sinal de entrada.}
+	\includegraphics[width=0.98\textwidth]{./Imagens/boxPlotGeral.png}
+	\smallcaption{ Fonte: Autor.}
+	\label{fig:boxPlotGeral}
+\end{figure}
+
+Além disso, ainda está sendo estudado um terceiro tipo de modelo para a comparação, embora o modelo ARX esteja apresentando resultados muito promissores.
+
+Ao final deste trabalho a equipe possuirá uma forma de estimar modelos precisos para cada um de seus robôs, de forma a facilitar e agilizar o processo de construção de um controlador mais robusto e preciso para o controle de posição dos robôs em campo e, consequentemente, aumentando de forma considerável a performance nas competições.
 
 \printbibliography
 
