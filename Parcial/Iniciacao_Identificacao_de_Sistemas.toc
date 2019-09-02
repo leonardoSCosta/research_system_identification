@@ -8,7 +8,7 @@
 \defcounter {refsection}{0}\relax
 \contentsline {section}{\numberline {1.2}Justificativa}{7}{section.1.2}%
 \defcounter {refsection}{0}\relax
-\contentsline {section}{\numberline {1.3}Sistema Utilizado}{7}{section.1.3}%
+\contentsline {section}{\numberline {1.3}Sistema Utilizado}{8}{section.1.3}%
 \defcounter {refsection}{0}\relax
 \contentsline {chapter}{\numberline {2}Revis\IeC {\~a}o Bibliogr\IeC {\'a}fica}{10}{chapter.2}%
 \defcounter {refsection}{0}\relax

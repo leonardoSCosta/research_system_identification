@@ -2179,13 +2179,15 @@
     <bcf:citekey order="91">verySmallPereira</bcf:citekey>
     <bcf:citekey order="92">verySmallMendes</bcf:citekey>
     <bcf:citekey order="93">verySmallMendes</bcf:citekey>
-    <bcf:citekey order="94">orenstein2013procedimento</bcf:citekey>
-    <bcf:citekey order="95">ljung1987system</bcf:citekey>
-    <bcf:citekey order="96">ljung1987system</bcf:citekey>
+    <bcf:citekey order="94">verySmallMendes</bcf:citekey>
+    <bcf:citekey order="95">verySmallMendes</bcf:citekey>
+    <bcf:citekey order="96">orenstein2013procedimento</bcf:citekey>
     <bcf:citekey order="97">ljung1987system</bcf:citekey>
     <bcf:citekey order="98">ljung1987system</bcf:citekey>
-    <bcf:citekey order="99">verySmallPereira</bcf:citekey>
-    <bcf:citekey order="100">verySmallPereira</bcf:citekey>
+    <bcf:citekey order="99">ljung1987system</bcf:citekey>
+    <bcf:citekey order="100">ljung1987system</bcf:citekey>
+    <bcf:citekey order="101">verySmallPereira</bcf:citekey>
+    <bcf:citekey order="102">verySmallPereira</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="nty">
