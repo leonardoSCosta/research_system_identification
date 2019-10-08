@@ -587,6 +587,56 @@
       \field{pages}{434\bibrangedash 440}
       \range{pages}{7}
     \endentry
+    \entry{zickler2010cmdragons}{inproceedings}{}
+      \name{author}{5}{}{%
+        {{uniquename=0,uniquepart=base,hash=51da426b1dcb0eb81adfcd953f5ef8d4}{%
+           family={Zickler},
+           familyi={Z\bibinitperiod},
+           given={Stefan},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{uniquename=0,uniquepart=base,hash=2b908a11b1e941f56a824db2162a33c0}{%
+           family={Bruce},
+           familyi={B\bibinitperiod},
+           given={James},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{uniquename=0,uniquepart=base,hash=7e660c53d11d5db0e883c5abad7222ee}{%
+           family={Biswas},
+           familyi={B\bibinitperiod},
+           given={Joydeep},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{uniquename=0,uniquepart=base,hash=cfd9a894b15d23138306b9ecdfa7c77f}{%
+           family={Licitra},
+           familyi={L\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{uniquename=0,uniquepart=base,hash=108bc6e5f71a32699fcf07b7e8957310}{%
+           family={Veloso},
+           familyi={V\bibinitperiod},
+           given={Manuela},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{cbe2c7f949f723d00a75dd6cc2d97ead}
+      \strng{fullhash}{e80d9a5bcce903e97028903c2ddc804a}
+      \strng{bibnamehash}{cbe2c7f949f723d00a75dd6cc2d97ead}
+      \strng{authorbibnamehash}{cbe2c7f949f723d00a75dd6cc2d97ead}
+      \strng{authornamehash}{cbe2c7f949f723d00a75dd6cc2d97ead}
+      \strng{authorfullhash}{e80d9a5bcce903e97028903c2ddc804a}
+      \field{sortinit}{Z}
+      \field{sortinithash}{156173bd08b075d7295bc3e0f4735a04}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proc. 14th International RoboCup Symposium, Singapore}
+      \field{title}{CMDragons 2009 extended team description}
+      \field{year}{2010}
+      \true{nocite}
+    \endentry
   \enddatalist
 \endrefsection
 \endinput

@@ -5,9 +5,9 @@ Robo = "gRSim/";
 
 %Sinal = "GBN/GBN_R0"; 
 %Sinal = "PRBS/PRBS_R0_";
-% Sinal = "SINE/SINE_R0_";
-% Sinal = "STEP/STEP_R0_";
-Sinal = "Teste_Reparametrizado";
+%Sinal = "SINE/SINE_R0_";
+%Sinal = "STEP/STEP_R0_";
+%Sinal = "Teste_Reparametrizado";
 nTeste = "/";
 
 Endereco = "/home/leonardo/ic_identificacao/Testes/" + Robo + Sinal + nTeste ;
@@ -63,7 +63,8 @@ else
     meio = meio/2;
 end
 
-tf = tfest(XRobo,10)%(idtf(arxModel{1}))
+tf = (id2tf(arxModel{1}));
+pretty(tf)
 
 grafico = figure;
 grafico.WindowState = 'maximized';

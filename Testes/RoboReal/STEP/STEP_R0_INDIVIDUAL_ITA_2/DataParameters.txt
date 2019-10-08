@@ -1,0 +1,3 @@
+Signal Type: Step
+Linear Amplitude: 30 %
+Angular Amplitude: 10 %

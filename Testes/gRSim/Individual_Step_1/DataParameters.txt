@@ -1,0 +1,3 @@
+Signal Type: Step
+Linear Amplitude: 1 m/s
+Angular Amplitude: 1 rad/s
