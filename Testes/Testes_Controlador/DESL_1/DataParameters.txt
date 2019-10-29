@@ -1,0 +1,4 @@
+Signal Type: Step
+Linear Amplitude: 0 %
+Angular Amplitude: 0 %
+Initial Position(x,y): (251,-1210)
