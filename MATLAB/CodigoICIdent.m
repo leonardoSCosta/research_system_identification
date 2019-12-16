@@ -1,9 +1,9 @@
 clear; close all;
 %Robo = "RoboReal/"; 
-Robo = "gRSim/";
+Robo = "Final/";
 %Robo = "TestesVelhos/";
 
-%Sinal = "GBN/GBN_R0"; 
+Sinal = "GBN_2"; 
 %Sinal = "PRBS/PRBS_R0_";
 %Sinal = "SINE/SINE_R0_";
 %Sinal = "STEP/STEP_R0_";
@@ -17,7 +17,7 @@ Endereco = "/home/leonardo/ic_identificacao/Testes/" + Robo + Sinal + nTeste ;
 [Tempo , VelW, VelWMed, Angle]        =  importfileW(Endereco+"Data_"+"W.csv", [2, Inf]);
 
 %% Cria as estruturas de dados para usar na identificação dos modelos
-XRobo = iddata([PosXX,PosYY,Angle],[VelX,VelY,VelW],32e-3);
+XRobo = iddata([PosXX,PosYY,Angle],[VelX,VelY,VelW],15e-3);
 
 XRobo.InputName  = {'VX','VY','VW'};
 XRobo.OutputName = {'Posição X', 'Posição Y', 'Angulo'};
@@ -63,35 +63,35 @@ else
     meio = meio/2;
 end
 
-tf = (id2tf(arxModel{1}));
-pretty(tf)
+% tf = (id2tf(arxModel{1,1}));
+% pretty(tf)
 
 grafico = figure;
 grafico.WindowState = 'maximized';
-[YP1 ,~,~] = ...
+% [YP1 ,~,~] = ...
+compare(XRobo(meio:length(PosXX))  , ...
+       arxModel{1,1}  , arxModel{2,1}  , ...
+       armaxModel{1,1}, 20);
+grid on;
+saveas(gcf,Endereco+"Fig_20.png");
+
+grafico = figure;
+grafico.WindowState = 'maximized';
+% [YPred  ,fitPred  ,] = ...
 compare(XRobo(meio:length(PosXX))  , ...
        arxModel{1}  , arxModel{2}  , ...
-       armaxModel{1}, tf, 1);
+       armaxModel{1}, armaxModel{2}, 3*nPred);
 grid on;
-saveas(gcf,Endereco+"Fig1.png");
-
-% grafico = figure;
-% grafico.WindowState = 'maximized';
-% % [YPred  ,fitPred  ,] = ...
-% compare(XRobo(meio:length(PosXX))  , ...
-%        arxModel{1}  , arxModel{2}  , ...
-%        armaxModel{1}, armaxModel{2}, nPred);
-% grid on;
-% saveas(gcf,Endereco+"Fig2.png");
+saveas(gcf,Endereco+"Fig_30.png");
 % 
-% grafico = figure;
-% grafico.WindowState = 'maximized';
-% % [Y10Pred,fit10Pred,] = ...
-% compare(XRobo(meio:length(PosXX))  , ...
-%        arxModel{1}  , arxModel{2}  , ...
-%        armaxModel{1}, armaxModel{2}, 10*nPred);
-% grid on;
-% saveas(gcf,Endereco+"Fig3.png");
+grafico = figure;
+grafico.WindowState = 'maximized';
+% [Y10Pred,fit10Pred,] = ...
+compare(XRobo(meio:length(PosXX))  , ...
+       arxModel{1}  , arxModel{2}  , ...
+       armaxModel{1}, armaxModel{2}, 4*nPred);
+grid on;
+saveas(gcf,Endereco+"Fig_40.png");
 
 aux = get(YP1{1}, 'OutputData');
 Xpred = aux(:,1);
@@ -136,22 +136,22 @@ mvaf = MVAF(Xpred, PosXX(meio:end), Ypred, PosYY(meio:end), AngPred, Angle(meio:
 
 %% Calculo do coeficiente de correlacao entre as variaveis de entrada
 %Para um sistema MIMO nao pode haver correlacao entre as entradas
-% corrcoef(VelX, VelY)
-% corrcoef(VelX, VelW)
-% corrcoef(VelW, VelY)
+corrcoef(VelX, VelY)
+corrcoef(VelX, VelW)
+corrcoef(VelW, VelY)
 
 %% Calculo da funcao de auto-covariancia dos sinais amostrados
 %Serve para determinar se houve super-amostragem dos ssdados
-% figure;
-% [c,lags] = xcorr(PosXX,'normalized');
-% plot(lags,c);
-% title('Função de auto-covariância da posição X');
-% figure;
-% [c,lags] = xcorr(PosYY,'normalized');
-% plot(lags,c);
-% title('Função de auto-covariância da posição Y');
-% figure;
-% [c,lags] = xcorr(Angle,'normalized');
-% plot(lags,c);
-% title('Função de auto-covariância da posição angular');
+figure;
+[c,lags] = xcorr(PosXX,'normalized');
+plot(lags,c);
+title('Função de auto-covariância da posição X');
+figure;
+[c,lags] = xcorr(PosYY,'normalized');
+plot(lags,c);
+title('Função de auto-covariância da posição Y');
+figure;
+[c,lags] = xcorr(Angle,'normalized');
+plot(lags,c);
+title('Função de auto-covariância da posição angular');
 

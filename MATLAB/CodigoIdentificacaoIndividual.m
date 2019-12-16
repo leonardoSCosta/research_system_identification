@@ -2,13 +2,14 @@ clear; close all;
 % Robo = "RoboReal/"; 
 %Robo = "gRSim/";
 %Robo = "TestesVelhos/";
-Robo = "Testes_Controlador/";
+% Robo = "Testes_Controlador/";
+Robo = "TDP/";
 
 % Sinal = "GBN/GBN_R0_2/"; 
 %Sinal = "PRBS/PRBS_R0_";
 %Sinal = "SINE/SINE_R0_";
 %Sinal = "STEP/STEP_R0_";
-Sinal = "Tamos25/";
+Sinal = "Teste_2/";
 
 Endereco = "/home/leonardo/ic_identificacao/Testes/" + Robo + Sinal;
 %Carrega os dados do experimento
@@ -22,12 +23,12 @@ Endereco = "/home/leonardo/ic_identificacao/Testes/" + Robo + Sinal;
 %% Cria as estruturas de dados para usar na identificação dos modelos
 % Normalização da entrada para partir do zero
 % Tambem adiciona alguns zeros no inicio dos dados para nao ter problemas
-PosicaoInicialX = PosXX(1);%0.251;
-PosicaoInicialY = PosYY(1);%;-1.112;
+PosicaoInicialX = PosXX(1);
+PosicaoInicialY = PosYY(1);
 DeslocamentoSaidaX   = PosXX - PosicaoInicialX;
 DeslocamentoSaidaY   = PosYY - PosicaoInicialY;
 
-Tsample = 0.025;
+Tsample = 0.015;
 
 % VelX = VelX * 2.5/100;
 % VelY = VelY * 2.5/100;
@@ -56,11 +57,11 @@ plot(YRobo);
 Options = tfestOptions;          
 Options.Display = 'off';          
 Options.WeightingFilter = [];    
- Options.InitializeMethod = 'all'; 
- Options.InitialCondition = 'zero';
+Options.InitializeMethod = 'all'; 
+Options.InitialCondition = 'zero';
  
-tfPosicaoXRobo = tfest(XRobo, 2, 2, Options) % 2 polos e 0 zeros
-tfPosicaoYRobo = tfest(YRobo, 2, 2, Options) % 2 polos e 0 zeros
+tfPosicaoXRobo = tfest(XRobo, 2, 0, Options) % 2 polos e 0 zeros
+tfPosicaoYRobo = tfest(YRobo, 2, 0, Options) % 2 polos e 0 zeros
 tfPX_Disc = c2d(tfPosicaoXRobo,Tsample,'zoh')
 tfPY_Disc = c2d(tfPosicaoYRobo,Tsample,'zoh')
 %% Compara os modelos
