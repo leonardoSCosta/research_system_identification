@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.20 (TeX Live 2019/Debian) (preloaded format=pdflatex 2019.10.29)  15 DEC 2019 22:34
+This is pdfTeX, Version 3.14159265-2.6-1.40.20 (TeX Live 2019/Debian) (preloaded format=pdflatex 2019.10.29)  16 DEC 2019 11:31
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1714,17 +1714,13 @@ LaTeX Font Info:    Font shape `T1/ptm/bx/it' in size <12> not available
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-
-
-LaTeX Warning: Citation 'ljung1998system' on page 6 undefined on input line 46.
-
-
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-LaTeX Warning: Citation 'beer1991er' on page 6 undefined on input line 48.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <10> on input line 50.
@@ -1736,85 +1732,6 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-
-LaTeX Warning: Citation 'aguirre2004introduccao' on page 6 undefined on input l
-ine 54.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-
-LaTeX Warning: Citation 'ljung1998system' on page 6 undefined on input line 54.
-
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-
-LaTeX Warning: Citation 'aguirre2004introduccao' on page 6 undefined on input l
-ine 54.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-
-LaTeX Warning: Citation 'ljung1998system' on page 6 undefined on input line 54.
-
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-
-LaTeX Warning: Citation 'aguirre2004introduccao' on page 6 undefined on input l
-ine 54.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-
-LaTeX Warning: Citation 'ljung1998system' on page 6 undefined on input line 54.
-
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-
-LaTeX Warning: Citation 'aguirre2004introduccao' on page 6 undefined on input l
-ine 54.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-
-LaTeX Warning: Citation 'ljung1998system' on page 6 undefined on input line 54.
-
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-
-LaTeX Warning: Citation 'ogata2002modern' on page 6 undefined on input line 54.
-
-
-
-Overfull \hbox (41.27911pt too wide) in paragraph at lines 54--55
-\T1/ptm/m/it/12 Er-ror \T1/ptm/m/n/12 (OE)([]; []), Box-Jenkins (BJ) ([];
- []
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-[6
-
-
-] (./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -1829,39 +1746,78 @@ Overfull \hbox (41.27911pt too wide) in paragraph at lines 54--55
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-
-
-LaTeX Warning: Citation 'raimundo2013simulaccao' on page 7 undefined on input l
-ine 64.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-[7] (./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-<./Imagens/robo.png, id=230, 101.835pt x 124.173pt>
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+ [6
+
+
+]
+(./Iniciacao_Identificacao_de_Sistemas.mw)
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+<./Imagens/robo.png, id=259, 101.835pt x 124.173pt>
 File: ./Imagens/robo.png Graphic file (type png)
 <use ./Imagens/robo.png>
 Package pdftex.def Info: ./Imagens/robo.png  used on input line 75.
 (pdftex.def)             Requested size: 136.50139pt x 166.45346pt.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+ [7]
+(./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-LaTeX Warning: Citation 'yuwana1982new' on page 8 undefined on input line 82.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-<./Imagens/DiagramaSistema.png, id=233, 807.015pt x 154.5775pt>
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+<./Imagens/DiagramaSistema.png, id=269, 807.015pt x 154.5775pt>
 File: ./Imagens/DiagramaSistema.png Graphic file (type png)
 <use ./Imagens/DiagramaSistema.png>
 Package pdftex.def Info: ./Imagens/DiagramaSistema.png  used on input line 87.
 (pdftex.def)             Requested size: 455.0pt x 87.15245pt.
-<./Imagens/DiagramaSistemaOpen.png, id=235, 617.30624pt x 274.02374pt>
+<./Imagens/DiagramaSistemaOpen.png, id=271, 617.30624pt x 274.02374pt>
 File: ./Imagens/DiagramaSistemaOpen.png Graphic file (type png)
 <use ./Imagens/DiagramaSistemaOpen.png>
 Package pdftex.def Info: ./Imagens/DiagramaSistemaOpen.png  used on input line 
@@ -1869,7 +1825,8 @@ Package pdftex.def Info: ./Imagens/DiagramaSistemaOpen.png  used on input line
 (pdftex.def)             Requested size: 455.0pt x 201.97995pt.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-[8 <./Imagens/robo.png>] (./Iniciacao_Identificacao_de_Sistemas.mw)
+ [8 <./Imagens/robo.png> <./Imagens/DiagramaSistema.png>] (./Iniciacao_Identifi
+cacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -1878,7 +1835,55 @@ Package pdftex.def Info: ./Imagens/DiagramaSistemaOpen.png  used on input line
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
- [9 <./Imagens/DiagramaSistema.png> <./Imagens/DiagramaSistemaOpen.png>]
+ [9 <./Imagens/DiagramaSistemaOpen.png>] (./Iniciacao_Identificacao_de_Sistemas
+.mw)
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+ [10
+
+]
 (./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
@@ -1886,64 +1891,6 @@ Package pdftex.def Info: ./Imagens/DiagramaSistemaOpen.png  used on input line
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-
-
-LaTeX Warning: Citation 'ljung1987system' on page 10 undefined on input line 10
-9.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-
-LaTeX Warning: Citation 'aguirre2004introduccao' on page 10 undefined on input 
-line 111.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-
-LaTeX Warning: Citation 'sriniwas1995nonlinear' on page 10 undefined on input l
-ine 111.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-
-LaTeX Warning: Citation 'aguirre2004introduccao' on page 10 undefined on input 
-line 113.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-
-LaTeX Warning: Citation 'aguirre2004introduccao' on page 10 undefined on input 
-line 113.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-
-LaTeX Warning: Citation 'ljung1987system' on page 10 undefined on input line 12
-0.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-
-LaTeX Warning: Citation 'aguirre2004introduccao' on page 10 undefined on input 
-line 120.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-[10
-
-] (./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -1966,69 +1913,58 @@ line 120.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-
-LaTeX Warning: Citation 'aguirre2004introduccao' on page 11 undefined on input 
-line 122.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-LaTeX Warning: Citation 'hosseini2011comparison' on page 11 undefined on input 
-line 127.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-
-LaTeX Warning: Citation 'hosseini2011comparison' on page 11 undefined on input 
-line 127.
-
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-
-LaTeX Warning: Citation 'haber1985nonlinearity' on page 11 undefined on input l
-ine 127.
-
-<./Imagens/Vx.png, id=252, 428.802pt x 310.761pt>
+<./Imagens/Vx.png, id=315, 428.802pt x 310.761pt>
 File: ./Imagens/Vx.png Graphic file (type png)
 <use ./Imagens/Vx.png>
 Package pdftex.def Info: ./Imagens/Vx.png  used on input line 134.
 (pdftex.def)             Requested size: 225.22278pt x 163.22308pt.
-<./Imagens/Vy.png, id=253, 428.802pt x 310.761pt>
+<./Imagens/Vy.png, id=316, 428.802pt x 310.761pt>
 File: ./Imagens/Vy.png Graphic file (type png)
 <use ./Imagens/Vy.png>
 Package pdftex.def Info: ./Imagens/Vy.png  used on input line 141.
 (pdftex.def)             Requested size: 225.22278pt x 163.22308pt.
-<./Imagens/Vw.png, id=254, 428.802pt x 310.761pt>
+<./Imagens/Vw.png, id=317, 428.802pt x 310.761pt>
 File: ./Imagens/Vw.png Graphic file (type png)
 <use ./Imagens/Vw.png>
 Package pdftex.def Info: ./Imagens/Vw.png  used on input line 150.
 (pdftex.def)             Requested size: 222.9525pt x 161.57768pt.
-<./Imagens/DFT_Vx.png, id=255, 428.802pt x 310.761pt>
+<./Imagens/DFT_Vx.png, id=318, 428.802pt x 310.761pt>
 File: ./Imagens/DFT_Vx.png Graphic file (type png)
 <use ./Imagens/DFT_Vx.png>
 Package pdftex.def Info: ./Imagens/DFT_Vx.png  used on input line 164.
 (pdftex.def)             Requested size: 225.22278pt x 163.22308pt.
-<./Imagens/DFT_Vy.png, id=256, 428.802pt x 310.761pt>
+<./Imagens/DFT_Vy.png, id=319, 428.802pt x 310.761pt>
 File: ./Imagens/DFT_Vy.png Graphic file (type png)
 <use ./Imagens/DFT_Vy.png>
 Package pdftex.def Info: ./Imagens/DFT_Vy.png  used on input line 171.
 (pdftex.def)             Requested size: 225.22278pt x 163.22308pt.
-<./Imagens/DFT_Vw.png, id=257, 428.802pt x 310.761pt>
+<./Imagens/DFT_Vw.png, id=320, 428.802pt x 310.761pt>
 File: ./Imagens/DFT_Vw.png Graphic file (type png)
 <use ./Imagens/DFT_Vw.png>
 Package pdftex.def Info: ./Imagens/DFT_Vw.png  used on input line 180.
 (pdftex.def)             Requested size: 222.9525pt x 161.57768pt.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-[11 <./Imagens/Vx.png (PNG copy)> <./Imagens/Vy.png (PNG copy)>]
-(./Iniciacao_Identificacao_de_Sistemas.mw)
+ [11 <./Imagens/Vx.png (PNG copy)> <./Imagens/Vy.png (PNG copy)>] (./Iniciacao_
+Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 
@@ -2046,27 +1982,11 @@ DFT_Vy.png (PNG copy)> <./Imagens/DFT_Vw.png (PNG copy)>]
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-
-
-LaTeX Warning: Citation 'aguirre2004introduccao' on page 13 undefined on input 
-line 191.
-
-
-Overfull \hbox (8.10919pt too wide) in paragraph at lines 191--192
-\T1/ptm/m/n/12 cons-tante, e o pe-ríodo do si-nal $\OML/lmm/m/it/12 T \OT1/lmr/
-m/n/12 = \OML/lmm/m/it/12 NT[]$\T1/ptm/m/n/12 , onde $\OML/lmm/m/it/12 N$ \T1/p
-tm/m/n/12 é um nú-mero ím-par ([]). 
- []
-
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-
-LaTeX Warning: Citation 'aguirre2004introduccao' on page 13 undefined on input 
-line 195.
-
-<./Imagens/PRBS.png, id=276, 403.5075pt x 143.78719pt>
+<./Imagens/PRBS.png, id=344, 403.5075pt x 143.78719pt>
 File: ./Imagens/PRBS.png Graphic file (type png)
 <use ./Imagens/PRBS.png>
 Package pdftex.def Info: ./Imagens/PRBS.png  used on input line 202.
@@ -2075,13 +1995,11 @@ Package pdftex.def Info: ./Imagens/PRBS.png  used on input line 202.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-LaTeX Warning: Citation 'aguirre2004introduccao' on page 13 undefined on input 
-line 203.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-LaTeX Font Info:    Font shape `T1/ptm/bx/n' in size <9> not available
-(Font)              Font shape `T1/ptm/b/n' tried instead on input line 203.
-<./Imagens/PRBS_signal.png, id=277, 421.575pt x 316.18124pt>
+<./Imagens/PRBS_signal.png, id=347, 421.575pt x 316.18124pt>
 File: ./Imagens/PRBS_signal.png Graphic file (type png)
 <use ./Imagens/PRBS_signal.png>
 Package pdftex.def Info: ./Imagens/PRBS_signal.png  used on input line 209.
@@ -2090,24 +2008,18 @@ Package pdftex.def Info: ./Imagens/PRBS_signal.png  used on input line 209.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-LaTeX Warning: Citation 'ljung1987system' on page 13 undefined on input line 21
-5.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-
-LaTeX Warning: Citation 'orenstein2013procedimento' on page 13 undefined on inp
-ut line 215.
-
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-[13 <./Imagens/PRBS.png> <./Imagens/PRBS_signal.png (PNG copy)>]
-(./Iniciacao_Identificacao_de_Sistemas.mw)
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
+ [13 <./Imagens/PRBS.png> <./Imagens/PRBS_signal.png (PNG copy)>] (./Iniciacao_
+Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2120,44 +2032,45 @@ ut line 215.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-
-LaTeX Warning: Citation 'aguirre2004introduccao' on page 14 undefined on input 
-line 217.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-LaTeX Warning: Citation 'aguirre2004introduccao' on page 14 undefined on input 
-line 217.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-LaTeX Warning: Citation 'aguirre2004introduccao' on page 14 undefined on input 
-line 217.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-LaTeX Warning: Citation 'orenstein2013procedimento' on page 14 undefined on inp
-ut line 226.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-LaTeX Warning: Citation 'tulleken1990generalized' on page 14 undefined on input
- line 226.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-<./Imagens/GBN_signal.PNG, id=284, 348.55219pt x 253.69781pt>
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+<./Imagens/GBN_signal.PNG, id=368, 348.55219pt x 253.69781pt>
 File: ./Imagens/GBN_signal.PNG Graphic file (type png)
 <use ./Imagens/GBN_signal.PNG>
 Package pdftex.def Info: ./Imagens/GBN_signal.PNG  used on input line 231.
@@ -2166,19 +2079,20 @@ Package pdftex.def Info: ./Imagens/GBN_signal.PNG  used on input line 231.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-LaTeX Warning: Citation 'orenstein2013procedimento' on page 14 undefined on inp
-ut line 232.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-
-LaTeX Warning: Citation 'orenstein2013procedimento' on page 14 undefined on inp
-ut line 236.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
 
 [14 <./Imagens/GBN_signal.PNG>] (./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2191,28 +2105,32 @@ ut line 236.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-
-LaTeX Warning: Citation 'orenstein2013procedimento' on page 15 undefined on inp
-ut line 255.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-LaTeX Warning: Citation 'aguirre2004introduccao' on page 15 undefined on input 
-line 264.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-
-LaTeX Warning: Citation 'ogata2002modern' on page 15 undefined on input line 26
-4.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
 
 [15] (./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2229,50 +2147,22 @@ LaTeX Warning: Citation 'ogata2002modern' on page 15 undefined on input line 26
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-
-
-LaTeX Warning: Citation 'aguirre2004introduccao' on page 16 undefined on input 
-line 275.
-
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
 
-LaTeX Warning: Citation 'ogata2002modern' on page 16 undefined on input line 27
-5.
-
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-
-LaTeX Warning: Citation 'ljung1987system' on page 16 undefined on input line 27
-9.
-
-
-Overfull \hbox (7.4275pt too wide) in paragraph at lines 279--280
-\T1/ptm/m/n/12 sen-ta-ções em tempo dis-creto, até por mo-ti-vos de sim-pli-fi-
-ca-ção. De acordo com [],
- []
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+ [16]
+(./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-
-LaTeX Warning: Citation 'aguirre2004introduccao' on page 16 undefined on input 
-line 304.
-
-
-Overfull \hbox (50.33751pt too wide) in paragraph at lines 304--305
-[]\T1/ptm/m/n/12 A par-tir disto é pos-sí-vel de-fi-nir o mo-delo ge-ral, mos-t
-rado na Equa-ção []6[] ([]). 
- []
-
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-[16] (./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2283,46 +2173,26 @@ rado na Equa-ção []6[] ([]).
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-
-
-LaTeX Warning: Citation 'aguirre2004introduccao' on page 17 undefined on input 
-line 323.
-
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-
-LaTeX Warning: Citation 'aguirre2004introduccao' on page 17 undefined on input 
-line 330.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-
-LaTeX Warning: Citation 'ljung1998system' on page 17 undefined on input line 33
-0.
-
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-
-LaTeX Warning: Citation 'ljung1998system' on page 17 undefined on input line 33
-2.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+ [17]
+(./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-
-LaTeX Warning: Citation 'tangirala2014principles' on page 17 undefined on input
- line 332.
-
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-[17] (./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2332,82 +2202,35 @@ LaTeX Warning: Citation 'tangirala2014principles' on page 17 undefined on input
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-
-
-LaTeX Warning: Citation 'tangirala2014principles' on page 18 undefined on input
- line 373.
 
-
-Overfull \hbox (44.1692pt too wide) in paragraph at lines 373--374
-\T1/ptm/m/n/12 Equa-ção []9[]. A saída pre-dita é iden-ti-fi-cada pelo cha-péu 
-$\OT1/lmr/m/n/12 ([])$ \T1/ptm/m/n/12 na va-riá-vel de saída ([]). 
- []
-
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-
-LaTeX Warning: Citation 'tangirala2014principles' on page 18 undefined on input
- line 382.
-
 
-Overfull \hbox (33.17885pt too wide) in paragraph at lines 382--383
-\T1/ptm/m/n/12 bom chute ini-cial à res-peito de uma boa es-tru-tura de mo-delo
- para se uti-li-zar ([]). 
- []
-
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-
-LaTeX Warning: Citation 'ljung1998system' on page 18 undefined on input line 39
-3.
-
-
-Overfull \hbox (25.8119pt too wide) in paragraph at lines 393--394
-\T1/ptm/m/n/12 po-rém é con-si-de-rada a di-nâ-mica do po-linô-mio $\OML/lmm/m/
-it/12 C\OT1/lmr/m/n/12 (\OML/lmm/m/it/12 q\OT1/lmr/m/n/12 )$ \T1/ptm/m/n/12 no 
-nu-me-ra-dor. De acordo com [],
- []
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-
-LaTeX Warning: Citation 'ljung1998system' on page 18 undefined on input line 39
-5.
-
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-
-LaTeX Warning: Citation 'tangirala2014principles' on page 18 undefined on input
- line 397.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-
-LaTeX Warning: Citation 'tangirala2014principles' on page 18 undefined on input
- line 399.
-
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-
-LaTeX Warning: Citation 'aguirre2004introduccao' on page 18 undefined on input 
-line 410.
-
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-[18] (./Iniciacao_Identificacao_de_Sistemas.mw)
+ [18]
+(./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2417,69 +2240,53 @@ line 410.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
 
-
-LaTeX Warning: Citation 'ljung1998system' on page 19 undefined on input line 41
-2.
-
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-
-LaTeX Warning: Citation 'ljung1998system' on page 19 undefined on input line 41
-9.
-
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
 
-LaTeX Warning: Citation 'tangirala2014principles' on page 19 undefined on input
- line 421.
-
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
 
-LaTeX Warning: Citation 'tangirala2014principles' on page 19 undefined on input
- line 428.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-LaTeX Warning: Citation 'tangirala2014principles' on page 19 undefined on input
- line 430.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-Overfull \hbox (1.53325pt too wide) in paragraph at lines 430--431
-[]\T1/ptm/m/n/12 Analisando [] nota-se uma ca-rac-te-rís-tica im-por-tante de c
-onhecer-
- []
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-LaTeX Warning: Citation 'aguirre2004introduccao' on page 19 undefined on input 
-line 441.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+ [19]
+(./Iniciacao_Identificacao_de_Sistemas.mw)
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-LaTeX Warning: Citation 'ljung1998system' on page 19 undefined on input line 44
-1.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-[19] (./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2494,54 +2301,56 @@ LaTeX Warning: Citation 'ljung1998system' on page 19 undefined on input line 44
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-LaTeX Warning: Citation 'hipel1977advances' on page 20 undefined on input line 
-443.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-LaTeX Warning: Citation 'mcleod1977improved' on page 20 undefined on input line
- 443.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-LaTeX Warning: Citation 'tangirala2014principles' on page 20 undefined on input
- line 445.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-LaTeX Warning: Citation 'verySmallPereira' on page 20 undefined on input line 4
-49.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-LaTeX Warning: Citation 'verySmallMendes' on page 20 undefined on input line 45
-1.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-LaTeX Warning: Citation 'verySmallMendes' on page 20 undefined on input line 45
-3.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-[20] (./Iniciacao_Identificacao_de_Sistemas.mw)
+ [20]
+(./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2558,32 +2367,28 @@ LaTeX Warning: Citation 'verySmallMendes' on page 20 undefined on input line 45
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-
-LaTeX Warning: Citation 'orenstein2013procedimento' on page 22 undefined on inp
-ut line 463.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-LaTeX Warning: Citation 'ljung1987system' on page 22 undefined on input line 47
-7.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-
-LaTeX Warning: Citation 'ljung1987system' on page 22 undefined on input line 47
-9.
-
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-[22
+ [22
 
-] (./Iniciacao_Identificacao_de_Sistemas.mw)
+]
+(./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2596,12 +2401,12 @@ LaTeX Warning: Citation 'ljung1987system' on page 22 undefined on input line 47
 (./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-<./Imagens/systemID.png, id=376, 818.05624pt x 455.7025pt>
+<./Imagens/systemID.png, id=544, 818.05624pt x 455.7025pt>
 File: ./Imagens/systemID.png Graphic file (type png)
 <use ./Imagens/systemID.png>
 Package pdftex.def Info: ./Imagens/systemID.png  used on input line 490.
 (pdftex.def)             Requested size: 455.0pt x 253.4672pt.
-<./Imagens/testeModel.png, id=378, 818.05624pt x 431.6125pt>
+<./Imagens/testeModel.png, id=546, 818.05624pt x 431.6125pt>
 File: ./Imagens/testeModel.png Graphic file (type png)
 <use ./Imagens/testeModel.png>
 Package pdftex.def Info: ./Imagens/testeModel.png  used on input line 503.
@@ -2626,30 +2431,30 @@ Package pdftex.def Info: ./Imagens/testeModel.png  used on input line 503.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-
-
-LaTeX Warning: Citation 'verySmallPereira' on page 25 undefined on input line 5
-12.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-[25 <./Imagens/testeModel.png>] (./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-<./Imagens/puloAng.png, id=392, 428.61119pt x 310.54634pt>
+ [25 <./Imagens/testeModel.png>]
+(./Iniciacao_Identificacao_de_Sistemas.mw)
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+<./Imagens/puloAng.png, id=562, 428.61119pt x 310.54634pt>
 File: ./Imagens/puloAng.png Graphic file (type png)
 <use ./Imagens/puloAng.png>
 Package pdftex.def Info: ./Imagens/puloAng.png  used on input line 523.
 (pdftex.def)             Requested size: 227.5pt x 164.83043pt.
-<./Imagens/puloAngNorm.png, id=393, 428.61119pt x 310.54634pt>
+<./Imagens/puloAngNorm.png, id=563, 428.61119pt x 310.54634pt>
 File: ./Imagens/puloAngNorm.png Graphic file (type png)
 <use ./Imagens/puloAngNorm.png>
 Package pdftex.def Info: ./Imagens/puloAngNorm.png  used on input line 530.
 (pdftex.def)             Requested size: 227.5pt x 164.83043pt.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+ [26 <./Imagens/puloAng.png (PNG copy)> <./Imagens/puloAngNorm.png (PNG copy)>]
 
-[26 <./Imagens/puloAng.png (PNG copy)> <./Imagens/puloAngNorm.png (PNG copy)>]
 (./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
@@ -2661,12 +2466,12 @@ Package pdftex.def Info: ./Imagens/puloAngNorm.png  used on input line 530.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-<./Imagens/ARXPRBS_bar.png, id=403, 2265.46375pt x 1280.785pt>
+<./Imagens/ARXPRBS_bar.png, id=573, 2265.46375pt x 1280.785pt>
 File: ./Imagens/ARXPRBS_bar.png Graphic file (type png)
 <use ./Imagens/ARXPRBS_bar.png>
 Package pdftex.def Info: ./Imagens/ARXPRBS_bar.png  used on input line 563.
 (pdftex.def)             Requested size: 455.0pt x 257.22734pt.
-<./Imagens/ARXGBN_bar.png, id=404, 2263.45625pt x 1275.76625pt>
+<./Imagens/ARXGBN_bar.png, id=574, 2263.45625pt x 1275.76625pt>
 File: ./Imagens/ARXGBN_bar.png Graphic file (type png)
 <use ./Imagens/ARXGBN_bar.png>
 Package pdftex.def Info: ./Imagens/ARXGBN_bar.png  used on input line 571.
@@ -2681,12 +2486,12 @@ Package pdftex.def Info: ./Imagens/ARXGBN_bar.png  used on input line 571.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-<./Imagens/ARMAXPRBS_bar.png, id=415, 2263.45625pt x 1269.74374pt>
+<./Imagens/ARMAXPRBS_bar.png, id=584, 2263.45625pt x 1269.74374pt>
 File: ./Imagens/ARMAXPRBS_bar.png Graphic file (type png)
 <use ./Imagens/ARMAXPRBS_bar.png>
 Package pdftex.def Info: ./Imagens/ARMAXPRBS_bar.png  used on input line 587.
 (pdftex.def)             Requested size: 455.0pt x 255.24236pt.
-<./Imagens/ARMAXGBN_bar.png, id=416, 2260.445pt x 1269.74374pt>
+<./Imagens/ARMAXGBN_bar.png, id=585, 2260.445pt x 1269.74374pt>
 File: ./Imagens/ARMAXGBN_bar.png Graphic file (type png)
 <use ./Imagens/ARMAXGBN_bar.png>
 Package pdftex.def Info: ./Imagens/ARMAXGBN_bar.png  used on input line 595.
@@ -2707,7 +2512,7 @@ Package pdftex.def Info: ./Imagens/ARMAXGBN_bar.png  used on input line 595.
 dentificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-<./Imagens/cronograma.png, id=427, 919.435pt x 336.25626pt>
+<./Imagens/cronograma.png, id=596, 919.435pt x 336.25626pt>
 File: ./Imagens/cronograma.png Graphic file (type png)
 <use ./Imagens/cronograma.png>
 Package pdftex.def Info: ./Imagens/cronograma.png  used on input line 608.
@@ -2723,7 +2528,7 @@ Package pdftex.def Info: ./Imagens/cronograma.png  used on input line 608.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-<./Imagens/boxPlotGeral.png, id=437, 778.91pt x 623.32875pt>
+<./Imagens/boxPlotGeral.png, id=606, 778.91pt x 623.32875pt>
 File: ./Imagens/boxPlotGeral.png Graphic file (type png)
 <use ./Imagens/boxPlotGeral.png>
 Package pdftex.def Info: ./Imagens/boxPlotGeral.png  used on input line 632.
@@ -2739,13 +2544,29 @@ Package pdftex.def Info: ./Imagens/boxPlotGeral.png  used on input line 632.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-
-LaTeX Warning: Empty bibliography on input line 641.
+ [32]
+(./Iniciacao_Identificacao_de_Sistemas.mw)
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-[32] (./Iniciacao_Identificacao_de_Sistemas.mw)
+ [33
+
+
+]
+(./Iniciacao_Identificacao_de_Sistemas.mw)
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+ [34]
+(./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \tf@lof=\write21
@@ -3197,6 +3018,14 @@ Package atveryend Info: Empty hook `AfterLastShipout' on input line 643.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
 )
 Package atveryend Info: Executing hook `AtVeryEndDocument' on input line 643.
 Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 643.
@@ -3204,16 +3033,7 @@ Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 643.
 
 Package rerunfilecheck Info: File `Iniciacao_Identificacao_de_Sistemas.out' has
  not changed.
-(rerunfilecheck)             Checksum: 72F7B3AF84E67FDFCBB30C93222710D2;2088.
-
-
-LaTeX Warning: There were undefined references.
-
-
-Package biblatex Warning: Please (re)run Biber on the file:
-(biblatex)                Iniciacao_Identificacao_de_Sistemas
-(biblatex)                and rerun LaTeX afterwards.
-
+(rerunfilecheck)             Checksum: A7DB6D865C6156F95ABD75CD994CB184;2141.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -3232,11 +3052,11 @@ un.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 33559 strings out of 492609
- 589283 string characters out of 6131461
- 1361839 words of memory out of 5000000
- 36881 multiletter control sequences out of 15000+600000
- 582243 words of font info for 66 fonts, out of 8000000 for 9000
+ 33732 strings out of 492609
+ 593310 string characters out of 6131461
+ 1363480 words of memory out of 5000000
+ 37030 multiletter control sequences out of 15000+600000
+ 579440 words of font info for 64 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  78i,22n,117p,1267b,4147s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texmf/fonts/enc/dvips/lm/lm-mathex.enc}{/usr/share/texmf/fonts/en
@@ -3252,11 +3072,11 @@ ype1/public/lm/lmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/u
 tmb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive
 /texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on Iniciacao_Identificacao_de_Sistemas.pdf (33 pages, 1298860 by
+Output written on Iniciacao_Identificacao_de_Sistemas.pdf (35 pages, 1307268 by
 tes).
 PDF statistics:
- 517 PDF objects out of 1000 (max. 8388607)
- 437 compressed objects within 5 object streams
- 99 named destinations out of 1000 (max. 500000)
- 335 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 700 PDF objects out of 1000 (max. 8388607)
+ 616 compressed objects within 7 object streams
+ 120 named destinations out of 1000 (max. 500000)
+ 343 words of extra memory for PDF output out of 10000 (max. 10000000)
 

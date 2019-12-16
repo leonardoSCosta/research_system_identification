@@ -14,19 +14,22 @@ Sinal = "Teste_2/";
 Endereco = "/home/leonardo/ic_identificacao/Testes/" + Robo + Sinal;
 %Carrega os dados do experimento
 [  ~   , VelX, VelXMed, PosXX , PosYX  ] = importfileXY(Endereco+"Data_"...
-                                                       +"X.csv", [2, Inf]);
+                                                       +"X.csv", [2+65, Inf]);
 [  ~   , VelY, VelYMed, PosXY , PosYY]   = importfileXY(Endereco+"Data_"...
-                                                       +"Y.csv", [2, Inf]);
+                                                       +"Y.csv", [2+65, Inf]);
 [Tempo , VelW, VelWMed, Angle]           =  importfileW(Endereco+"Data_"...
-                                                       +"W.csv", [2, Inf]);
+                                                       +"W.csv", [2+65, Inf]);
 
 %% Cria as estruturas de dados para usar na identificação dos modelos
 % Normalização da entrada para partir do zero
 % Tambem adiciona alguns zeros no inicio dos dados para nao ter problemas
 PosicaoInicialX = PosXX(1);
 PosicaoInicialY = PosYY(1);
+AnguloInicial   = Angle(1);
+
 DeslocamentoSaidaX   = PosXX - PosicaoInicialX;
 DeslocamentoSaidaY   = PosYY - PosicaoInicialY;
+DeslocamentoSaidaW   = Angle - AnguloInicial;
 
 Tsample = 0.015;
 
@@ -35,39 +38,41 @@ Tsample = 0.015;
 
 % Normalização da saída para partir do zero
 % Tambem adiciona alguns zeros no inicio dos dados para nao ter problemas
-PosXX = PosXX - PosXX(1);
-PosYY = PosYY - PosYY(1);
+% PosXX = PosXX - PosXX(1);
+% PosYY = PosYY - PosYY(1);
 
-XRobo = iddata(DeslocamentoSaidaX,VelX,Tsample,'InputName','Dx','OutputName',...
-                              'DxOut','InputUnit','m','OutputUnit','m');
-YRobo = iddata(DeslocamentoSaidaY,VelY,Tsample,'InputName','Dy','OutputName',...
-                              'DyOut','InputUnit','m','OutputUnit','m');
+XRobo = iddata(DeslocamentoSaidaX,VelX,Tsample,'InputName','Vx','OutputName',...
+                              'DxOut','InputUnit','m/s','OutputUnit','m');
+YRobo = iddata(DeslocamentoSaidaY,VelY,Tsample,'InputName','Vy','OutputName',...
+                              'DyOut','InputUnit','m/s','OutputUnit','m');
+WRobo = iddata(DeslocamentoSaidaW,VelW,Tsample,'InputName','Vw','OutputName',...
+                              'DwOut','InputUnit','rad/s','OutputUnit','rad');
 
 %Mostra os gráficos dos dados carregados
-% figure;
-subplot(2,2,1);
+subplot(2,3,1);
 plot(XRobo);
-% figure;
-subplot(2,2,2);
+subplot(2,3,2);
 plot(YRobo);
+subplot(2,3,3);
+plot(WRobo);
 
 %% Cria os modelos 
 
 % Transfer function estimation    
-Options = tfestOptions;          
-Options.Display = 'off';          
-Options.WeightingFilter = [];    
-Options.InitializeMethod = 'all'; 
-Options.InitialCondition = 'zero';
+Options = tfestOptions;
+Options.Display = 'off';
+Options.WeightingFilter = [];
  
-tfPosicaoXRobo = tfest(XRobo, 2, 0, Options) % 2 polos e 0 zeros
-tfPosicaoYRobo = tfest(YRobo, 2, 0, Options) % 2 polos e 0 zeros
-tfPX_Disc = c2d(tfPosicaoXRobo,Tsample,'zoh')
-tfPY_Disc = c2d(tfPosicaoYRobo,Tsample,'zoh')
+tfPosicaoXRobo = tfest(XRobo, 2, 0, Options, 'Ts', Tsample) % 2 polos e 0 zeros
+tfPosicaoYRobo = tfest(YRobo, 2, 0, Options, 'Ts', Tsample) % 2 polos e 0 zeros
+tfPosicaoWRobo = tfest(WRobo, 2, 0, Options, 'Ts', Tsample) % 1 polo  e 1 zero
+
 %% Compara os modelos
-% figure;
-subplot(2,2,3);
+subplot(2,3,4);
 compare(XRobo(1:length(PosXX)), tfPosicaoXRobo, 1);
-% figure;
-subplot(2,2,4);
+
+subplot(2,3,5);
 compare(YRobo(1:length(PosYY)), tfPosicaoYRobo, 1);
+
+subplot(2,3,6);
+compare(WRobo(1:length(Angle)), tfPosicaoWRobo, 1);

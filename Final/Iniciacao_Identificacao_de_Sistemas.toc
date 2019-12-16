@@ -57,3 +57,5 @@
 \contentsline {chapter}{\numberline {5}Cronograma}{30}{chapter.5}%
 \defcounter {refsection}{0}\relax
 \contentsline {chapter}{\numberline {6}Considera\IeC {\c c}\IeC {\~o}es Finais}{31}{chapter.6}%
+\defcounter {refsection}{0}\relax
+\contentsline {chapter}{\bfseries \hspace {4em}REFER\^ENCIAS}{33}{section*.24}%
