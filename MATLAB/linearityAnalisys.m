@@ -16,7 +16,7 @@ Endereco = "/home/leonardo/ic_identificacao/Testes/" + Robo + Sinal + nTeste ;
 [TempoY , VelY, VelYMed, ~    , PosYY] = importfileXY(Endereco+"Data_"+"Y.csv", [2, Inf]);
 [TempoW , VelW, VelWMed, Angle]        =  importfileW(Endereco+"Data_"+"W.csv", [2, Inf]);
 
-%% Ajusta a escala da velocidade enviada
+%% Ajusta a escala da Velocity enviada
 VelX = VelX * 2.5/100;
 VelY = VelY * 2.5/100;
 VelW = VelW * 6.5/100;
@@ -24,32 +24,35 @@ VelW = VelW * 6.5/100;
 %% Gera os gráficos
 
 figure;
+subplot(3,1,1);
 plot(TempoX, VelX, 'r', TempoX, VelXMed, 'b-');
 ylim([-1.5 1.5]);
 grid on; box on;
-title('Eixo X');
-xlabel('Tempo [s]','FontSize',14);
-ylabel('Velocidade [m/s]','FontSize',14)
-legend('Velocidade Entrada', 'Velocidade Saída','FontSize',14);
-saveas(gcf,Endereco+"Vx.png");
+title('X Axis','FontSize',12,'Interpreter','Latex');
+xlabel('Time [s]','FontSize',12,'Interpreter','Latex');
+ylabel('Velocity $[\frac{m}{s}]$','FontSize',14,'Interpreter','Latex')
+legend('$V_{in}$', '$V_{out}$','FontSize',14,'Interpreter','Latex');
+% saveas(gcf,Endereco+"Vx.png");
 
-figure;
+% figure;
+subplot(3,1,2);
 plot(TempoY, VelY, 'r', TempoY, VelYMed, 'b-');
 grid on; box on;
-title('Eixo Y');
-xlabel('Tempo [s]','FontSize',14);
-ylabel('Velocidade [m/s]','FontSize',14)
-legend('Velocidade Entrada', 'Velocidade Saída','FontSize',14);
-saveas(gcf,Endereco+"Vy.png");
+title('Y Axis','FontSize',12,'Interpreter','Latex');
+xlabel('Time [s]','FontSize',12,'Interpreter','Latex');
+ylabel('Velocity $[\frac{m}{s}]$','FontSize',14,'Interpreter','Latex')
+legend('$V_{in}$','$V_{out}$','FontSize',14,'Interpreter','Latex');
+% saveas(gcf,Endereco+"Vy.png");
 
-figure;
+% figure;
+subplot(3,1,3);
 plot(TempoW, VelW, 'r', TempoW, VelWMed, 'b-');
 grid on; box on;
-title('Ângulo');
-xlabel('Tempo [s]','FontSize',14);
-ylabel('Velocidade [rad/s]','FontSize',14)
-legend('Velocidade Entrada', 'Velocidade Saída','FontSize',14);
-saveas(gcf,Endereco+"Vw.png");
+title('$\theta$ Axis','FontSize',12,'Interpreter','Latex');
+xlabel('Time [s]','FontSize',12,'Interpreter','Latex');
+ylabel('Velocity $[\frac{rad}{s}]$','FontSize',14,'Interpreter','Latex')
+legend('$V_{in}$','$V_{out}$','FontSize',14,'Interpreter','Latex');
+saveas(gcf,Endereco+"GraphLIN.png");
 
 %% Gera os gráficos da Transformada de Fourier do sinal
 % Frequência de amostragem em rad/s

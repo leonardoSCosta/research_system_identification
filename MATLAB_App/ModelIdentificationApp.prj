@@ -1,0 +1,176 @@
+<deployment-project plugin="plugin.ezdeploy" plugin-version="1.0">
+  <configuration build-checksum="647919206" file="/home/leonardo/MatLab Workspace/ModelIdentificationApp.prj" location="/home/leonardo/MatLab Workspace" name="ModelIdentificationApp" preferred-package-location="/home/leonardo/MatLab Workspace/ModelIdentificationApp/for_redistribution" preferred-package-type="package.type.install" target="target.ezdeploy.standalone" target-name="Application Compiler">
+    <param.appname>ModelIdentificationApp</param.appname>
+    <param.icon />
+    <param.icons />
+    <param.version>1.0</param.version>
+    <param.authnamewatermark>Leonardo da Silva Costa</param.authnamewatermark>
+    <param.email>unieleocosta@fei.edu.br</param.email>
+    <param.company>University Center of FEI</param.company>
+    <param.summary />
+    <param.description />
+    <param.screenshot />
+    <param.guid />
+    <param.installpath.string>/University_Center_of_FEI/ModelIdentificationApp/</param.installpath.string>
+    <param.installpath.combo>option.installpath.user</param.installpath.combo>
+    <param.logo />
+    <param.install.notes />
+    <param.target.install.notes>In the following directions, replace MR/v96 by the directory on the target machine where MATLAB is installed, or MR by the directory where the MATLAB Runtime is installed.
+
+(1) Set the environment variable XAPPLRESDIR to this value:
+
+MR/v96/X11/app-defaults
+
+
+(2) If the environment variable LD_LIBRARY_PATH is undefined, set it to the following:
+
+MR/v96/runtime/glnxa64:MR/v96/bin/glnxa64:MR/v96/sys/os/glnxa64:MR/v96/sys/opengl/lib/glnxa64
+
+If it is defined, set it to the following:
+
+${LD_LIBRARY_PATH}:MR/v96/runtime/glnxa64:MR/v96/bin/glnxa64:MR/v96/sys/os/glnxa64:MR/v96/sys/opengl/lib/glnxa64</param.target.install.notes>
+    <param.intermediate>${PROJECT_ROOT}/ModelIdentificationApp/for_testing</param.intermediate>
+    <param.files.only>${PROJECT_ROOT}/ModelIdentificationApp/for_redistribution_files_only</param.files.only>
+    <param.output>${PROJECT_ROOT}/ModelIdentificationApp/for_redistribution</param.output>
+    <param.logdir>${PROJECT_ROOT}/ModelIdentificationApp</param.logdir>
+    <param.enable.clean.build>false</param.enable.clean.build>
+    <param.user.defined.mcr.options />
+    <param.target.type>subtarget.standalone</param.target.type>
+    <param.support.packages />
+    <param.web.mcr>true</param.web.mcr>
+    <param.package.mcr>false</param.package.mcr>
+    <param.no.mcr>false</param.no.mcr>
+    <param.web.mcr.name>MyAppInstaller_web</param.web.mcr.name>
+    <param.package.mcr.name>MyAppInstaller_mcr</param.package.mcr.name>
+    <param.no.mcr.name>MyAppInstaller_app</param.no.mcr.name>
+    <param.windows.command.prompt>false</param.windows.command.prompt>
+    <param.create.log>false</param.create.log>
+    <param.log.file />
+    <param.native.matlab>false</param.native.matlab>
+    <param.checkbox>false</param.checkbox>
+    <param.example />
+    <param.help.text>Syntax 
+	  -? 
+	 
+ Input Arguments 
+	 -?  print help on how to use the application 
+	 input arguments</param.help.text>
+    <unset>
+      <param.icon />
+      <param.icons />
+      <param.version />
+      <param.summary />
+      <param.description />
+      <param.screenshot />
+      <param.guid />
+      <param.installpath.string />
+      <param.installpath.combo />
+      <param.logo />
+      <param.install.notes />
+      <param.intermediate />
+      <param.files.only />
+      <param.output />
+      <param.logdir />
+      <param.enable.clean.build />
+      <param.user.defined.mcr.options />
+      <param.target.type />
+      <param.support.packages />
+      <param.web.mcr />
+      <param.package.mcr />
+      <param.no.mcr />
+      <param.web.mcr.name />
+      <param.package.mcr.name />
+      <param.no.mcr.name />
+      <param.windows.command.prompt />
+      <param.create.log />
+      <param.log.file />
+      <param.native.matlab />
+      <param.checkbox />
+      <param.example />
+    </unset>
+    <fileset.main>
+      <file>${PROJECT_ROOT}/ModelIdentification.mlapp</file>
+    </fileset.main>
+    <fileset.resources />
+    <fileset.package />
+    <fileset.depfun>
+      <file>/home/leonardo/Documents/MATLAB/Ident.png</file>
+      <file>/home/leonardo/Documents/MATLAB/refresh.png</file>
+      <file>/home/leonardo/Documents/MATLAB/salvar.png</file>
+      <file>${PROJECT_ROOT}/createARXMatrixTXT.m</file>
+      <file>${PROJECT_ROOT}/createTFtxt.m</file>
+      <file>${PROJECT_ROOT}/getARMAXLatex.m</file>
+      <file>${PROJECT_ROOT}/getARXLatex.m</file>
+      <file>${PROJECT_ROOT}/getDataParameters.m</file>
+      <file>${PROJECT_ROOT}/getMultiLineMatrix.m</file>
+      <file>${PROJECT_ROOT}/getTFLatex.m</file>
+      <file>${PROJECT_ROOT}/importfileW.m</file>
+      <file>${PROJECT_ROOT}/importfileXY.m</file>
+      <file>${PROJECT_ROOT}/saveARXtoTXT.m</file>
+      <file>${PROJECT_ROOT}/saveTFtoTXT.m</file>
+    </fileset.depfun>
+    <build-deliverables>
+      <file location="${PROJECT_ROOT}/ModelIdentificationApp/for_testing" name="ModelIdentificationApp" optional="false">/home/leonardo/MatLab Workspace/ModelIdentificationApp/for_testing/ModelIdentificationApp</file>
+      <file location="${PROJECT_ROOT}/ModelIdentificationApp/for_testing" name="run_ModelIdentificationApp.sh" optional="false">/home/leonardo/MatLab Workspace/ModelIdentificationApp/for_testing/run_ModelIdentificationApp.sh</file>
+      <file location="${PROJECT_ROOT}/ModelIdentificationApp/for_testing" name="splash.png" optional="false">/home/leonardo/MatLab Workspace/ModelIdentificationApp/for_testing/splash.png</file>
+      <file location="${PROJECT_ROOT}/ModelIdentificationApp/for_testing" name="readme.txt" optional="true">/home/leonardo/MatLab Workspace/ModelIdentificationApp/for_testing/readme.txt</file>
+    </build-deliverables>
+    <workflow />
+    <matlab>
+      <root>/home/leonardo/MATLAB/R2019a</root>
+      <toolboxes>
+        <toolbox name="matlabcoder" />
+        <toolbox name="embeddedcoder" />
+        <toolbox name="gpucoder" />
+        <toolbox name="fixedpoint" />
+        <toolbox name="matlabhdlcoder" />
+        <toolbox name="neuralnetwork" />
+      </toolboxes>
+      <toolbox>
+        <matlabcoder>
+          <enabled>true</enabled>
+        </matlabcoder>
+      </toolbox>
+      <toolbox>
+        <embeddedcoder>
+          <enabled>true</enabled>
+        </embeddedcoder>
+      </toolbox>
+      <toolbox>
+        <gpucoder>
+          <enabled>true</enabled>
+        </gpucoder>
+      </toolbox>
+      <toolbox>
+        <fixedpoint>
+          <enabled>true</enabled>
+        </fixedpoint>
+      </toolbox>
+      <toolbox>
+        <matlabhdlcoder>
+          <enabled>true</enabled>
+        </matlabhdlcoder>
+      </toolbox>
+      <toolbox>
+        <neuralnetwork>
+          <enabled>true</enabled>
+        </neuralnetwork>
+      </toolbox>
+    </matlab>
+    <platform>
+      <unix>true</unix>
+      <mac>false</mac>
+      <windows>false</windows>
+      <win2k>false</win2k>
+      <winxp>false</winxp>
+      <vista>false</vista>
+      <linux>true</linux>
+      <solaris>false</solaris>
+      <osver>5.3.0-26-generic</osver>
+      <os32>false</os32>
+      <os64>true</os64>
+      <arch>glnxa64</arch>
+      <matlab>true</matlab>
+    </platform>
+  </configuration>
+</deployment-project>

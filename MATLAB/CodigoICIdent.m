@@ -1,20 +1,21 @@
-clear; close all;
+clear; close all; clc;
 %Robo = "RoboReal/"; 
-Robo = "Final/";
+Robo = 'Final';
 %Robo = "TestesVelhos/";
 
-Sinal = "GBN_2"; 
+Sinal = 'GBN_2/'; 
 %Sinal = "PRBS/PRBS_R0_";
 %Sinal = "SINE/SINE_R0_";
 %Sinal = "STEP/STEP_R0_";
 %Sinal = "Teste_Reparametrizado";
-nTeste = "/";
-
-Endereco = "/home/leonardo/ic_identificacao/Testes/" + Robo + Sinal + nTeste ;
-%Carrega os dados do experimento
-[  ~   , VelX, VelXMed, PosXX,   ~  ] = importfileXY(Endereco+"Data_"+"X.csv", [2, Inf]);
-[  ~   , VelY, VelYMed, ~    , PosYY] = importfileXY(Endereco+"Data_"+"Y.csv", [2, Inf]);
-[Tempo , VelW, VelWMed, Angle]        =  importfileW(Endereco+"Data_"+"W.csv", [2, Inf]);
+pastaDados = 'Testes';
+defaultEnd = split(pwd, '/MATLAB');
+Endereco = {defaultEnd{1} pastaDados Robo Sinal };
+Endereco = join(Endereco,'/');
+%% Carrega os dados do experimento
+[  ~   , VelX, VelXMed, PosXX,   ~  ] = importfileXY(Endereco{1}+"Data_"+"X.csv", [2, Inf]);
+[  ~   , VelY, VelYMed, ~    , PosYY] = importfileXY(Endereco{1}+"Data_"+"Y.csv", [2, Inf]);
+[Tempo , VelW, VelWMed, Angle]        =  importfileW(Endereco{1}+"Data_"+"W.csv", [2, Inf]);
 
 %% Cria as estruturas de dados para usar na identificação dos modelos
 XRobo = iddata([PosXX,PosYY,Angle],[VelX,VelY,VelW],15e-3);
@@ -35,18 +36,19 @@ OptArmax = armaxOptions;
 OptArmax.Focus = 'prediction';
 
 Order = 2;
- NA = [Order Order Order;Order Order Order;Order Order Order];
- NB = [Order Order Order;Order Order Order;Order Order Order];
- NC = [Order ; Order ; Order ];
- NK = [1 1 1;1 1 1;1 1 1];
+NA = Order*ones(3,3);
+NB = Order*ones(3,3);
+NC = Order*ones(3,1);
+NK = ones(3,3);
 
 armaxModel = cell(Order);
 arxModel = cell(Order);
 
 for n=1:1:Order
-    NA = [n+4 n+4 n+4;n+4 n+4 n+4;n+4 n+4 n+4];
-    NB = [n+4 n+4 n+4;n+4 n+4 n+4;n+4 n+4 n+4];
-    NC = [n+4 ; n+4 ; n+4 ];
+    NA = (n+4)*ones(3,3);
+    NB = (n+4)*ones(3,3);
+    NC = (n+4)*ones(3,1);
+    
    armaxModel{n} = armax(XRobo(1:length(PosXX)/2), [NA NB NC NK], OptArmax);
    armaxModel{n}.Name = "Armax_" + n;
    arxModel{n} = arx(XRobo(1:length(PosXX)/2),[NA, NB, NK], OptArx);
