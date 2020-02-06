@@ -2188,8 +2188,6 @@
     <bcf:citekey order="100">ljung1987system</bcf:citekey>
     <bcf:citekey order="101">ljung1987system</bcf:citekey>
     <bcf:citekey order="102">ljung1987system</bcf:citekey>
-    <bcf:citekey order="103">verySmallPereira</bcf:citekey>
-    <bcf:citekey order="104">verySmallPereira</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="nty">

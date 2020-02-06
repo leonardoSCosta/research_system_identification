@@ -48,20 +48,20 @@
 \defcounter {refsection}{0}\relax
 \contentsline {section}{\numberline {4.1}Parametriza\IeC {\c c}\IeC {\~a}o dos sinais}{25}{section.4.1}%
 \defcounter {refsection}{0}\relax
-\contentsline {section}{\numberline {4.2}Aquisi\IeC {\c c}\IeC {\~a}o de dados}{26}{section.4.2}%
+\contentsline {section}{\numberline {4.2}Software de Aquisi\IeC {\c c}\IeC {\~a}o de Dados}{27}{section.4.2}%
 \defcounter {refsection}{0}\relax
-\contentsline {section}{\numberline {4.3}Aplicativo em MatLab\textsuperscript {\textregistered }}{28}{section.4.3}%
+\contentsline {subsection}{\numberline {4.2.1}Aplicativo em MatLab\textsuperscript {\textregistered } para Identifica\IeC {\c c}\IeC {\~a}o dos Modelos}{28}{subsection.4.2.1}%
 \defcounter {refsection}{0}\relax
-\contentsline {section}{\numberline {4.4}Modelos ARX e ARMAX}{28}{section.4.4}%
+\contentsline {section}{\numberline {4.3}Modelos ARX e ARMAX}{28}{section.4.3}%
 \defcounter {refsection}{0}\relax
-\contentsline {subsection}{\numberline {4.4.1}ARX}{29}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.3.1}ARX}{29}{subsection.4.3.1}%
 \defcounter {refsection}{0}\relax
-\contentsline {subsection}{\numberline {4.4.2}ARMAX}{30}{subsection.4.4.2}%
+\contentsline {subsection}{\numberline {4.3.2}ARMAX}{31}{subsection.4.3.2}%
 \defcounter {refsection}{0}\relax
-\contentsline {section}{\numberline {4.5}Controlador de Posi\IeC {\c c}\IeC {\~a}o utilizando os modelos de FT estimados}{30}{section.4.5}%
+\contentsline {section}{\numberline {4.4}Controlador de Posi\IeC {\c c}\IeC {\~a}o utilizando os modelos de FT estimados}{31}{section.4.4}%
 \defcounter {refsection}{0}\relax
-\contentsline {chapter}{\numberline {5}Cronograma}{32}{chapter.5}%
+\contentsline {chapter}{\numberline {5}Cronograma}{33}{chapter.5}%
 \defcounter {refsection}{0}\relax
-\contentsline {chapter}{\numberline {6}Conclus\IeC {\~a}o}{33}{chapter.6}%
+\contentsline {chapter}{\numberline {6}Conclus\IeC {\~a}o}{34}{chapter.6}%
 \defcounter {refsection}{0}\relax
-\contentsline {chapter}{\bfseries \hspace {4em}REFER\^ENCIAS}{34}{section*.26}%
+\contentsline {chapter}{\bfseries \hspace {4em}REFER\^ENCIAS}{35}{section*.27}%

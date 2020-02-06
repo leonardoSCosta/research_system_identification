@@ -1,9 +1,10 @@
 clear; close all; clc;
-%Robo = "RoboReal/"; 
+% Robo = 'RoboReal'; 
 Robo = 'Final';
 %Robo = "TestesVelhos/";
 
 Sinal = 'GBN_2/'; 
+% Sinal = 'GBN/GBN_R0_4/';
 %Sinal = "PRBS/PRBS_R0_";
 %Sinal = "SINE/SINE_R0_";
 %Sinal = "STEP/STEP_R0_";
@@ -98,14 +99,16 @@ for n=1:1:4
            armaxModel{4,1},... 
            armaxModel{5,1},... 
            armaxModel{6,1},... 
-           armaxModel{7,1}, pred(n));
+           pred(n));
+       %            armaxModel{7,1},...
+
     grid on;
-    saveas(gcf,strcat(Endereco, "Fig_", string(pred(n)), ".png"));
+%     saveas(gcf,strcat(Endereco, "Fig_", string(pred(n)), ".png"));
 end
 
 %%
-fitARX = [0,0,0];
-fitARMAX = [0,0,0];
+fitARX = ["X","Y","$\theta$"];
+fitARMAX = fitARX;
 
 for n=1:1:4
     %grafico = figure;
@@ -125,7 +128,8 @@ for n=1:1:4
            armaxModel{4,1},... 
            armaxModel{5,1},... 
            armaxModel{6,1},... 
-           armaxModel{7,1}, pred(n));
+           armaxModel{7,1},...
+           pred(n));
        
     for i=1:1:7
         fitARX = [fitARX; fit{i,1}(1:3)'];

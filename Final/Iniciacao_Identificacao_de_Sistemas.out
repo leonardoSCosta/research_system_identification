@@ -21,12 +21,12 @@
 \BOOKMARK [1][-]{section.3.1}{Normaliza\347\343o do \342ngulo do rob\364}{chapter.3}% 21
 \BOOKMARK [0][-]{chapter.4}{Resultados Finais}{}% 22
 \BOOKMARK [1][-]{section.4.1}{Parametriza\347\343o dos sinais}{chapter.4}% 23
-\BOOKMARK [1][-]{section.4.2}{Aquisi\347\343o de dados}{chapter.4}% 24
-\BOOKMARK [1][-]{section.4.3}{Aplicativo em MatLab\256}{chapter.4}% 25
-\BOOKMARK [1][-]{section.4.4}{Modelos ARX e ARMAX}{chapter.4}% 26
-\BOOKMARK [2][-]{subsection.4.4.1}{ARX}{section.4.4}% 27
-\BOOKMARK [2][-]{subsection.4.4.2}{ARMAX}{section.4.4}% 28
-\BOOKMARK [1][-]{section.4.5}{Controlador de Posi\347\343o utilizando os modelos de FT estimados}{chapter.4}% 29
+\BOOKMARK [1][-]{section.4.2}{Software de Aquisi\347\343o de Dados}{chapter.4}% 24
+\BOOKMARK [2][-]{subsection.4.2.1}{Aplicativo em MatLab\256 para Identifica\347\343o dos Modelos}{section.4.2}% 25
+\BOOKMARK [1][-]{section.4.3}{Modelos ARX e ARMAX}{chapter.4}% 26
+\BOOKMARK [2][-]{subsection.4.3.1}{ARX}{section.4.3}% 27
+\BOOKMARK [2][-]{subsection.4.3.2}{ARMAX}{section.4.3}% 28
+\BOOKMARK [1][-]{section.4.4}{Controlador de Posi\347\343o utilizando os modelos de FT estimados}{chapter.4}% 29
 \BOOKMARK [0][-]{chapter.5}{Cronograma}{}% 30
 \BOOKMARK [0][-]{chapter.6}{Conclus\343o}{}% 31
-\BOOKMARK [0][-]{section*.26}{ REFER\312NCIAS}{}% 32
+\BOOKMARK [0][-]{section*.27}{ REFER\312NCIAS}{}% 32

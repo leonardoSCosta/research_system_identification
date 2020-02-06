@@ -32,16 +32,20 @@
 \defcounter {refsection}{0}\relax
 \contentsline {figure}{\numberline {15}{\ignorespaces Gr\IeC {\'a}fico de caixas para os dois tipos de modelos utilizados e os dois tipos de sinal de entrada.\relax }}{25}{figure.caption.16}%
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {16}{\ignorespaces Modelos obtidos ap\IeC {\'o}s parametriza\IeC {\c c}\IeC {\~a}o do sinal GBN.\relax }}{26}{figure.caption.18}%
+\contentsline {figure}{\numberline {16}{\ignorespaces Modelos obtidos ap\IeC {\'o}s parametriza\IeC {\c c}\IeC {\~a}o do sinal GBN.\relax }}{26}{figure.caption.17}%
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {17}{\ignorespaces Software de aquisi\IeC {\c c}\IeC {\~a}o de dados.\relax }}{27}{figure.caption.19}%
+\contentsline {figure}{\numberline {17}{\ignorespaces Modelos obtidos antes da parametriza\IeC {\c c}\IeC {\~a}o do sinal GBN.\relax }}{26}{figure.caption.18}%
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {18}{\ignorespaces Teste inicial do modelo gerado no grSim.\relax }}{28}{figure.caption.20}%
+\contentsline {figure}{\numberline {18}{\ignorespaces Software de aquisi\IeC {\c c}\IeC {\~a}o de dados.\relax }}{27}{figure.caption.19}%
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {19}{\ignorespaces Performance dos modelos ARX gerados a partir de um sinal PRBS.\relax }}{29}{figure.caption.21}%
+\contentsline {figure}{\numberline {19}{\ignorespaces Interface de carregamento dos dados.\relax }}{28}{figure.caption.20}%
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {20}{\ignorespaces Performance dos modelos ARX gerados a partir de um sinal GBN.\relax }}{30}{figure.caption.22}%
+\contentsline {figure}{\numberline {20}{\ignorespaces Interface de identifica\IeC {\c c}\IeC {\~a}o dos modelos.\relax }}{29}{figure.caption.21}%
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {21}{\ignorespaces Performance dos modelos ARMAX gerados a partir de um sinal PRBS.\relax }}{31}{figure.caption.23}%
+\contentsline {figure}{\numberline {21}{\ignorespaces Performance dos modelos ARX gerados a partir de um sinal PRBS.\relax }}{30}{figure.caption.22}%
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {22}{\ignorespaces Performance dos modelos ARMAX gerados a partir de um sinal GBN.\relax }}{31}{figure.caption.24}%
+\contentsline {figure}{\numberline {22}{\ignorespaces Performance dos modelos ARX gerados a partir de um sinal GBN.\relax }}{30}{figure.caption.23}%
+\defcounter {refsection}{0}\relax
+\contentsline {figure}{\numberline {23}{\ignorespaces Performance dos modelos ARMAX gerados a partir de um sinal PRBS.\relax }}{31}{figure.caption.24}%
+\defcounter {refsection}{0}\relax
+\contentsline {figure}{\numberline {24}{\ignorespaces Performance dos modelos ARMAX gerados a partir de um sinal GBN.\relax }}{32}{figure.caption.25}%

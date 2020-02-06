@@ -482,7 +482,7 @@ Os modelos foram testados através das métricas estabelecidas, o procedimento f
 
 Em \textcite{ljung1987system} também é definido o método de simulação para a validação do modelo. Nesse método é feito o cálculo da resposta do modelo sem utilizar as saídas anteriores (como num modelo do tipo OE). Embora este método de validação não seja interessante no caso estudado, é importante saber que o MatLab\textsuperscript{\textregistered}, ao simular um modelo, utiliza esta técnica independentemente da estrutura utilizada, ou seja, ao simular um modelo ARX, o mesmo irá apresentar o mesmo comportamento de um modelo OE de mesma ordem. Portanto, para observar a resposta real do modelo é preciso fazer com que o MatLab\textsuperscript{\textregistered} faça a predição um passo à frente, dessa forma, a resposta do modelo será calculada usando os valores de entrada e saída anteriores.
 
-A fim de comprovar a efetividade dos modelos de FT, utilizando a ferramenta do MatLab\textsuperscript{\textregistered} \textit{PIDTunner}, foi feita a modelagem de controlares PID para substituir o atual controlador de posição do robô que a equipe utiliza. Esta ferramenta é de fácil utilização, bastando somente importar a FT do sistema e ajustar alguns parâmetros graficamente.
+A fim de comprovar a efetividade dos modelos de FT foi feita a modelagem de controlares PID, utilizando a ferramenta \textit{PIDTuner} do MatLab\textsuperscript{\textregistered}, para substituir o atual controlador de posição do robô que a equipe utiliza. 
 
 \section{Normalização do ângulo do robô}
 
@@ -528,7 +528,7 @@ Na Figura \ref{fig:boxPlotGeral} é possível ver uma comparação geral entre t
 \begin{figure}[!ht]
 	\centering
 	\caption{ Gráfico de caixas para os dois tipos de modelos utilizados e os dois tipos de sinal de entrada.}
-	\includegraphics[width=0.7\textwidth]{./Imagens/boxPlotGeral.png}
+	\includegraphics[width=0.5\textwidth]{./Imagens/boxPlotGeral.png}
 	\smallcaption{ Fonte: Autor.}
 	\label{fig:boxPlotGeral}
 \end{figure}
@@ -537,68 +537,88 @@ Com isto, o sinal escolhido para a identificação final dos modelos foi o sinal
 
 Para os testes finais, foram feitos diversos experimentos a fim de determinar uma parametrização do sinal GBN que gerasse bons modelos. Com os modelos anteriores obteve-se predições de até seis passos a frente com erro aceitável. Portanto, com o sinal parametrizado da forma correta este limite de predição deve aumentar.
 
-A melhor parametrização foi obtida ao utilizar uma probabilidade de troca diferente para cada eixo do robô, os valores podem ser vistos na Tabela \ref{tab:paramGBN}.
+A melhor parametrização foi obtida ao utilizar uma probabilidade de troca diferente para cada eixo do robô. Os valores de $p$ determinados para os eixos $X$, $Y$ e $\theta$ são: $0.35$, $0.35$ e $0.8$ e as amplitudes são: $0.5 \frac{m}{s}$, $0.5 \frac{m}{s}$ e $2.5 \frac{rad}{s}$ , respectivamente.
 
-\begin{table}[!htb]
-	\centering
-	\caption{Tabela dos parâmetros utilizados para o sinal GBN.}
-	\begin{tabular}{|c|c|c|c|}
-		\hline 
-		& X & Y & $\theta$ \\ 
-		\hline 
-		$p$ & 0.35 & 0.35 & 0.8 \\ 
-		\hline 
-	\end{tabular} 
-	\label{tab:paramGBN}
-\end{table}
+% os valores podem ser vistos na Tabela \ref{tab:paramGBN}.
+
+%\begin{table}[!htb]
+%	\centering
+%	\caption{Tabela dos parâmetros utilizados para o sinal GBN.}
+%	\begin{tabular}{|c|c|c|c|}
+%		\hline 
+%		& X & Y & $\theta$ \\ 
+%		\hline 
+%		$p$ & 0.35 & 0.35 & 0.8 \\ 
+%		\hline 
+%	\end{tabular} 
+%	\label{tab:paramGBN}
+%\end{table}
 
 Com esta parametrização do sinal, e um melhor ajuste das ordens dos modelos, foi possível obter modelos com mais de $92\%$ de acurácia para predições de $20$ passos à frente, que resulta em aproximadamente $300ms$. A comparação entre os modelos obtidos pode ser vista na Figura \ref{fig:barChartFit}.
 
 \begin{figure}[!ht]
 	\centering
 	\caption{ Modelos obtidos após parametrização do sinal GBN.}
-	\includegraphics[width=\textwidth]{./Imagens/barChartFit.png}
+	\includegraphics[width=1\textwidth]{./Imagens/barChartFit.png}
 	\smallcaption{ Fonte: Autor.}
 	\label{fig:barChartFit}
 \end{figure}
 
-A partir da Figura \ref{fig:barChartFit} é possível ver que os modelos com melhor performance na predição de $20$ passos à frente foram: $ARX(5,4)$ com atraso $7$, $ARMAX(6,5,5)$ com atraso $6$, $ARMAX(3,2,2)$ com atraso $5$ e $ARX(4,3)$ com atraso $6$. Mesmo que os dois últimos possuam um $nMRSE$ um pouco menor, eles também são boas escolhas devido à menor ordem dos polinômios. 
+Na Figura \ref{fig:barChartFitAntes} é possível ver o resultado da mesma simulação feita para a Figura \ref{fig:barChartFit}, porém, com o sinal GBN que gerou os melhores modelos antes da parametrização melhorada.
 
-Dessa forma a parametrização do sinal de excitação está finalizada.
+\begin{figure}[!ht]
+	\centering
+	\caption{ Modelos obtidos antes da parametrização do sinal GBN.}
+	\includegraphics[width=1\textwidth]{./Imagens/barChartFitAntes.png}
+	\smallcaption{ Fonte: Autor.}
+	\label{fig:barChartFitAntes}
+\end{figure}
 
-\section{Aquisição de dados}% SOFTWARE DE AQUISIÇÃO
+Perceba que na Figura \ref{fig:barChartFitAntes}, para predições de $20$ passos à frente, os modelos mal conseguiram atingir a marca de $40\%$ do índice $nRMSE$. Dessa forma, é notável a melhora na performance dos modelos ao realizar a parametrização correta do sinal de entrada.
 
-Até o momento o software de aquisição de dados ja foi completamente implementado e funciona corretamente, nele é possível realizar os testes utilizando os sinais PRBS, GBN, degrau e senoidal. O sinal do tipo degrau foi adicionado para facilitar a obtenção da constante de tempo do sistema, utilizada para a parametrização dos sinais de entrada para os dados de identificação do modelo. O sinal do tipo senoidal foi adicionado para facilitar o teste de linearidade do sistema. Na Figura \ref{fig:systemID} é possível ver uma imagem da interface do software. Para a configuração dos sinais, é possível determinar a amplitude do sinal aplicado, i.e. $m/s$ para os eixos lineares e $rad/s$ para o eixo de rotação, o \textit{offset} do sinal, ou seja, o quanto o usuário quer que o sinal seja deslocado (para cima ou para baixo), e os parâmetros específicos de cada tipo de sinal.
+%A partir da Figura \ref{fig:barChartFit} é possível ver que os modelos com melhor performance na predição de $20$ passos à frente foram: $ARX(5,4)$ com atraso $7$, $ARMAX(6,5,5)$ com atraso $6$, $ARMAX(3,2,2)$ com atraso $5$ e $ARX(4,3)$ com atraso $6$. Mesmo que os dois últimos possuam um $nMRSE$ um pouco menor, eles também são boas escolhas devido à menor ordem dos polinômios. 
+
+\section{Software de Aquisição de Dados}% SOFTWARE DE AQUISIÇÃO
+
+O software de aquisição de dados foi completamente implementado e funciona corretamente. Nele é possível realizar os testes utilizando os sinais PRBS, GBN, degrau e senoidal. 
+
+O sinal do tipo degrau foi adicionado para facilitar a obtenção da constante de tempo do sistema, utilizada para a parametrização dos sinais de entrada para os dados de identificação do modelo, assim como para estimar os modelos de FT. 
+
+O sinal do tipo senoidal foi adicionado para facilitar o teste de linearidade do sistema. 
+
+Na Figura \ref{fig:systemID} é possível ver uma imagem da interface do software. Para a configuração dos sinais, é possível determinar a amplitude do sinal aplicado em $m/s$ para os eixos lineares e $rad/s$ para o eixo de rotação, o \textit{offset} do sinal, ou seja, o quanto o usuário quer que o sinal seja deslocado (para cima ou para baixo) e os parâmetros específicos de cada tipo de sinal.
 
 \begin{figure}[!ht]
 	\centering
 	\caption{ Software de aquisição de dados.}
-	\includegraphics[width=1\textwidth]{./Imagens/systemID.png}
+	\includegraphics[width=1\textwidth]{./Imagens/systemID2.png}
 	\smallcaption{ Fonte: Autor.}
-	\smallcaption{ Legenda: *A integração com o MatLab\textsuperscript{\textregistered} é a única função que ainda não foi implementada por não ser algo de extrema importância.}
 	\label{fig:systemID}
 \end{figure}
 
-Para que o software fosse corrigido de forma mais eficiente, o mesmo foi testado utilizando o simulador grSim, ao invés de usar o robô real, assim foi mais rápido o processo de correção de \textit{bugs} e aprimoramento do software em si.
+\subsection{Aplicativo em MatLab\textsuperscript{\textregistered} para Identificação dos Modelos}% APP DO MATLAB
 
-A fim de verificar o funcionamento correto do modelo, foi adicionada a capacidade de utilizá-lo para calcular a posição atual do robô no software principal da equipe, o resultado disso pode ser visto na Figura \ref{fig:testeModel}, nesse teste o modelo foi obtido a partir dos dados gerados no grSim e foi utilizado para predizer a posição um passo à frente para o robô 1 executando um caminho pré-definido e com ângulo fixo em $0 rad$, i.e. para a direita da figura.
+Para facilitar o processo de identificação dos modelos, foi criado um aplicativo utilizando o MatLab\textsuperscript{\textregistered}. Ele é responsável por ler os dados coletados pelo software de aquisição e gerar os modelos conforme o usuário desejar. O aplicativo pode ser visto nas Figuras \ref{fig:appInt1} e \ref{fig:appInt2}.
+
+O aplicativo é distribuído em duas abas, a primeira (Figura \ref{fig:appInt1}) é onde é feito o carregamento dos dados do experimento realizado. Nesta aba é realizada a configuração do tempo de amostragem utilizado no experimento e também é possível visualizar os gráficos dos dados de entrada e saída do robô.
 
 \begin{figure}[!ht]
 	\centering
-	\caption{ Teste inicial do modelo gerado no grSim.}
-	\includegraphics[width=1\textwidth]{./Imagens/testeModel.png}
+	\caption{ Interface de carregamento dos dados.}
+	\includegraphics[width=0.8\textwidth]{./Imagens/InterfaceApp_1.png}
 	\smallcaption{ Fonte: Autor.}
-	\label{fig:testeModel}
+	\label{fig:appInt1}
 \end{figure}
 
-Na Figura \ref{fig:testeModel} o caminho pré-definido é a linha em marrom, a posição real do robô é o círculo indicado na figura e as posições do modelo estão circuladas na área vermelha, sendo que o círculo vermelho é a posição mais recente calculada pelo modelo. 
+A segunda aba é onde é realizada a configuração do modelo a ser estimado. Nela é possível escolher o tipo de modelo, i.e ARX, ARMAX ou FT, a ordem de cada polinômio ou número de polos e zeros e quantos passos à frente será feita a simulação. Também é possível visualizar o modelo identificado e os gráficos de simulação.
 
-Neste teste foi utilizado um modelo $ARX(2,2)$ com atraso $0$. A partir deste simples teste é possível confirmar que o modelo é capaz de representar satisfatoriamente o comportamento do robô no grSim, dado que os pontos gerados passam exatamente pelo trajeto que o robô real está percorrendo, assim como o ângulo também se mantém constante em $0 rad$.
-
-Nota-se que a posição em vermelho fica um pouco atrasada em relação à posição real do robô, isso ocorre devido à atrasos que ocorrem ao longo do processo, por exemplo, atrasos de comunicação do sistema de visão e atrasos no processamento dos dados. Para que a resposta do modelo fique igual ou adiantada em relação á posição real, deve-se predizer cerca de seis passos à frente, o que resulta numa predição de cerca de $192 ms$. O tempo de predição pode ser obtido ao multiplicar a quantidade de passos preditos $n_{p}$ pelo tempo de amostragem $T_{s}$. Nos testes foi utilizado um período de amostragem $T_{s} = 32ms$. Esse valor foi definido empiricamente para os testes iniciais, porém, \textcite{verySmallPereira} destaca uma forma de determinar um período de amostragem suficientemente bom para o sistema.
-
-\section{Aplicativo em MatLab\textsuperscript{\textregistered}}% APP DO MATLAB
-
+\begin{figure}[!ht]
+	\centering
+	\caption{ Interface de identificação dos modelos.}
+	\includegraphics[width=0.8\textwidth]{./Imagens/InterfaceApp_2.png}
+	\smallcaption{ Fonte: Autor.}
+	\label{fig:appInt2}
+\end{figure}
 
 \section{Modelos ARX e ARMAX}% COMPARACAO ARX E ARMAX
 
