@@ -36,26 +36,32 @@
 \defcounter {refsection}{0}\relax
 \contentsline {subsubsection}{\numberline {2.3.2.3}Output Error (OE)}{19}{subsubsection.2.3.2.3}%
 \defcounter {refsection}{0}\relax
-\contentsline {subsubsection}{\numberline {2.3.2.4}Box-Jenkins (BJ)}{19}{subsubsection.2.3.2.4}%
+\contentsline {subsubsection}{\numberline {2.3.2.4}Box-Jenkins (BJ)}{20}{subsubsection.2.3.2.4}%
 \defcounter {refsection}{0}\relax
 \contentsline {section}{\numberline {2.4}Trabalhos correlatos}{20}{section.2.4}%
 \defcounter {refsection}{0}\relax
 \contentsline {chapter}{\numberline {3}Metodologia}{22}{chapter.3}%
 \defcounter {refsection}{0}\relax
-\contentsline {chapter}{\numberline {4}Resultados Parciais}{24}{chapter.4}%
+\contentsline {section}{\numberline {3.1}Normaliza\IeC {\c c}\IeC {\~a}o do \IeC {\^a}ngulo do rob\IeC {\^o}}{23}{section.3.1}%
 \defcounter {refsection}{0}\relax
-\contentsline {section}{\numberline {4.1}Aquisi\IeC {\c c}\IeC {\~a}o de dados}{24}{section.4.1}%
+\contentsline {chapter}{\numberline {4}Resultados Finais}{25}{chapter.4}%
 \defcounter {refsection}{0}\relax
-\contentsline {section}{\numberline {4.2}Normaliza\IeC {\c c}\IeC {\~a}o do \IeC {\^a}ngulo do rob\IeC {\^o}}{26}{section.4.2}%
+\contentsline {section}{\numberline {4.1}Parametriza\IeC {\c c}\IeC {\~a}o dos sinais}{25}{section.4.1}%
 \defcounter {refsection}{0}\relax
-\contentsline {section}{\numberline {4.3}Modelos estimados}{26}{section.4.3}%
+\contentsline {section}{\numberline {4.2}Aquisi\IeC {\c c}\IeC {\~a}o de dados}{26}{section.4.2}%
 \defcounter {refsection}{0}\relax
-\contentsline {subsection}{\numberline {4.3.1}ARX}{27}{subsection.4.3.1}%
+\contentsline {section}{\numberline {4.3}Aplicativo em MatLab\textsuperscript {\textregistered }}{28}{section.4.3}%
 \defcounter {refsection}{0}\relax
-\contentsline {subsection}{\numberline {4.3.2}ARMAX}{28}{subsection.4.3.2}%
+\contentsline {section}{\numberline {4.4}Modelos ARX e ARMAX}{28}{section.4.4}%
 \defcounter {refsection}{0}\relax
-\contentsline {chapter}{\numberline {5}Cronograma}{30}{chapter.5}%
+\contentsline {subsection}{\numberline {4.4.1}ARX}{29}{subsection.4.4.1}%
 \defcounter {refsection}{0}\relax
-\contentsline {chapter}{\numberline {6}Considera\IeC {\c c}\IeC {\~o}es Finais}{31}{chapter.6}%
+\contentsline {subsection}{\numberline {4.4.2}ARMAX}{30}{subsection.4.4.2}%
 \defcounter {refsection}{0}\relax
-\contentsline {chapter}{\bfseries \hspace {4em}REFER\^ENCIAS}{33}{section*.24}%
+\contentsline {section}{\numberline {4.5}Controlador de Posi\IeC {\c c}\IeC {\~a}o utilizando os modelos de FT estimados}{30}{section.4.5}%
+\defcounter {refsection}{0}\relax
+\contentsline {chapter}{\numberline {5}Cronograma}{32}{chapter.5}%
+\defcounter {refsection}{0}\relax
+\contentsline {chapter}{\numberline {6}Conclus\IeC {\~a}o}{33}{chapter.6}%
+\defcounter {refsection}{0}\relax
+\contentsline {chapter}{\bfseries \hspace {4em}REFER\^ENCIAS}{34}{section*.26}%

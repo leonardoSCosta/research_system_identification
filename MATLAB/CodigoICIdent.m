@@ -35,24 +35,36 @@ OptArx.Focus = 'prediction';
 OptArmax = armaxOptions;
 OptArmax.Focus = 'prediction';
 
-Order = 2;
-NA = Order*ones(3,3);
-NB = Order*ones(3,3);
-NC = Order*ones(3,1);
+orderNA = [2,3,4,5,6,7,8];
+orderNB = [1,2,3,4,5,6,7];
+orderNC = [1,2,3,4,5,6,7];
+orderNK = [4 5 6 7 6 5 4];
+% 4 5 6 7 6 5 4
+Order = length(orderNA);
+NA = ones(3,3);
+NB = ones(3,3);
+NC = ones(3,1);
 NK = ones(3,3);
 
 armaxModel = cell(Order);
 arxModel = cell(Order);
 
 for n=1:1:Order
-    NA = (n+4)*ones(3,3);
-    NB = (n+4)*ones(3,3);
-    NC = (n+4)*ones(3,1);
+    NA = orderNA(n)*ones(3,3);
+    NB = orderNB(n)*ones(3,3);
+    NC = orderNC(n)*ones(3,1);
+    NK = orderNK(n)*ones(3,3);
     
    armaxModel{n} = armax(XRobo(1:length(PosXX)/2), [NA NB NC NK], OptArmax);
-   armaxModel{n}.Name = "Armax_" + n;
+   armaxModel{n}.Name = strcat("Armax(", string(orderNA(n)), ",",...
+                                         string(orderNB(n)), ",",...
+                                         string(orderNC(n)),") with nK = ",...
+                                         string(orderNK(n)));
+                           
    arxModel{n} = arx(XRobo(1:length(PosXX)/2),[NA, NB, NK], OptArx);
-   arxModel{n}.Name = "Arx_" + n;
+   arxModel{n}.Name = strcat("Arx(", string(orderNA(n)), ",",...
+                                     string(orderNB(n)), ") with nK =",...
+                                     string(orderNK(n)));
 end
 
 %% Testa os modelos
@@ -67,41 +79,79 @@ end
 
 % tf = (id2tf(arxModel{1,1}));
 % pretty(tf)
+pred = [1,5,10,20];
+for n=1:1:4
+    grafico = figure;
+    grafico.WindowState = 'maximized';
+    % [YP1 ,~,~] = ...
+    compare(XRobo(meio:length(PosXX)), ...
+           arxModel{1,1},...
+           arxModel{2,1},...
+           arxModel{3,1},... 
+           arxModel{4,1},... 
+           arxModel{5,1},... 
+           arxModel{6,1},... 
+           arxModel{7,1}, ...
+           armaxModel{1,1},...
+           armaxModel{2,1},...
+           armaxModel{3,1},... 
+           armaxModel{4,1},... 
+           armaxModel{5,1},... 
+           armaxModel{6,1},... 
+           armaxModel{7,1}, pred(n));
+    grid on;
+    saveas(gcf,strcat(Endereco, "Fig_", string(pred(n)), ".png"));
+end
 
-grafico = figure;
-grafico.WindowState = 'maximized';
-% [YP1 ,~,~] = ...
-compare(XRobo(meio:length(PosXX))  , ...
-       arxModel{1,1}  , arxModel{2,1}  , ...
-       armaxModel{1,1}, 20);
-grid on;
-saveas(gcf,Endereco+"Fig_20.png");
+%%
+fitARX = [0,0,0];
+fitARMAX = [0,0,0];
 
-grafico = figure;
-grafico.WindowState = 'maximized';
-% [YPred  ,fitPred  ,] = ...
-compare(XRobo(meio:length(PosXX))  , ...
-       arxModel{1}  , arxModel{2}  , ...
-       armaxModel{1}, armaxModel{2}, 3*nPred);
-grid on;
-saveas(gcf,Endereco+"Fig_30.png");
+for n=1:1:4
+    %grafico = figure;
+    %grafico.WindowState = 'maximized';
+    % [YP1 ,~,~] = ...
+    [~, fit, ~] = compare(XRobo(meio:length(PosXX)), ...
+           arxModel{1,1},...
+           arxModel{2,1},...
+           arxModel{3,1},... 
+           arxModel{4,1},... 
+           arxModel{5,1},... 
+           arxModel{6,1},... 
+           arxModel{7,1}, ...
+           armaxModel{1,1},...
+           armaxModel{2,1},...
+           armaxModel{3,1},... 
+           armaxModel{4,1},... 
+           armaxModel{5,1},... 
+           armaxModel{6,1},... 
+           armaxModel{7,1}, pred(n));
+       
+    for i=1:1:7
+        fitARX = [fitARX; fit{i,1}(1:3)'];
+    end 
+
+    
+    for i=8:1:14
+        fitARMAX = [fitARMAX; fit{i,1}(1:3)'];
+    end 
+
+%     fitARX(n,1:7) = fit(1:7,1);
+%     fitARMAX(n,1:7) = fit(8:14,1);
+    %grid on;
+    %saveas(gcf,strcat(Endereco, "Fig_", string(pred(n)), ".png"));
+end
+
+writematrix(fitARX,'fitARX.csv','Delimiter',',')
+writematrix(fitARMAX,'fitARMAX.csv','Delimiter',',')
+
+% aux = get(YP1{1}, 'OutputData');
+% Xpred = aux(:,1);
+% Ypred = aux(:,2);
+% AngPred = aux(:,3);
 % 
-grafico = figure;
-grafico.WindowState = 'maximized';
-% [Y10Pred,fit10Pred,] = ...
-compare(XRobo(meio:length(PosXX))  , ...
-       arxModel{1}  , arxModel{2}  , ...
-       armaxModel{1}, armaxModel{2}, 4*nPred);
-grid on;
-saveas(gcf,Endereco+"Fig_40.png");
-
-aux = get(YP1{1}, 'OutputData');
-Xpred = aux(:,1);
-Ypred = aux(:,2);
-AngPred = aux(:,3);
-
-mrse = MRSE(Xpred, PosXX(meio:end), Ypred, PosYY(meio:end), AngPred, Angle(meio:end))
-mvaf = MVAF(Xpred, PosXX(meio:end), Ypred, PosYY(meio:end), AngPred, Angle(meio:end))
+% mrse = MRSE(Xpred, PosXX(meio:end), Ypred, PosYY(meio:end), AngPred, Angle(meio:end))
+% mvaf = MVAF(Xpred, PosXX(meio:end), Ypred, PosYY(meio:end), AngPred, Angle(meio:end))
 
 % figure;
 % bodeplot(idtf(m1arxX));
