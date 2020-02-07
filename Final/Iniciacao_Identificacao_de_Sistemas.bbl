@@ -587,6 +587,51 @@
       \field{pages}{37\bibrangedash 49}
       \range{pages}{13}
     \endentry
+    \entry{xu2015parameter}{article}{}
+      \name{author}{3}{}{%
+        {{uniquename=0,uniquepart=base,hash=d1af6eb99bff39fc1bf0cd8071fb3b1e}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Ling},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+        {{uniquename=0,uniquepart=base,hash=046842e5933d7131df18c28d8bce94ff}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Lei},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+        {{uniquename=0,uniquepart=base,hash=f0cf7663f81cd55cc8bfb545946a7467}{%
+           family={Xiong},
+           familyi={X\bibinitperiod},
+           given={Weili},
+           giveni={W\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{d92be0346c1cf5c11649bd918be42128}
+      \strng{fullhash}{d92be0346c1cf5c11649bd918be42128}
+      \strng{bibnamehash}{d92be0346c1cf5c11649bd918be42128}
+      \strng{authorbibnamehash}{d92be0346c1cf5c11649bd918be42128}
+      \strng{authornamehash}{d92be0346c1cf5c11649bd918be42128}
+      \strng{authorfullhash}{d92be0346c1cf5c11649bd918be42128}
+      \field{sortinit}{X}
+      \field{sortinithash}{e90038f30fa4b9ce59606fc8347e3cc7}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{year}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Nonlinear Dynamics}
+      \field{number}{3}
+      \field{title}{Parameter estimation and controller design for dynamic systems from the step responses based on the Newton iteration}
+      \field{volume}{79}
+      \field{year}{2015}
+      \true{nocite}
+      \field{pages}{2155\bibrangedash 2163}
+      \range{pages}{9}
+    \endentry
     \entry{yuwana1982new}{article}{}
       \name{author}{2}{}{%
         {{uniquename=0,uniquepart=base,hash=92faed417bf78ddf639aa7aa617fed0b}{%

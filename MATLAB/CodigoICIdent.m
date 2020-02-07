@@ -1,25 +1,29 @@
 clear; close all; clc;
-% Robo = 'RoboReal'; 
-Robo = 'Final';
-%Robo = "TestesVelhos/";
+%     % Robo = 'RoboReal'; 
+% Robo = 'Final';
+%     %Robo = "TestesVelhos/";
+% 
+% Sinal = 'GBN_2/'; 
+%     % Sinal = 'GBN/GBN_R0_4/';
+%     %Sinal = "PRBS/PRBS_R0_";
+%     %Sinal = "SINE/SINE_R0_";
+%     %Sinal = "STEP/STEP_R0_";
+%     %Sinal = "Teste_Reparametrizado";
+% pastaDados = 'Testes';
+% defaultEnd = split(pwd, '/MATLAB');
+% Endereco = {defaultEnd{1} pastaDados Robo Sinal };
+% Endereco = join(Endereco,'/');
 
-Sinal = 'GBN_2/'; 
-% Sinal = 'GBN/GBN_R0_4/';
-%Sinal = "PRBS/PRBS_R0_";
-%Sinal = "SINE/SINE_R0_";
-%Sinal = "STEP/STEP_R0_";
-%Sinal = "Teste_Reparametrizado";
-pastaDados = 'Testes';
-defaultEnd = split(pwd, '/MATLAB');
-Endereco = {defaultEnd{1} pastaDados Robo Sinal };
-Endereco = join(Endereco,'/');
+Endereco = uigetdir(pwd,"Select the folder containing the experiment data");
 %% Carrega os dados do experimento
-[  ~   , VelX, VelXMed, PosXX,   ~  ] = importfileXY(Endereco{1}+"Data_"+"X.csv", [2, Inf]);
-[  ~   , VelY, VelYMed, ~    , PosYY] = importfileXY(Endereco{1}+"Data_"+"Y.csv", [2, Inf]);
-[Tempo , VelW, VelWMed, Angle]        =  importfileW(Endereco{1}+"Data_"+"W.csv", [2, Inf]);
+[  ~   , VelX, VelXMed, PosXX,   ~  ] = importfileXY(Endereco+"/Data_"+"X.csv", [2, Inf]);
+[  ~   , VelY, VelYMed, ~    , PosYY] = importfileXY(Endereco+"/Data_"+"Y.csv", [2, Inf]);
+[Tempo , VelW, VelWMed, Angle]        =  importfileW(Endereco+"/Data_"+"W.csv", [2, Inf]);
 
 %% Cria as estruturas de dados para usar na identificação dos modelos
-XRobo = iddata([PosXX,PosYY,Angle],[VelX,VelY,VelW],15e-3);
+sampleTime = (Tempo(end)-Tempo(1))/length(Tempo);
+disp(sampleTime)
+XRobo = iddata([PosXX,PosYY,Angle],[VelX,VelY,VelW],sampleTime);
 
 XRobo.InputName  = {'VX','VY','VW'};
 XRobo.OutputName = {'Posição X', 'Posição Y', 'Angulo'};
@@ -69,7 +73,6 @@ for n=1:1:Order
 end
 
 %% Testa os modelos
-nPred = 10;
 meio = length(PosXX);
 if mod(meio,2) ~= 0
     meio = meio -1;
@@ -198,16 +201,16 @@ corrcoef(VelW, VelY)
 
 %% Calculo da funcao de auto-covariancia dos sinais amostrados
 %Serve para determinar se houve super-amostragem dos ssdados
-figure;
-[c,lags] = xcorr(PosXX,'normalized');
-plot(lags,c);
-title('Função de auto-covariância da posição X');
-figure;
-[c,lags] = xcorr(PosYY,'normalized');
-plot(lags,c);
-title('Função de auto-covariância da posição Y');
-figure;
-[c,lags] = xcorr(Angle,'normalized');
-plot(lags,c);
-title('Função de auto-covariância da posição angular');
+% figure;
+% [c,lags] = xcorr(PosXX,'normalized');
+% plot(lags,c);
+% title('Função de auto-covariância da posição X');
+% figure;
+% [c,lags] = xcorr(PosYY,'normalized');
+% plot(lags,c);
+% title('Função de auto-covariância da posição Y');
+% figure;
+% [c,lags] = xcorr(Angle,'normalized');
+% plot(lags,c);
+% title('Função de auto-covariância da posição angular');
 

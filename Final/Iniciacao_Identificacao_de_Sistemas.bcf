@@ -2188,6 +2188,10 @@
     <bcf:citekey order="100">ljung1987system</bcf:citekey>
     <bcf:citekey order="101">ljung1987system</bcf:citekey>
     <bcf:citekey order="102">ljung1987system</bcf:citekey>
+    <bcf:citekey order="103">ogata2002modern</bcf:citekey>
+    <bcf:citekey order="104">xu2015parameter</bcf:citekey>
+    <bcf:citekey order="104">aguirre2004introduccao</bcf:citekey>
+    <bcf:citekey order="105">ogata2002modern</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="nty">

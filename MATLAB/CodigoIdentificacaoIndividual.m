@@ -1,23 +1,26 @@
-clear; close all; clc;
+% clear; close all; clc;
 % Robo = "RoboReal/"; 
 %Robo = "gRSim/";
 %Robo = "TestesVelhos/";
 % Robo = "Testes_Controlador/";
-Robo = "TDP/";
+% Robo = "TDP/";
 
 % Sinal = "GBN/GBN_R0_2/"; 
 %Sinal = "PRBS/PRBS_R0_";
 %Sinal = "SINE/SINE_R0_";
 %Sinal = "STEP/STEP_R0_";
-Sinal = "Teste_2/";
+% Sinal = "Teste_2/";
 
-Endereco = "/home/leonardo/ic_identificacao/Testes/" + Robo + Sinal;
+% Endereco = "/home/leonardo/ic_identificacao/Testes/" + Robo + Sinal;
+
+Endereco = uigetdir(pwd,"Select the folder containing the experiment data");
+
 %Carrega os dados do experimento
-[  ~   , VelX, VelXMed, PosXX , PosYX  ] = importfileXY(Endereco+"Data_"...
+[  ~   , VelX, VelXMed, PosXX , PosYX  ] = importfileXY(Endereco+"/Data_"...
                                                        +"X.csv", [2, Inf]);
-[  ~   , VelY, VelYMed, PosXY , PosYY]   = importfileXY(Endereco+"Data_"...
+[  ~   , VelY, VelYMed, PosXY , PosYY]   = importfileXY(Endereco+"/Data_"...
                                                        +"Y.csv", [2, Inf]);
-[Tempo , VelW, VelWMed, Angle]           =  importfileW(Endereco+"Data_"...
+[Tempo , VelW, VelWMed, Angle]           =  importfileW(Endereco+"/Data_"...
                                                        +"W.csv", [2, Inf]);
 
 %% Cria as estruturas de dados para usar na identificação dos modelos

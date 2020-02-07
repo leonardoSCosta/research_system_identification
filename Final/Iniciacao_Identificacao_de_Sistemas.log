@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.20 (TeX Live 2019/Debian) (preloaded format=pdflatex 2019.10.29)  6 FEB 2020 12:25
+This is pdfTeX, Version 3.14159265-2.6-1.40.20 (TeX Live 2019/Debian) (preloaded format=pdflatex 2019.10.29)  6 FEB 2020 21:32
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1703,23 +1703,29 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 LaTeX Font Info:    Font shape `T1/ptm/bx/it' in size <12> not available
 (Font)              Font shape `T1/ptm/b/it' tried instead on input line 33.
 LaTeX Font Info:    Font shape `T1/ptm/bx/n' in size <8> not available
-(Font)              Font shape `T1/ptm/b/n' tried instead on input line 53.
+(Font)              Font shape `T1/ptm/b/n' tried instead on input line 57.
 
 
 LaTeX Font Warning: Font shape `OMS/ptm/bx/n' undefined
-(Font)              using `OMS/ptm/m/n' instead on input line 53.
+(Font)              using `OMS/ptm/m/n' instead on input line 57.
 
 LaTeX Font Info:    Font shape `OMS/ptm/bx/n' in size <8> not available
-(Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 53.
+(Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 57.
 LaTeX Font Info:    Font shape `T1/ptm/bx/n' in size <6> not available
-(Font)              Font shape `T1/ptm/b/n' tried instead on input line 53.
-)
+(Font)              Font shape `T1/ptm/b/n' tried instead on input line 57.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
- [5
+[5
 
 
 ] (./Iniciacao_Identificacao_de_Sistemas.mw)
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+)
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+ [6]
+(./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -1776,7 +1782,7 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
- [6
+ [7
 
 
 ]
@@ -1799,14 +1805,14 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-<./Imagens/robo.png, id=280, 101.835pt x 124.173pt>
+<./Imagens/robo.png, id=320, 101.835pt x 124.173pt>
 File: ./Imagens/robo.png Graphic file (type png)
 <use ./Imagens/robo.png>
 Package pdftex.def Info: ./Imagens/robo.png  used on input line 75.
 (pdftex.def)             Requested size: 136.50139pt x 166.45346pt.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
- [7]
+ [8]
 (./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
@@ -1822,12 +1828,12 @@ Package pdftex.def Info: ./Imagens/robo.png  used on input line 75.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-<./Imagens/DiagramaSistema.png, id=290, 807.015pt x 154.5775pt>
+<./Imagens/DiagramaSistema.png, id=331, 807.015pt x 154.5775pt>
 File: ./Imagens/DiagramaSistema.png Graphic file (type png)
 <use ./Imagens/DiagramaSistema.png>
 Package pdftex.def Info: ./Imagens/DiagramaSistema.png  used on input line 87.
 (pdftex.def)             Requested size: 455.0pt x 87.15245pt.
-<./Imagens/DiagramaSistemaOpen.png, id=292, 617.30624pt x 274.02374pt>
+<./Imagens/DiagramaSistemaOpen.png, id=333, 617.30624pt x 274.02374pt>
 File: ./Imagens/DiagramaSistemaOpen.png Graphic file (type png)
 <use ./Imagens/DiagramaSistemaOpen.png>
 Package pdftex.def Info: ./Imagens/DiagramaSistemaOpen.png  used on input line 
@@ -1835,7 +1841,7 @@ Package pdftex.def Info: ./Imagens/DiagramaSistemaOpen.png  used on input line
 (pdftex.def)             Requested size: 455.0pt x 201.97995pt.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
- [8 <./Imagens/robo.png> <./Imagens/DiagramaSistema.png>] (./Iniciacao_Identifi
+ [9 <./Imagens/robo.png> <./Imagens/DiagramaSistema.png>] (./Iniciacao_Identifi
 cacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
@@ -1849,8 +1855,8 @@ cacao_de_Sistemas.mw)
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
- [9 <./Imagens/DiagramaSistemaOpen.png>] (./Iniciacao_Identificacao_de_Sistemas
-.mw)
+ [10 <./Imagens/DiagramaSistemaOpen.png>] (./Iniciacao_Identificacao_de_Sistema
+s.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -1895,7 +1901,7 @@ cacao_de_Sistemas.mw)
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
- [10
+ [11
 
 ]
 (./Iniciacao_Identificacao_de_Sistemas.mw)
@@ -1945,49 +1951,49 @@ cacao_de_Sistemas.mw)
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-<./Imagens/Vx.png, id=339, 428.802pt x 310.761pt>
+<./Imagens/Vx.png, id=379, 428.802pt x 310.761pt>
 File: ./Imagens/Vx.png Graphic file (type png)
 <use ./Imagens/Vx.png>
 Package pdftex.def Info: ./Imagens/Vx.png  used on input line 134.
 (pdftex.def)             Requested size: 225.22278pt x 163.22308pt.
-<./Imagens/Vy.png, id=340, 428.802pt x 310.761pt>
+<./Imagens/Vy.png, id=380, 428.802pt x 310.761pt>
 File: ./Imagens/Vy.png Graphic file (type png)
 <use ./Imagens/Vy.png>
 Package pdftex.def Info: ./Imagens/Vy.png  used on input line 141.
 (pdftex.def)             Requested size: 225.22278pt x 163.22308pt.
-<./Imagens/Vw.png, id=341, 428.802pt x 310.761pt>
+<./Imagens/Vw.png, id=381, 428.802pt x 310.761pt>
 File: ./Imagens/Vw.png Graphic file (type png)
 <use ./Imagens/Vw.png>
 Package pdftex.def Info: ./Imagens/Vw.png  used on input line 150.
 (pdftex.def)             Requested size: 222.9525pt x 161.57768pt.
-<./Imagens/DFT_Vx.png, id=342, 428.802pt x 310.761pt>
+<./Imagens/DFT_Vx.png, id=382, 428.802pt x 310.761pt>
 File: ./Imagens/DFT_Vx.png Graphic file (type png)
 <use ./Imagens/DFT_Vx.png>
 Package pdftex.def Info: ./Imagens/DFT_Vx.png  used on input line 164.
 (pdftex.def)             Requested size: 225.22278pt x 163.22308pt.
-<./Imagens/DFT_Vy.png, id=343, 428.802pt x 310.761pt>
+<./Imagens/DFT_Vy.png, id=383, 428.802pt x 310.761pt>
 File: ./Imagens/DFT_Vy.png Graphic file (type png)
 <use ./Imagens/DFT_Vy.png>
 Package pdftex.def Info: ./Imagens/DFT_Vy.png  used on input line 171.
 (pdftex.def)             Requested size: 225.22278pt x 163.22308pt.
-<./Imagens/DFT_Vw.png, id=344, 428.802pt x 310.761pt>
+<./Imagens/DFT_Vw.png, id=384, 428.802pt x 310.761pt>
 File: ./Imagens/DFT_Vw.png Graphic file (type png)
 <use ./Imagens/DFT_Vw.png>
 Package pdftex.def Info: ./Imagens/DFT_Vw.png  used on input line 180.
 (pdftex.def)             Requested size: 222.9525pt x 161.57768pt.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
- [11 <./Imagens/Vx.png (PNG copy)> <./Imagens/Vy.png (PNG copy)>] (./Iniciacao_
+ [12 <./Imagens/Vx.png (PNG copy)> <./Imagens/Vy.png (PNG copy)>] (./Iniciacao_
 Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 
 
-LaTeX Warning: Text page 12 contains only floats.
+LaTeX Warning: Text page 13 contains only floats.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-[12 <./Imagens/Vw.png (PNG copy)> <./Imagens/DFT_Vx.png (PNG copy)> <./Imagens/
+[13 <./Imagens/Vw.png (PNG copy)> <./Imagens/DFT_Vx.png (PNG copy)> <./Imagens/
 DFT_Vy.png (PNG copy)> <./Imagens/DFT_Vw.png (PNG copy)>]
 (./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2000,7 +2006,7 @@ DFT_Vy.png (PNG copy)> <./Imagens/DFT_Vw.png (PNG copy)>]
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-<./Imagens/PRBS.png, id=368, 403.5075pt x 143.78719pt>
+<./Imagens/PRBS.png, id=408, 403.5075pt x 143.78719pt>
 File: ./Imagens/PRBS.png Graphic file (type png)
 <use ./Imagens/PRBS.png>
 Package pdftex.def Info: ./Imagens/PRBS.png  used on input line 202.
@@ -2013,7 +2019,7 @@ Package pdftex.def Info: ./Imagens/PRBS.png  used on input line 202.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-<./Imagens/PRBS_signal.png, id=371, 421.575pt x 316.18124pt>
+<./Imagens/PRBS_signal.png, id=411, 421.575pt x 316.18124pt>
 File: ./Imagens/PRBS_signal.png Graphic file (type png)
 <use ./Imagens/PRBS_signal.png>
 Package pdftex.def Info: ./Imagens/PRBS_signal.png  used on input line 209.
@@ -2032,7 +2038,7 @@ Package pdftex.def Info: ./Imagens/PRBS_signal.png  used on input line 209.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
- [13 <./Imagens/PRBS.png> <./Imagens/PRBS_signal.png (PNG copy)>] (./Iniciacao_
+ [14 <./Imagens/PRBS.png> <./Imagens/PRBS_signal.png (PNG copy)>] (./Iniciacao_
 Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
@@ -2084,7 +2090,7 @@ Identificacao_de_Sistemas.mw)
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-<./Imagens/GBN_signal.PNG, id=392, 348.55219pt x 253.69781pt>
+<./Imagens/GBN_signal.PNG, id=432, 348.55219pt x 253.69781pt>
 File: ./Imagens/GBN_signal.PNG Graphic file (type png)
 <use ./Imagens/GBN_signal.PNG>
 Package pdftex.def Info: ./Imagens/GBN_signal.PNG  used on input line 231.
@@ -2108,7 +2114,7 @@ Package pdftex.def Info: ./Imagens/GBN_signal.PNG  used on input line 231.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 
-[14 <./Imagens/GBN_signal.PNG>] (./Iniciacao_Identificacao_de_Sistemas.mw)
+[15 <./Imagens/GBN_signal.PNG>] (./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2146,37 +2152,7 @@ Package pdftex.def Info: ./Imagens/GBN_signal.PNG  used on input line 231.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 
-[15] (./Iniciacao_Identificacao_de_Sistemas.mw)
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
- [16]
-(./Iniciacao_Identificacao_de_Sistemas.mw)
+[16] (./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2235,19 +2211,49 @@ Package pdftex.def Info: ./Imagens/GBN_signal.PNG  used on input line 231.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
  [18]
+(./Iniciacao_Identificacao_de_Sistemas.mw)
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+ [19]
 (./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
@@ -2304,7 +2310,7 @@ Overfull \hbox (49.55202pt too wide) in paragraph at lines 410--411
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-[19] (./Iniciacao_Identificacao_de_Sistemas.mw)
+[20] (./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2341,28 +2347,6 @@ Overfull \hbox (49.55202pt too wide) in paragraph at lines 410--411
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
- [20]
-(./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -2405,11 +2389,33 @@ Overfull \hbox (49.55202pt too wide) in paragraph at lines 410--411
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+ [22]
+(./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
- [22
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+ [23
 
 ]
 (./Iniciacao_Identificacao_de_Sistemas.mw)
@@ -2419,25 +2425,30 @@ Overfull \hbox (49.55202pt too wide) in paragraph at lines 410--411
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-Overfull \hbox (7.40187pt too wide) in paragraph at lines 485--486
-[]\T1/ptm/m/n/12 A fim de com-pro-var a efe-ti-vi-dade dos mo-de-los de FT, uti
--li-zando a fer-ra-menta do MatLab$[]$
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+
+Overfull \hbox (0.99615pt too wide) in paragraph at lines 485--486
+\T1/ptm/m/n/12 tro-la-dor Pro-por-ci-o-nal In-te-gral De-ri-va-tivo (PID), uti-
+li-zando a fer-ra-menta \T1/ptm/m/it/12 PID-Tu-ner \T1/ptm/m/n/12 do MatLab$[]$
+,
  []
 
-<./Imagens/puloAng.png, id=566, 428.61119pt x 310.54634pt>
+<./Imagens/puloAng.png, id=608, 428.61119pt x 310.54634pt>
 File: ./Imagens/puloAng.png Graphic file (type png)
 <use ./Imagens/puloAng.png>
 Package pdftex.def Info: ./Imagens/puloAng.png  used on input line 496.
 (pdftex.def)             Requested size: 227.5pt x 164.83043pt.
-<./Imagens/puloAngNorm.png, id=567, 428.61119pt x 310.54634pt>
+<./Imagens/puloAngNorm.png, id=609, 428.61119pt x 310.54634pt>
 File: ./Imagens/puloAngNorm.png Graphic file (type png)
 <use ./Imagens/puloAngNorm.png>
 Package pdftex.def Info: ./Imagens/puloAngNorm.png  used on input line 503.
 (pdftex.def)             Requested size: 227.5pt x 164.83043pt.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-[23 <./Imagens/puloAng.png (PNG copy)> <./Imagens/puloAngNorm.png (PNG copy)>]
+[24 <./Imagens/puloAng.png (PNG copy)> <./Imagens/puloAngNorm.png (PNG copy)>]
 (./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
@@ -2447,31 +2458,25 @@ Package pdftex.def Info: ./Imagens/puloAngNorm.png  used on input line 503.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
- [24]
+ [25]
 (./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-<./Imagens/boxPlotGeral.png, id=579, 778.91pt x 623.32875pt>
-File: ./Imagens/boxPlotGeral.png Graphic file (type png)
-<use ./Imagens/boxPlotGeral.png>
-Package pdftex.def Info: ./Imagens/boxPlotGeral.png  used on input line 531.
-(pdftex.def)             Requested size: 227.5pt x 182.05423pt.
-<./Imagens/barChartFit.png, id=581, 1300.86pt x 722.7pt>
-File: ./Imagens/barChartFit.png Graphic file (type png)
-<use ./Imagens/barChartFit.png>
-Package pdftex.def Info: ./Imagens/barChartFit.png  used on input line 562.
+<./Imagens/GBN_Ruim.png, id=622, 1300.86pt x 722.7pt>
+File: ./Imagens/GBN_Ruim.png Graphic file (type png)
+<use ./Imagens/GBN_Ruim.png>
+Package pdftex.def Info: ./Imagens/GBN_Ruim.png  used on input line 530.
 (pdftex.def)             Requested size: 455.0pt x 252.77234pt.
-<./Imagens/barChartFitAntes.png, id=584, 1300.86pt x 722.7pt>
-File: ./Imagens/barChartFitAntes.png Graphic file (type png)
-<use ./Imagens/barChartFitAntes.png>
-Package pdftex.def Info: ./Imagens/barChartFitAntes.png  used on input line 572
-.
+<./Imagens/GBN_Bom.png, id=624, 1300.86pt x 722.7pt>
+File: ./Imagens/GBN_Bom.png Graphic file (type png)
+<use ./Imagens/GBN_Bom.png>
+Package pdftex.def Info: ./Imagens/GBN_Bom.png  used on input line 540.
 (pdftex.def)             Requested size: 455.0pt x 252.77234pt.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
- [25
+ [26
 
- <./Imagens/boxPlotGeral.png>]
+ <./Imagens/GBN_Ruim.png>]
 (./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
@@ -2485,101 +2490,69 @@ Package pdftex.def Info: ./Imagens/barChartFitAntes.png  used on input line 572
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
- [26 <./Imagens/barChartFit.png> <./Imagens/barChartFitAntes.png>] (./Iniciacao
-_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-<./Imagens/systemID2.png, id=599, 1242.89343pt x 764.8575pt>
+<./Imagens/PRBS_Ruim.png, id=632, 1300.86pt x 722.7pt>
+File: ./Imagens/PRBS_Ruim.png Graphic file (type png)
+<use ./Imagens/PRBS_Ruim.png>
+Package pdftex.def Info: ./Imagens/PRBS_Ruim.png  used on input line 556.
+(pdftex.def)             Requested size: 455.0pt x 252.77234pt.
+<./Imagens/PRBS_Bom.png, id=634, 1300.86pt x 722.7pt>
+File: ./Imagens/PRBS_Bom.png Graphic file (type png)
+<use ./Imagens/PRBS_Bom.png>
+Package pdftex.def Info: ./Imagens/PRBS_Bom.png  used on input line 566.
+(pdftex.def)             Requested size: 455.0pt x 252.77234pt.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+ [27 <./Imagens/GBN_Bom.png>]
+(./Iniciacao_Identificacao_de_Sistemas.mw)
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+<./Imagens/systemID2.png, id=641, 1242.89343pt x 764.8575pt>
 File: ./Imagens/systemID2.png Graphic file (type png)
 <use ./Imagens/systemID2.png>
-Package pdftex.def Info: ./Imagens/systemID2.png  used on input line 594.
+Package pdftex.def Info: ./Imagens/systemID2.png  used on input line 584.
 (pdftex.def)             Requested size: 455.0pt x 279.99345pt.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+ [28 <./Imagens/PRBS_Ruim.png> <./Imagens/PRBS_Bom.png>] (./Iniciacao_Identific
+acao_de_Sistemas.mw)
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\mathsurround' on input line 599.
+(hyperref)                removing `\mathsurround' on input line 589.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `\z@' on input line 599.
+(hyperref)                removing `\z@' on input line 589.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (PDFDocEncoding):
-(hyperref)                removing `superscript' on input line 599.
+(hyperref)                removing `superscript' on input line 589.
 
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-[27 <./Imagens/systemID2.png (PNG copy)>]
-(./Iniciacao_Identificacao_de_Sistemas.mw)
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-<./Imagens/InterfaceApp_1.png, id=607, 1407.75937pt x 793.46437pt>
+<./Imagens/InterfaceApp_1.png, id=651, 1407.75937pt x 793.46437pt>
 File: ./Imagens/InterfaceApp_1.png Graphic file (type png)
 <use ./Imagens/InterfaceApp_1.png>
-Package pdftex.def Info: ./Imagens/InterfaceApp_1.png  used on input line 608.
+Package pdftex.def Info: ./Imagens/InterfaceApp_1.png  used on input line 598.
 (pdftex.def)             Requested size: 364.00139pt x 205.15778pt.
-<./Imagens/InterfaceApp_2.png, id=608, 1403.2425pt x 787.44188pt>
+<./Imagens/InterfaceApp_2.png, id=652, 1403.2425pt x 787.44188pt>
 File: ./Imagens/InterfaceApp_2.png Graphic file (type png)
 <use ./Imagens/InterfaceApp_2.png>
-Package pdftex.def Info: ./Imagens/InterfaceApp_2.png  used on input line 618.
+Package pdftex.def Info: ./Imagens/InterfaceApp_2.png  used on input line 608.
 (pdftex.def)             Requested size: 364.00139pt x 204.26146pt.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
- [28 <./Imagens/InterfaceApp_1.png (PNG copy)>] (./Iniciacao_Identificacao_de_S
-istemas.mw)
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-<./Imagens/ARXPRBS_bar.png, id=617, 2265.46375pt x 1280.785pt>
-File: ./Imagens/ARXPRBS_bar.png Graphic file (type png)
-<use ./Imagens/ARXPRBS_bar.png>
-Package pdftex.def Info: ./Imagens/ARXPRBS_bar.png  used on input line 644.
-(pdftex.def)             Requested size: 455.0pt x 257.22734pt.
-<./Imagens/ARXGBN_bar.png, id=618, 2263.45625pt x 1275.76625pt>
-File: ./Imagens/ARXGBN_bar.png Graphic file (type png)
-<use ./Imagens/ARXGBN_bar.png>
-Package pdftex.def Info: ./Imagens/ARXGBN_bar.png  used on input line 652.
-(pdftex.def)             Requested size: 455.0pt x 256.45299pt.
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
- [29 <./Imagens/InterfaceApp_2.png (PNG copy)>] (./Iniciacao_Identificacao_de_S
-istemas.mw)
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
- [30 <./Imagens/ARXPRBS_bar.png> <./Imagens/ARXGBN_bar.png>]
-(./Iniciacao_Identificacao_de_Sistemas.mw)
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-<./Imagens/ARMAXPRBS_bar.png, id=633, 2263.45625pt x 1269.74374pt>
-File: ./Imagens/ARMAXPRBS_bar.png Graphic file (type png)
-<use ./Imagens/ARMAXPRBS_bar.png>
-Package pdftex.def Info: ./Imagens/ARMAXPRBS_bar.png  used on input line 668.
-(pdftex.def)             Requested size: 455.0pt x 255.24236pt.
-<./Imagens/ARMAXGBN_bar.png, id=634, 2260.445pt x 1269.74374pt>
-File: ./Imagens/ARMAXGBN_bar.png Graphic file (type png)
-<use ./Imagens/ARMAXGBN_bar.png>
-Package pdftex.def Info: ./Imagens/ARMAXGBN_bar.png  used on input line 676.
-(pdftex.def)             Requested size: 455.0pt x 255.57172pt.
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
- [31 <./Imagens/ARMAXPRBS_bar.png>]
+[29 <./Imagens/systemID2.png (PNG copy)>]
 (./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
@@ -2589,24 +2562,8 @@ Package pdftex.def Info: ./Imagens/ARMAXGBN_bar.png  used on input line 676.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
- [32 <./Imagens/ARMAXGBN_bar.png>]
-(./Iniciacao_Identificacao_de_Sistemas.mw)
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
-<./Imagens/cronograma.png, id=646, 919.435pt x 336.25626pt>
-File: ./Imagens/cronograma.png Graphic file (type png)
-<use ./Imagens/cronograma.png>
-Package pdftex.def Info: ./Imagens/cronograma.png  used on input line 693.
-(pdftex.def)             Requested size: 455.0pt x 166.40375pt.
-\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
-
- [33
-
- <./Imagens/cronograma.png>]
+ [30 <./Imagens/InterfaceApp_1.png (PNG copy)> <./Imagens/InterfaceApp_2.png (P
+NG copy)>]
 (./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
@@ -2614,9 +2571,121 @@ Package pdftex.def Info: ./Imagens/cronograma.png  used on input line 693.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+
+Overfull \hbox (19.9994pt too wide) in paragraph at lines 629--629
+[]\T1/ptm/m/n/12 CONTROLADOR DE PO-SI-ÇÃO UTI-LI-ZANDO OS MO-DE-LOS DE FUN-ÇÃO 
+DE TRANS-
+ []
+
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
- [34
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+<./Imagens/inputData.png, id=668, 1540.75626pt x 419.5675pt>
+File: ./Imagens/inputData.png Graphic file (type png)
+<use ./Imagens/inputData.png>
+Package pdftex.def Info: ./Imagens/inputData.png  used on input line 643.
+(pdftex.def)             Requested size: 455.0pt x 123.89937pt.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+[31 <./Imagens/inputData.png>] (./Iniciacao_Identificacao_de_Sistemas.mw)
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+<./Imagens/modelOutput.png, id=676, 1537.745pt x 395.4775pt>
+File: ./Imagens/modelOutput.png Graphic file (type png)
+<use ./Imagens/modelOutput.png>
+Package pdftex.def Info: ./Imagens/modelOutput.png  used on input line 659.
+(pdftex.def)             Requested size: 455.0pt x 117.01485pt.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+
+[32 <./Imagens/modelOutput.png>] (./Iniciacao_Identificacao_de_Sistemas.mw)
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+<./Imagens/PIDTunBlockDiag.png, id=691, 894.34125pt x 263.98625pt>
+File: ./Imagens/PIDTunBlockDiag.png Graphic file (type png)
+<use ./Imagens/PIDTunBlockDiag.png>
+Package pdftex.def Info: ./Imagens/PIDTunBlockDiag.png  used on input line 693.
+
+(pdftex.def)             Requested size: 364.00139pt x 107.44554pt.
+<./Imagens/PIDTuner.png, id=693, 973.6375pt x 501.875pt>
+File: ./Imagens/PIDTuner.png Graphic file (type png)
+<use ./Imagens/PIDTuner.png>
+Package pdftex.def Info: ./Imagens/PIDTuner.png  used on input line 703.
+(pdftex.def)             Requested size: 364.00139pt x 187.62831pt.
+<./Imagens/ControllerX.png, id=695, 1437.37pt x 408.52625pt>
+File: ./Imagens/ControllerX.png Graphic file (type png)
+<use ./Imagens/ControllerX.png>
+Package pdftex.def Info: ./Imagens/ControllerX.png  used on input line 717.
+(pdftex.def)             Requested size: 364.00139pt x 103.45284pt.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+
+[33 <./Imagens/PIDTunBlockDiag.png> <./Imagens/PIDTuner.png>]
+(./Iniciacao_Identificacao_de_Sistemas.mw)
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+<./Imagens/resultController.png, id=703, 766.865pt x 776.9025pt>
+File: ./Imagens/resultController.png Graphic file (type png)
+<use ./Imagens/resultController.png>
+Package pdftex.def Info: ./Imagens/resultController.png  used on input line 729
+.
+(pdftex.def)             Requested size: 318.49861pt x 322.66933pt.
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+ [34 <./Imagens/ControllerX.png> <./Imagens/resultController.png>] (./Iniciacao
+_Identificacao_de_Sistemas.mw)
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+
+[35] (./Iniciacao_Identificacao_de_Sistemas.mw)
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+ [36
 
 ]
 (./Iniciacao_Identificacao_de_Sistemas.mw)
@@ -2628,7 +2697,7 @@ Package pdftex.def Info: ./Imagens/cronograma.png  used on input line 693.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
- [35
+ [37
 
 
 ]
@@ -2641,7 +2710,7 @@ Package pdftex.def Info: ./Imagens/cronograma.png  used on input line 693.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
- [36]
+ [38]
 (./Iniciacao_Identificacao_de_Sistemas.mw)
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
@@ -2654,8 +2723,8 @@ Package pdftex.def Info: ./Imagens/cronograma.png  used on input line 693.
 \tf@toc=\write23
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.toc'.
 
-Package atveryend Info: Empty hook `BeforeClearDocument' on input line 706.
-Package atveryend Info: Empty hook `AfterLastShipout' on input line 706.
+Package atveryend Info: Empty hook `BeforeClearDocument' on input line 746.
+Package atveryend Info: Empty hook `AfterLastShipout' on input line 746.
 
 (./Iniciacao_Identificacao_de_Sistemas.aux
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
@@ -3150,14 +3219,86 @@ Package atveryend Info: Empty hook `AfterLastShipout' on input line 706.
 
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
 
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
+\openout4 = `Iniciacao_Identificacao_de_Sistemas.mw'.
+
 )
-Package atveryend Info: Executing hook `AtVeryEndDocument' on input line 706.
-Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 706.
+Package atveryend Info: Executing hook `AtVeryEndDocument' on input line 746.
+Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 746.
 \openout4 = `Iniciacao_Identificacao_de_Sistemas.out'.
 
 Package rerunfilecheck Info: File `Iniciacao_Identificacao_de_Sistemas.out' has
  not changed.
-(rerunfilecheck)             Checksum: 466B764772AB66D80DFADBECD53A88D0;2445.
+(rerunfilecheck)             Checksum: B8AB2A53C653375B27C07EE9E3A636A1;2970.
 
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
@@ -3180,10 +3321,10 @@ un.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 33784 strings out of 492609
- 594456 string characters out of 6131461
- 1364656 words of memory out of 5000000
- 37061 multiletter control sequences out of 15000+600000
+ 33835 strings out of 492609
+ 595519 string characters out of 6131461
+ 1364151 words of memory out of 5000000
+ 37094 multiletter control sequences out of 15000+600000
  585016 words of font info for 68 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  78i,22n,117p,1249b,4147s stack positions out of 5000i,500n,10000p,200000b,80000s
@@ -3200,11 +3341,11 @@ pe1/public/lm/lmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/ut
 mb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr
 /share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/
 texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on Iniciacao_Identificacao_de_Sistemas.pdf (37 pages, 1758044 by
+Output written on Iniciacao_Identificacao_de_Sistemas.pdf (39 pages, 1809038 by
 tes).
 PDF statistics:
- 746 PDF objects out of 1000 (max. 8388607)
- 657 compressed objects within 7 object streams
- 131 named destinations out of 1000 (max. 500000)
- 382 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 810 PDF objects out of 1000 (max. 8388607)
+ 709 compressed objects within 8 object streams
+ 143 named destinations out of 1000 (max. 500000)
+ 440 words of extra memory for PDF output out of 10000 (max. 10000000)
 
