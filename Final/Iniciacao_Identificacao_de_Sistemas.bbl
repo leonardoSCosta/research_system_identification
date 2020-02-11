@@ -81,45 +81,6 @@
       \field{year}{1991}
       \true{nocite}
     \endentry
-    \entry{gaikwad1996control}{article}{}
-      \name{author}{2}{}{%
-        {{uniquename=0,uniquepart=base,hash=96667351ccb0a440d1c55654d533ee85}{%
-           family={Gaikwad},
-           familyi={G\bibinitperiod},
-           given={SV},
-           giveni={S\bibinitperiod},
-           givenun=0}}%
-        {{uniquename=0,uniquepart=base,hash=73305097769ab4ac4a50e4b8b09ed2eb}{%
-           family={Rivera},
-           familyi={R\bibinitperiod},
-           given={DE},
-           giveni={D\bibinitperiod},
-           givenun=0}}%
-      }
-      \list{publisher}{1}{%
-        {Elsevier}%
-      }
-      \strng{namehash}{60a9694b8f5582547f9dcd78558faae6}
-      \strng{fullhash}{60a9694b8f5582547f9dcd78558faae6}
-      \strng{bibnamehash}{60a9694b8f5582547f9dcd78558faae6}
-      \strng{authorbibnamehash}{60a9694b8f5582547f9dcd78558faae6}
-      \strng{authornamehash}{60a9694b8f5582547f9dcd78558faae6}
-      \strng{authorfullhash}{60a9694b8f5582547f9dcd78558faae6}
-      \field{sortinit}{G}
-      \field{sortinithash}{62eb2aa29549e4fdbd3cb154ec5711cb}
-      \field{extradatescope}{labelyear}
-      \field{labeldatesource}{year}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{IFAC Proceedings Volumes}
-      \field{number}{1}
-      \field{title}{Control-relevant input signal design for multivariable system identification: Application to high-purity distillation}
-      \field{volume}{29}
-      \field{year}{1996}
-      \true{nocite}
-      \field{pages}{6143\bibrangedash 6148}
-      \range{pages}{6}
-    \endentry
     \entry{haber1985nonlinearity}{article}{}
       \name{author}{1}{}{%
         {{uniquename=0,uniquepart=base,hash=276f65368dd48fe0853c91c3957ce46f}{%

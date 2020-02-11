@@ -99,7 +99,11 @@ Como o objetivo deste projeto é obter somente o modelo do robô, o processo de 
 	\label{fig:openLoop}
 \end{figure}
 
-Embora trate-se um sistema de múltiplas entradas e múltiplas saídas (\textit{Multiple Input Multiple Output} - MIMO), devido à capacidade de o robô conseguir se movimentar de forma independente em cada eixo espera-se que seja possível tratá-lo como três sistemas separados, um para o eixo X, Y e rotação. Porém, devido aos efeitos de escorregamento das rodas, principalmente no instante de partida, e algumas imperfeições mecânicas, notou-se que o robô pode deslocar-se em um segundo eixo ao receber um sinal de entrada. Como os modelos ARX e ARMAX são capazes de lidar com sistemas MIMO, isto não será um problema, basta realizar a excitação simultânea das entradas do robô. Neste caso, é importante que não haja correlação cruzada entre os sinais de entrada do sistema (CITAR \cite{gaikwad1996control}). Como o modelo de FT é empregado para sistemas SISO, ele será estimado a partir da excitação independente de cada um dos eixos.
+Embora trate-se um sistema de múltiplas entradas e múltiplas saídas (\textit{Multiple Input Multiple Output} - MIMO), devido à capacidade de o robô conseguir se movimentar de forma independente em cada eixo espera-se que seja possível tratá-lo como três sistemas separados, um para o eixo X, Y e rotação. Porém, devido aos efeitos de escorregamento das rodas, principalmente no instante de partida, e algumas imperfeições mecânicas, notou-se que o robô pode deslocar-se em um segundo eixo ao receber um sinal de entrada. Como os modelos ARX e ARMAX são capazes de lidar com sistemas MIMO, isto não será um problema, basta realizar a excitação simultânea das entradas do robô.
+
+De acordo com \textcite{aguirre2004introduccao}, ao excitar sistemas com múltiplas entradas, é importante que não haja correlação entre os sinais de entrada utilizados na identificação. Para garantir isso, basta que a \textit{seed} do PRBS e do gerador aleatório do GBN seja diferente para cada sinal. 
+
+Como o modelo de FT é empregado para sistemas SISO, ele será estimado a partir da excitação independente de cada um dos eixos.
 
 \chapter{Revisão Bibliográfica}
 
@@ -570,11 +574,7 @@ Como pode ser visto na Figura \ref{fig:barFitPRBS_B}, com a nova parametrizaçã
 
 \section{Software de Aquisição de Dados}% SOFTWARE DE AQUISIÇÃO
 
-O software de aquisição de dados foi completamente implementado e funciona corretamente. Nele é possível realizar os testes utilizando os sinais PRBS, GBN, degrau e senoidal. 
-
-O sinal do tipo degrau foi adicionado para facilitar a obtenção da constante de tempo do sistema, utilizada para a parametrização dos sinais de entrada para os dados de identificação do modelo, assim como para estimar os modelos de FT. 
-
-O sinal do tipo senoidal foi adicionado para facilitar o teste de linearidade do sistema. 
+O software de aquisição de dados foi completamente implementado e funciona corretamente. Nele é possível realizar os testes utilizando os sinais PRBS, GBN, degrau e senoidal. O sinal do tipo degrau foi adicionado para facilitar a obtenção da constante de tempo do sistema, utilizada para a parametrização dos sinais de entrada para os dados de identificação do modelo, assim como para estimar os modelos de FT. O sinal do tipo senoidal foi adicionado para facilitar o teste de linearidade do sistema. 
 
 Na Figura \ref{fig:systemID} é possível ver uma imagem da interface do software. Para a configuração dos sinais, é possível determinar a amplitude do sinal aplicado em $m/s$ para os eixos lineares e $rad/s$ para o eixo de rotação, o \textit{offset} do sinal, ou seja, o quanto o usuário quer que o sinal seja deslocado (para cima ou para baixo) e os parâmetros específicos de cada tipo de sinal.
 
@@ -735,7 +735,7 @@ Também é importante ressaltar que devido à capacidade do controlador lidar co
 
 Embora o modelo de FT possa não ser mais preciso que os modelos ARX e ARMAX, ele ainda assim é capaz de fornecer bons resultados no projeto de controladores clássicos, que neste caso, foi uma melhora significativa.
 
-Vale a pena lembrar que, no caso do projeto de um MPC, a capacidade de previsão do estado do sistema no futuro é crucial, portanto, os modelos ARX e ARMAX são capazes de cumprir este propósito.
+Vale a pena lembrar que, no caso do projeto de um MPC, a capacidade de previsão do estado futuro do sistema é crucial, portanto, os modelos ARX e ARMAX são mais adequados para esta aplicação.
 
 \chapter{Conclusão}
 

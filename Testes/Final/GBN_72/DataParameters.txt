@@ -1,0 +1,8 @@
+Signal Type: GBN
+Linear Amplitude: 10 %
+Angular Amplitude: 60 %
+Probability X: 0.35
+Probability Y: 0.35
+Probability W: 0.8
+Linear Offset: -5 %
+Angular Offset: -30 %

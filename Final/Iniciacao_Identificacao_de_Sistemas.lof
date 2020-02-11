@@ -34,13 +34,13 @@
 \defcounter {refsection}{0}\relax
 \contentsline {figure}{\numberline {16}{\ignorespaces Modelos obtidos ap\IeC {\'o}s parametriza\IeC {\c c}\IeC {\~a}o do sinal GBN.\relax }}{27}{figure.caption.17}%
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {17}{\ignorespaces Modelos obtidos antes da parametriza\IeC {\c c}\IeC {\~a}o do sinal PRBS.\relax }}{28}{figure.caption.18}%
+\contentsline {figure}{\numberline {17}{\ignorespaces Modelos obtidos antes da parametriza\IeC {\c c}\IeC {\~a}o do sinal PRBS.\relax }}{27}{figure.caption.18}%
 \defcounter {refsection}{0}\relax
 \contentsline {figure}{\numberline {18}{\ignorespaces Modelos obtidos ap\IeC {\'o}s parametriza\IeC {\c c}\IeC {\~a}o do sinal PRBS.\relax }}{28}{figure.caption.19}%
 \defcounter {refsection}{0}\relax
 \contentsline {figure}{\numberline {19}{\ignorespaces Software de aquisi\IeC {\c c}\IeC {\~a}o de dados.\relax }}{29}{figure.caption.20}%
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {20}{\ignorespaces Interface de carregamento dos dados.\relax }}{30}{figure.caption.21}%
+\contentsline {figure}{\numberline {20}{\ignorespaces Interface de carregamento dos dados.\relax }}{29}{figure.caption.21}%
 \defcounter {refsection}{0}\relax
 \contentsline {figure}{\numberline {21}{\ignorespaces Interface de identifica\IeC {\c c}\IeC {\~a}o dos modelos.\relax }}{30}{figure.caption.22}%
 \defcounter {refsection}{0}\relax
@@ -52,6 +52,6 @@
 \defcounter {refsection}{0}\relax
 \contentsline {figure}{\numberline {25}{\ignorespaces \textit {PIDTuner}.\relax }}{33}{figure.caption.26}%
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {26}{\ignorespaces Diagrama de blocos finalizado para o eixo $X$.\relax }}{34}{figure.caption.27}%
+\contentsline {figure}{\numberline {26}{\ignorespaces Diagrama de blocos finalizado para o eixo $X$.\relax }}{33}{figure.caption.27}%
 \defcounter {refsection}{0}\relax
 \contentsline {figure}{\numberline {27}{\ignorespaces Resposta ao degrau para os eixos do rob\IeC {\^o}.\relax }}{34}{figure.caption.28}%
