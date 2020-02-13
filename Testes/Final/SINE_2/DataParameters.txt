@@ -1,0 +1,4 @@
+Signal Type: Sine
+Linear Amplitude: 30 %
+Angular Amplitude: 40 %
+Angular Frequency: 2 rad/s
