@@ -462,7 +462,7 @@ Nota-se também que em \textcite{verySmallMendes} a forma de modelagem pode ser 
 
 Ambos os trabalhos foram de grande valor para esta pesquisa, pois, fornecem uma noção da ordem de modelo que deve-se utilizar para obter uma resposta com precisão suficiente. Mesmo sendo outro tipo de robô e categoria de jogo, ambas as ligas compartilham características em comum, como, o sistema de visão global que envia a posição dos robôs no campo, tornando os conhecimentos de fácil adaptação e utilização de uma liga para outra.
 
-\chapter{Metodologia}
+\chapter{Metodologia} \label{sec:met}
 
 Foi feita uma pesquisa a respeito de cada um dos três modelos de identificação de sistemas escolhidos e também sobre as formas de perturbação do sistema a fim de obter os dados necessários para utilizar tais modelos, como o PRBS ou o GBN.
 
@@ -524,7 +524,7 @@ Para os testes finais, foram feitos diversos experimentos a fim de determinar um
 
 \subsection{GBN}
 
-A melhor parametrização para o sinal GBN foi obtida ao utilizar uma probabilidade de troca diferente para cada eixo do robô. Os valores de $p$ determinados para os eixos $X$, $Y$ e $\theta$ são: $0.35$, $0.35$ e $0.8$ e as amplitudes são: $0.5 \frac{m}{s}$, $0.5 \frac{m}{s}$ e $2.5 \frac{rad}{s}$, respectivamente.
+A melhor parametrização para o sinal GBN foi obtida ao utilizar uma probabilidade de troca diferente para cada eixo do robô. Os valores de $p$ determinados para os eixos $X$, $Y$ e $\theta$ são: $0.35$, $0.35$ e $0.8$ e as amplitudes são: $0.5 \;m/s$, $0.5 \;m/s$ e $2.5 \;rad/s$, respectivamente.
 
 Na Figura \ref{fig:barFitGBN_R} é possível ver o resultado obtido com o sinal GBN que gerou os melhores modelos antes da parametrização melhorada. Nota-se que na Figura \ref{fig:barFitGBN_R}, para predições de $20$ passos à frente, os modelos mal conseguiram atingir a marca de $40\%$ no índice $nRMSE$.
 
@@ -536,7 +536,7 @@ Na Figura \ref{fig:barFitGBN_R} é possível ver o resultado obtido com o sinal 
 	\label{fig:barFitGBN_R}
 \end{figure}
 
-Com a nova parametrização do sinal, e um melhor ajuste das ordens dos modelos, os resultados foram superiores à $92\%$ no índice $nRMSE$ para predições de $20$ passos à frente, que resulta em aproximadamente $300ms$. A comparação entre os modelos obtidos pode ser vista na Figura \ref{fig:barFitGBN_B}.
+Com a nova parametrização do sinal, e um melhor ajuste das ordens dos modelos, os resultados foram superiores à $92\%$ no índice $nRMSE$ para predições de $20$ passos à frente, que resulta em aproximadamente $300\;ms$. A comparação entre os modelos obtidos pode ser vista na Figura \ref{fig:barFitGBN_B}.
 
 \begin{figure}[!ht]
 	\centering
@@ -548,7 +548,7 @@ Com a nova parametrização do sinal, e um melhor ajuste das ordens dos modelos,
 
 \subsection{PRBS}
 
-Para o PRBS foi possível obter bons resultados sem necessitar de uma parametrização específica para cada eixo, os valores obtidos são: $T_b = 250 ms$ e as amplitudes para os eixos $X$, $Y$ e $\theta$ são: $0.2 \frac{m}{s}$, $0.2 \frac{m}{s}$ e $2 \frac{rad}{s}$, respectivamente.
+Para o PRBS foi possível obter bons resultados sem necessitar de uma parametrização específica para cada eixo, os valores obtidos são: $T_b = 250 \;ms$ e as amplitudes para os eixos $X$, $Y$ e $\theta$ são: $0.2 \;m/s$, $0.2 \;m/s$ e $2 \;rad/s$, respectivamente.
 
 De forma similar ao que foi feito para o sinal GBN, também foi feita a simulação com o sinal PRBS que gerou os melhores modelos antes da parametrização melhorada, o resultado disso pode ser visto na Figura \ref{fig:barFitPRBS_R}. 
 
@@ -614,13 +614,23 @@ A segunda aba é onde é realizada a configuração do modelo a ser estimado. Ne
 
 Nesta seção serão apresentados os modelos ARX e ARMAX estimados, assim como a análise dos mesmos. 
 
-Todos os dados obtidos foram coletados utilizando o robô real no laboratório da equipe RoboFEI, os testes foram feitos em sequência utilizando o mesmo robô. Devido ao tamanho reduzido do campo, em alguns momentos houveram pequenas colisões do robô com os limites do campo mas não foi algo que prejudicasse significativamente os dados obtidos.
+Todos os dados obtidos foram coletados utilizando o robô real no laboratório da equipe RoboFEI, os testes foram feitos em sequência utilizando o mesmo robô.
 
 Nos modelos identificados, foi considerado como sendo a saída a posição do robô $(X,Y,\theta)$ e como entrada a velocidade enviada. A velocidade medida não foi considerada devido ao ruído presente nas leituras. 
 
+\subsection{Experimentos Realizados}
+
+Como dito no Capítulo \ref{sec:met}, os modelos serão comparados utilizados dados de três experimentos distintos. Com um conjunto de dados foi feita a identificação dos modelos e com os outros dois foi feita a comparação. É importante ressaltar que o coeficiente de correlação entre os sinais de entrada de todos os experimentos é menor do que $0.05$ em valor absoluto.
+
+Os parâmetros dos sinais de entrada para cada experimento são:
+
+\begin{itemize}
+	\item Experimento \#1: Sinal PRBS, $T_b = 250\;ms$ e amplitudes para os eixos $X$, $Y$, $\theta$ de  $0.25\;m/s$, $0.25\;m/s$, $1.85\;rad/s$, respectivamente.
+	\item Experimento \#2: Sinal PRBS, $T_b = 250\;ms$ e amplitudes para os eixos $X$, $Y$, $\theta$ de  $0.5\;m/s$, $0.5\;m/s$, $1.85\;rad/s$, respectivamente.
+	\item Experimento \#3: Sinal GBN, probabilidades para os eixos  $X$, $Y$, $\theta$ de $0.35$, $0.35$, $0.8$ e amplitudes de $0.3\;m/s$, $0.3\;m/s$, $1.25\;rad/s$, respectivamente.
+\end{itemize}
 
 \subsection{ARX}
-
 
 
 \subsection{ARMAX}
@@ -709,7 +719,7 @@ A partir do diagrama de blocos, basta utilizar a opção \textit{Tune} do bloco 
 
 Após finalizado o projeto dos três controladores, com alguns ajustes no diagrama de blocos é possível exportá-lo para a linguagem \textit{C++} utilizando o próprio \textit{Simulink}. Dessa forma o controlador poderá ser utilizado no software de estratégia da equipe.
 
-O diagrama de blocos finalizado para o eixo $X$ pode ser visto na Figura \ref{fig:ControllerX}.
+O diagrama de blocos adaptado para o eixo $X$ pode ser visto na Figura \ref{fig:ControllerX}.
 
 \begin{figure}[!ht]
 	\centering

@@ -58,15 +58,17 @@
 \defcounter {refsection}{0}\relax
 \contentsline {section}{\numberline {4.3}Modelos ARX e ARMAX}{30}{section.4.3}%
 \defcounter {refsection}{0}\relax
-\contentsline {subsection}{\numberline {4.3.1}ARX}{30}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.1}Experimentos Realizados}{30}{subsection.4.3.1}%
 \defcounter {refsection}{0}\relax
-\contentsline {subsection}{\numberline {4.3.2}ARMAX}{30}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.2}ARX}{31}{subsection.4.3.2}%
 \defcounter {refsection}{0}\relax
-\contentsline {section}{\numberline {4.4}Controlador de Posi\IeC {\c c}\IeC {\~a}o Utilizando os Modelos de Fun\IeC {\c c}\IeC {\~a}o de Transfer\IeC {\^e}ncia Estimados}{30}{section.4.4}%
+\contentsline {subsection}{\numberline {4.3.3}ARMAX}{31}{subsection.4.3.3}%
+\defcounter {refsection}{0}\relax
+\contentsline {section}{\numberline {4.4}Controlador de Posi\IeC {\c c}\IeC {\~a}o Utilizando os Modelos de Fun\IeC {\c c}\IeC {\~a}o de Transfer\IeC {\^e}ncia Estimados}{31}{section.4.4}%
 \defcounter {refsection}{0}\relax
 \contentsline {subsection}{\numberline {4.4.1}Sinal de Entrada}{31}{subsection.4.4.1}%
 \defcounter {refsection}{0}\relax
-\contentsline {subsection}{\numberline {4.4.2}Identifica\IeC {\c c}\IeC {\~a}o das Fun\IeC {\c c}\IeC {\~o}es de Transfer\IeC {\^e}ncia}{31}{subsection.4.4.2}%
+\contentsline {subsection}{\numberline {4.4.2}Identifica\IeC {\c c}\IeC {\~a}o das Fun\IeC {\c c}\IeC {\~o}es de Transfer\IeC {\^e}ncia}{32}{subsection.4.4.2}%
 \defcounter {refsection}{0}\relax
 \contentsline {subsection}{\numberline {4.4.3}Projeto do Controlador de Posi\IeC {\c c}\IeC {\~a}o}{32}{subsection.4.4.3}%
 \defcounter {refsection}{0}\relax
@@ -74,6 +76,6 @@
 \defcounter {refsection}{0}\relax
 \contentsline {subsection}{\numberline {4.4.5}Resultados}{34}{subsection.4.4.5}%
 \defcounter {refsection}{0}\relax
-\contentsline {chapter}{\numberline {5}Conclus\IeC {\~a}o}{35}{chapter.5}%
+\contentsline {chapter}{\numberline {5}Conclus\IeC {\~a}o}{36}{chapter.5}%
 \defcounter {refsection}{0}\relax
-\contentsline {chapter}{\bfseries \hspace {4em}REFER\^ENCIAS}{36}{section*.29}%
+\contentsline {chapter}{\bfseries \hspace {4em}REFER\^ENCIAS}{37}{section*.29}%

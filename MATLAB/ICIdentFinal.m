@@ -1,11 +1,11 @@
 close all; clc; %clear; 
 %% Definição dos experimentos
-% Enderecos = cell(3);
-% 
-%     for i=1:3
-%         Enderecos{i} = uigetdir(pwd,"Select the folder containing the experiment data");
-%         Enderecos{i} = strcat(Enderecos{i}, "/Data_");
-%     end
+Enderecos = cell(3);
+
+    for i=1:3
+        Enderecos{i} = uigetdir(pwd,"Select the folder containing the experiment data");
+        Enderecos{i} = strcat(Enderecos{i}, "/Data_");
+    end
 %% Leitura dos experimentos
 expData = cell(3,1);
 expLength = zeros(3,1);
@@ -41,7 +41,7 @@ NK = ones(3,3);
 ordensARMAX = [3,2,2,5];
 ordensARX = [6,5,6];
 
-armaxModel = armax(expData{2}, ...
+armaxModel = armax(expData{1}, ...
                 [ordensARMAX(1)*NA ordensARMAX(2)*NB ...
                  ordensARMAX(3)*NC ordensARMAX(4)*NK], OptArmax);
              
@@ -50,7 +50,7 @@ armaxModel.Name = strcat("Armax(", string(ordensARMAX(1)) , ",",...
                                    string(ordensARMAX(3)) ,") with nK = ",...
                                    string(ordensARMAX(4)) );
                                
-arxModel = arx(expData{2}(1:expLength(1) ), ...
+arxModel = arx(expData{1}(1:expLength(1) ), ...
                 [ordensARX(1)*NA ordensARX(2)*NB ...
                  ordensARX(3)*NK], OptArx);
              
@@ -98,7 +98,7 @@ nPred = [1,5,10,20];
 % disp(valMRSEarx);
 % disp(valMRSEarmax);
 
-%%
+%% Cria os gráficos de fit
 fitARX = convertFit(valNMRSEarx, 3*length(nPred), 3);
 fitARMAX = convertFit(valNMRSEarmax, 3*length(nPred), 3);
 
@@ -116,3 +116,16 @@ plotBoxPlot(cell2mat(valNMRSEarmax), armaxName);
 
 plotMRSE(valMRSEarx', arxName);
 plotMRSE(valMRSEarmax', armaxName);
+%% Verificação de correlação
+    for i=1:3
+        inpData_1 = get(expData{i}, 'InputData');
+        sprintf("Correlação entre as entradas X,Y,Theta Exp %d",i)
+        disp(corrcoef(inpData_1));
+        for j=i:3
+            if i ~= j
+               inpData_2 = get(expData{j}, 'InputData');
+               sprintf("Correlação entre as entradas X,Y,Theta dos experimentos %d com %d",i,j)
+               disp(corrcoef(inpData_1(1:min(expLength) ), inpData_2(1:min(expLength) ) ) );
+            end
+        end
+    end
