@@ -16,11 +16,11 @@
 \BOOKMARK [3][-]{subsubsection.2.3.2.2}{AutoRegressive Moving Average with eXogenous Inputs \(ARMAX\)}{subsection.2.3.2}% 16
 \BOOKMARK [3][-]{subsubsection.2.3.2.3}{Output Error \(OE\)}{subsection.2.3.2}% 17
 \BOOKMARK [3][-]{subsubsection.2.3.2.4}{Box-Jenkins \(BJ\)}{subsection.2.3.2}% 18
-\BOOKMARK [1][-]{section.2.4}{Trabalhos correlatos}{chapter.2}% 19
+\BOOKMARK [1][-]{section.2.4}{Trabalhos Correlatos}{chapter.2}% 19
 \BOOKMARK [0][-]{chapter.3}{Metodologia}{}% 20
-\BOOKMARK [1][-]{section.3.1}{Normaliza\347\343o do \342ngulo do rob\364}{chapter.3}% 21
+\BOOKMARK [1][-]{section.3.1}{Normaliza\347\343o do \302ngulo do Rob\364}{chapter.3}% 21
 \BOOKMARK [0][-]{chapter.4}{Resultados Finais}{}% 22
-\BOOKMARK [1][-]{section.4.1}{Parametriza\347\343o dos sinais}{chapter.4}% 23
+\BOOKMARK [1][-]{section.4.1}{Parametriza\347\343o dos Sinais}{chapter.4}% 23
 \BOOKMARK [2][-]{subsection.4.1.1}{GBN}{section.4.1}% 24
 \BOOKMARK [2][-]{subsection.4.1.2}{PRBS}{section.4.1}% 25
 \BOOKMARK [1][-]{section.4.2}{Software de Aquisi\347\343o de Dados}{chapter.4}% 26
@@ -28,12 +28,16 @@
 \BOOKMARK [1][-]{section.4.3}{Modelos ARX e ARMAX}{chapter.4}% 28
 \BOOKMARK [2][-]{subsection.4.3.1}{Experimentos Realizados}{section.4.3}% 29
 \BOOKMARK [2][-]{subsection.4.3.2}{ARX}{section.4.3}% 30
-\BOOKMARK [2][-]{subsection.4.3.3}{ARMAX}{section.4.3}% 31
-\BOOKMARK [1][-]{section.4.4}{Controlador de Posi\347\343o Utilizando os Modelos de Fun\347\343o de Transfer\352ncia Estimados}{chapter.4}% 32
-\BOOKMARK [2][-]{subsection.4.4.1}{Sinal de Entrada}{section.4.4}% 33
-\BOOKMARK [2][-]{subsection.4.4.2}{Identifica\347\343o das Fun\347\365es de Transfer\352ncia}{section.4.4}% 34
-\BOOKMARK [2][-]{subsection.4.4.3}{Projeto do Controlador de Posi\347\343o}{section.4.4}% 35
-\BOOKMARK [2][-]{subsection.4.4.4}{Implementa\347\343o do Controlador}{section.4.4}% 36
-\BOOKMARK [2][-]{subsection.4.4.5}{Resultados}{section.4.4}% 37
-\BOOKMARK [0][-]{chapter.5}{Conclus\343o}{}% 38
-\BOOKMARK [0][-]{section*.29}{ REFER\312NCIAS}{}% 39
+\BOOKMARK [3][-]{subsubsection.4.3.2.1}{An\341lise dos Resultados}{subsection.4.3.2}% 31
+\BOOKMARK [2][-]{subsection.4.3.3}{ARMAX}{section.4.3}% 32
+\BOOKMARK [3][-]{subsubsection.4.3.3.1}{An\341lise dos Resultados}{subsection.4.3.3}% 33
+\BOOKMARK [1][-]{section.4.4}{Controlador de Posi\347\343o Utilizando os Modelos de Fun\347\343o de Transfer\352ncia Estimados}{chapter.4}% 34
+\BOOKMARK [2][-]{subsection.4.4.1}{Sinal de Entrada}{section.4.4}% 35
+\BOOKMARK [2][-]{subsection.4.4.2}{Identifica\347\343o das Fun\347\365es de Transfer\352ncia}{section.4.4}% 36
+\BOOKMARK [2][-]{subsection.4.4.3}{Projeto do Controlador de Posi\347\343o}{section.4.4}% 37
+\BOOKMARK [2][-]{subsection.4.4.4}{Implementa\347\343o do Controlador}{section.4.4}% 38
+\BOOKMARK [2][-]{subsection.4.4.5}{Resultados}{section.4.4}% 39
+\BOOKMARK [0][-]{chapter.5}{Conclus\343o}{}% 40
+\BOOKMARK [0][-]{section*.35}{ AP\312NDICE A \205 Modelo ARX}{}% 41
+\BOOKMARK [0][-]{section*.36}{ AP\312NDICE B \205 Modelo ARMAX}{}% 42
+\BOOKMARK [0][-]{section*.38}{ REFER\312NCIAS}{}% 43

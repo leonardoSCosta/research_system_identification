@@ -7,8 +7,9 @@
 \usepackage{amsmath}
 %\usepackage[utf8]{inputenc}
 \usepackage{chngcntr} %Faz com que o numero das notas de rodape aumente crescentemente
+\usepackage{appendix}
 \counterwithout{footnote}{chapter}% "
-
+\usepackage{rotating}
 % escrita que precede cada entrada na lista de ilustrações
 \renewcommand{\cftfigurepresnum}{Figura }
 \setlength{\cftfigurenumwidth}{5.7em}
@@ -452,7 +453,7 @@ De acordo com \textcite{hipel1977advances}, o método proposto em \textcite{mcle
 
 Embora o modelo BJ seja um dos mais flexíveis, devido à parametrização independente do sinal de entrada e do ruído, este tipo de modelo tem uma complexidade elevada na estimação de seus parâmetros e por isso não costuma ser escolhido a priori \cite{tangirala2014principles}. Neste trabalho a estimação dos modelos é feita utilizando as ferramentas disponibilizadas pelo MatLab\textsuperscript{\textregistered}, portanto, o trabalho empregado na estimação dos parâmetros não será levado em conta. Porém, é importante saber que não se deve utilizar um modelo que leve ao efeito conhecido como \textit{overfitting}, que é quando um modelo é parametrizado de tal forma que se ajuste demais aos dados utilizados na identificação, fazendo com que sua resposta para outras situações não seja satisfatória. O mesmo vale para a decisão de qual o grau que deve-se utilizar no modelo estimado.
 
-\section{Trabalhos correlatos}
+\section{Trabalhos Correlatos}
 
 Em \textcite{verySmallPereira} é possível ver uma aplicação muito similar ao que será feito neste projeto para a SSL, nesse trabalho é feita a identificação e controle de um micro-robô móvel da categoria \textit{Very Small Size League} (VSSL), que é uma categoria abaixo da SSL. Embora não seja o mesmo tipo de robô, na VSSL é utilizado um robô não-holonômico, muito pode ser aproveitado. Na parte de identificação o autor utiliza três modelos $ARX(2,2)$ com atraso $8$. E para o sinal de entrada é feito o uso de um sinal do tipo PRBS.
 
@@ -488,7 +489,7 @@ Em \textcite{ljung1987system} também é definido o método de simulação para 
 
 A fim de comprovar a efetividade dos modelos de FT foi feita a modelagem de um controlador Proporcional Integral Derivativo (PID), utilizando a ferramenta \textit{PIDTuner} do MatLab\textsuperscript{\textregistered}, para substituir o atual controlador de posição do robô que a equipe utiliza Proporcional Integral Derivativo (PID) \cite{ogata2002modern}. 
 
-\section{Normalização do ângulo do robô}
+\section{Normalização do Ângulo do Robô}
 
 Uma característica encontrada na amostragem dos dados é que o ângulo do robô $(\theta)$ varia de $-\pi<\theta<+\pi$, o que acaba causando uma descontinuidade no valor desta variável,e assim o modelo gerado não é capaz de se ajustar satisfatoriamente nos dados. Na Figura \ref{fig:puloAng} é possível ver que, ao passar do valor de $\pi$ o ângulo muda imediatamente para $-\pi$ e vice-versa, os lugares onde isso acontece estão circulados em vermelho.
 
@@ -518,7 +519,7 @@ Para resolver este problema decidiu-se utilizar o ângulo sem fazer restrições
 
 \chapter{Resultados Finais}
 
-\section{Parametrização dos sinais}
+\section{Parametrização dos Sinais}
 
 Para os testes finais, foram feitos diversos experimentos a fim de determinar uma parametrização dos sinais PRBS e GBN que gerasse bons resultados. Com os modelos anteriores obteve-se predições de até seis passos a frente com erro aceitável. Portanto, com o sinal parametrizado da forma correta este limite de predição deve aumentar.
 
@@ -526,7 +527,7 @@ Para os testes finais, foram feitos diversos experimentos a fim de determinar um
 
 A melhor parametrização para o sinal GBN foi obtida ao utilizar uma probabilidade de troca diferente para cada eixo do robô. Os valores de $p$ determinados para os eixos $X$, $Y$ e $\theta$ são: $0.35$, $0.35$ e $0.8$ e as amplitudes são: $0.5 \;m/s$, $0.5 \;m/s$ e $2.5 \;rad/s$, respectivamente.
 
-Na Figura \ref{fig:barFitGBN_R} é possível ver o resultado obtido com o sinal GBN que gerou os melhores modelos antes da parametrização melhorada. Nota-se que na Figura \ref{fig:barFitGBN_R}, para predições de $20$ passos à frente, os modelos mal conseguiram atingir a marca de $40\%$ no índice $nRMSE$.
+Na Figura \ref{fig:barFitGBN_R} é possível ver o resultado obtido com o sinal GBN que gerou os melhores modelos antes da parametrização melhorada. Nota-se que na Figura \ref{fig:barFitGBN_R}, para predições de $20$ passos à frente, os modelos mal conseguiram atingir a marca de $40\%$ de $nRMSE$.
 
 \begin{figure}[!ht]
 	\centering
@@ -536,7 +537,7 @@ Na Figura \ref{fig:barFitGBN_R} é possível ver o resultado obtido com o sinal 
 	\label{fig:barFitGBN_R}
 \end{figure}
 
-Com a nova parametrização do sinal, e um melhor ajuste das ordens dos modelos, os resultados foram superiores à $92\%$ no índice $nRMSE$ para predições de $20$ passos à frente, que resulta em aproximadamente $300\;ms$. A comparação entre os modelos obtidos pode ser vista na Figura \ref{fig:barFitGBN_B}.
+Com a nova parametrização do sinal, e um melhor ajuste das ordens dos modelos, os resultados foram superiores à $92\%$ de $nRMSE$ para predições de $20$ passos à frente, que resulta em aproximadamente $300\;ms$. A comparação entre os modelos obtidos pode ser vista na Figura \ref{fig:barFitGBN_B}.
 
 \begin{figure}[!ht]
 	\centering
@@ -552,7 +553,7 @@ Para o PRBS foi possível obter bons resultados sem necessitar de uma parametriz
 
 De forma similar ao que foi feito para o sinal GBN, também foi feita a simulação com o sinal PRBS que gerou os melhores modelos antes da parametrização melhorada, o resultado disso pode ser visto na Figura \ref{fig:barFitPRBS_R}. 
 
-Analisando a Figura \ref{fig:barFitPRBS_R} fica evidente que, a performance antes da parametrização era muito ruim para predições de $20$ passos à frente, os valores alcançados pelos modelos não chegavam à $50\%$ no índice $nRMSE$.
+Analisando a Figura \ref{fig:barFitPRBS_R} fica evidente que, a performance antes da parametrização era muito ruim para predições de $20$ passos à frente, os valores alcançados pelos modelos não chegavam à $50\%$ de $nRMSE$.
 
 \begin{figure}[!ht]
 	\centering
@@ -562,7 +563,7 @@ Analisando a Figura \ref{fig:barFitPRBS_R} fica evidente que, a performance ante
 	\label{fig:barFitPRBS_R}
 \end{figure}
 
-Como pode ser visto na Figura \ref{fig:barFitPRBS_B}, com a nova parametrização foi possível obter modelos que superam a marca dos $94\%$ no índice $nRMSE$.
+Como pode ser visto na Figura \ref{fig:barFitPRBS_B}, com a nova parametrização foi possível obter modelos que superam a marca dos $94\%$ de $nRMSE$.
 
 \begin{figure}[!ht]
 	\centering
@@ -632,9 +633,107 @@ Os parâmetros dos sinais de entrada para cada experimento são:
 
 \subsection{ARX}
 
+Para que as Figuras \ref{fig:barFitGBN_B}, \ref{fig:barFitGBN_R}, \ref{fig:barFitPRBS_B} e \ref{fig:barFitPRBS_R} não ficassem congestionadas, foram omitidas as ordens dos modelos utilizados, porém, o modelo ARX que obteve os melhores resultados foi o $ARX(6,5)$ com $n_k=6$. Portanto, os parâmetros para o modelo ARX que serão utilizados até o fim do trabalho são $n_a=6$, $n_b=5$ e $n_k=6$.
+
+Para avaliar a performance do modelo ARX, foi feita a validação cruzada utilizando os três experimentos realizados, ou seja, o modelo foi gerado a partir de um conjunto de dados e testado nos outros dois. Esse processo foi repetido três vezes, variando o experimento utilizado na identificação. As Figuras \ref{fig:nMRSE_X_ARX_}, \ref{fig:nMRSE_Y_ARX_} e \ref{fig:nMRSE_theta_ARX_} mostram o desempenho do modelo ARX utilizando o nMRSE como métrica. A Figura \ref{fig:MRSE_ARX} mostra a mesma comparação, porém, utilizando o $MRSE$ como métrica. As setas indicam qual experimento foi utilizado para identificar o modelo que gerou tal resposta, por exemplo, E.\#1 significa que os dados do experimento um foram utilizados para identifica o modelo.
+
+\begin{figure}[!ht]
+	\centering
+	\begin{minipage}{.5\textwidth}
+		\centering
+		\caption{ Comparação entre os modelos gerados para o eixo $X$ utilizando o nMRSE.}
+		\includegraphics[width=1\textwidth]{./Imagens/nMRSE_X_ARX_}
+		\smallcaption{ Fonte: Autor.}
+		\label{fig:nMRSE_X_ARX_}
+	\end{minipage}%
+	\begin{minipage}{.5\textwidth}
+		\centering
+		\caption{ Comparação entre os modelos gerados para o eixo $Y$ utlizando o nMRSE.}
+		\includegraphics[width=1\textwidth]{./Imagens/nMRSE_Y_ARX_}
+		\smallcaption{ Fonte: Autor.}
+		\label{fig:nMRSE_Y_ARX_}
+	\end{minipage}
+\end{figure}
+\begin{figure}[!ht]
+	\centering
+	\caption{ Comparação entre os modelos gerados para o eixo $\theta$ utilizando o nMRSE.}
+	\includegraphics[width=0.6\textwidth]{./Imagens/nMRSE_theta_ARX_}
+	\smallcaption{ Fonte: Autor.}
+	\label{fig:nMRSE_theta_ARX_}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\caption{ Comparação entre os modelos gerados utilizando o MRSE.}
+	\includegraphics[width=0.6\textwidth]{./Imagens/MRSE_MRSE_ARX_}
+	\smallcaption{ Fonte: Autor.}
+	\label{fig:MRSE_ARX}
+\end{figure}
+
+\subsubsection{Análise dos Resultados}
+
+Os modelos foram comparados em relação á capacidade de predição de $1$, $5$, $10$ e $20$ passos à frente, lembrando que cada passo equivale à $15 \;ms$.
+
+Analisando as Figuras \ref{fig:nMRSE_X_ARX_}, \ref{fig:nMRSE_Y_ARX_} e \ref{fig:nMRSE_theta_ARX_} fica evidente que a precisão do modelo decai conforme o limite de predição aumenta, este é um resultado óbvio. Entretanto, nota-se que no geral, esta perda de precisão não chega a superar cerca de $7\%$ para os eixos $X$, $Y$ e cerca de $4\%$ para o eixo $\theta$, no nMRSE.
+
+A Figura \ref{fig:MRSE_ARX} é um pouco mais simples de analisar, pois, o MRSE é calculado para o modelo como um todo. Nota-se também que o MRSE aumenta de acordo com a quantidade de passos de predição, porém, esse aumento fica em torno de $2.5\%$ para todos os modelos.
+
+Outro ponto interessante que é possível observar é que o modelo gerado a partir do E.\#1 não obteve uma boa performance ao ser utilizado nos E.\#2 e E.\#3. Isso ocorre muito provavelmente devido à incapacidade do modelo de generalizar a resposta em amplitudes mais altas do que a utilizada na identificação do mesmo. Esse efeito foi observado num experimento em que o modelo foi estimado utilizando dados com aproximadamente $0.1$ de amplitude para todos os eixos, e então testado em campo com o robô se movimentando à aproximadamente $1.5$ a $2 \; m/s$, nesse caso foi possível notar um erro elevado na resposta do modelo. Essa falta de precisão pode ocorrer devido à excitação de características não lineares do sistema que aparecem em baixas velocidade, como é o caso das zonas-mortas. De acordo com \textcite{aguirre2004introduccao}, é importante que características não-lineares não sejam excitadas quando deseja-se um modelo linear.
+
+Das Figuras \ref{fig:nMRSE_X_ARX_}, \ref{fig:nMRSE_Y_ARX_} e \ref{fig:nMRSE_theta_ARX_}, o modelo estimado com os dados do E.\#3 é o que possui melhor nMRSE para os dados dos outros dois experimentos. Na Figura \ref{fig:MRSE_ARX} os modelos estimados a partir dos experimentos \#2 e \#3 apresentam um MRSE próximo para dados diferentes do utilizado na identificação. 
+
+Dessa forma, o melhor modelo ARX obtido foi o estimado a partir dos dados do experimento número três. Este modelo pode ser visto no Apêndice A. %\ref{ap:ARXModel}.
 
 \subsection{ARMAX}
 
+De forma similar ao modelo ARX, a partir dos testes realizados nas Figuras \ref{fig:barFitGBN_B}, \ref{fig:barFitGBN_R}, \ref{fig:barFitPRBS_B} e \ref{fig:barFitPRBS_R} o melhor modelo ARMAX foi o $ARMAX(3,2,2)$ com $n_k=5$. Portanto, os parâmetros para o modelo ARMAX que serão utilizados até o fim do trabalho são $n_a=3$, $n_b=2$, $n_c=2$ e $n_k=5$.
+
+Os modelos ARMAX também foram analisados utilizando a validação cruzada. O resultado disso pode ser visto nas Figuras \ref{fig:nMRSE_X_ARMAX_}, \ref{fig:nMRSE_Y_ARMAX_} e \ref{fig:nMRSE_theta_ARMAX_} utilizando o nMRSE como métrica, e na Figura \ref{fig:MRSE_ARMAX} utilizando o MRSE como métrica.
+
+\begin{figure}[!ht]
+	\centering
+	\begin{minipage}{.5\textwidth}
+		\centering
+		\caption{ Comparação entre os modelos gerados para o eixo $X$ utilizando o nMRSE.}
+		\includegraphics[width=1\textwidth]{./Imagens/nMRSE_X_ARMAX_}
+		\smallcaption{ Fonte: Autor.}
+		\label{fig:nMRSE_X_ARMAX_}
+	\end{minipage}%
+	\begin{minipage}{.5\textwidth}
+		\centering
+		\caption{ Comparação entre os modelos gerados para o eixo $Y$ utilizando o nMRSE.}
+		\includegraphics[width=1\textwidth]{./Imagens/nMRSE_Y_ARMAX_}
+		\smallcaption{ Fonte: Autor.}
+		\label{fig:nMRSE_Y_ARMAX_}
+	\end{minipage}
+\end{figure}
+\begin{figure}[!ht]
+	\centering
+	\caption{ Comparação entre os modelos gerados para o eixo $\theta$ utilizando o nMRSE.}
+	\includegraphics[width=0.6\textwidth]{./Imagens/nMRSE_theta_ARMAX_}
+	\smallcaption{ Fonte: Autor.}
+	\label{fig:nMRSE_theta_ARMAX_}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\caption{ Comparação entre os modelos gerados utilizando o MRSE.}
+	\includegraphics[width=0.6\textwidth]{./Imagens/MRSE_MRSE_ARMAX_}
+	\smallcaption{ Fonte: Autor.}
+	\label{fig:MRSE_ARMAX}
+\end{figure}
+
+\subsubsection{Análise dos Resultados}
+
+Os modelos ARMAX foram comparados em relação à capacidade de predição de $1$, $5$, $10$ e $20$ passos à frente.
+
+Analisando as Figuras \ref{fig:nMRSE_X_ARMAX_}, \ref{fig:nMRSE_Y_ARMAX_} e \ref{fig:nMRSE_theta_ARMAX_}, nota-se que a precisão dos modelos decai ao aumentar o limite de predição, para os eixos $X$, $Y$ e $\theta$ houve um decréscimo de cerca de $7\%$, $6\%$ e $3\%$, respectivamente, no nMRSE.
+
+A Figura \ref{fig:MRSE_ARMAX} também demonstra este aumento do erro de acordo com o limite de predição. Para o MRSE, o aumento do erro é de cerca de $3\%$.
+
+De acordo com as Figuras \ref{fig:nMRSE_X_ARMAX_}, \ref{fig:nMRSE_Y_ARMAX_} e \ref{fig:nMRSE_theta_ARMAX_}, o experimento três foi o que gerou o modelo com melhor performance no dados dos outros experimentos no geral. No MRSE (Figura \ref{fig:MRSE_ARMAX}), os resultados são bem próximos, porém, a performance dos modelos identificados com o experimento três foi um pouco superior à dos outros experimentos.
+
+Dessa forma, o melhor modelo ARMAX obtido foi o estimado a partir dos dados do experimento número três. Este modelo pode ser visto no Apêndice A.
 
 \section{Controlador de Posição Utilizando os Modelos de Função de Transferência Estimados}% CONTROLADOR
 % VARIACOES DE UM ROBO PARA OUTRO
@@ -661,7 +760,7 @@ Um cuidado especial que deve ser tomado ao estimar modelos de FT é que é impor
 
 Após realizar a resposta ao degrau e ajustar os dados obtidos, para identificar os modelos basta definir quantidade de polos e zeros que a FT irá possuir. De forma similar à escolha da ordem dos polinômios nos modelos ARX e ARMAX, esta tarefa consiste de tentativa e erro até encontrar uma quantidade adequada de polos e zeros que represente de forma satisfatória o sistema. Porém, de forma geral, os sistemas costumam possuir entre um e três polos no máximo. Com isso em mente, realizando poucos testes foi possível determinar que ambos os eixos do robô podem ser modelados como sendo funções de transferência de dois polos e nenhum zero.
 
-Na Figura \ref{fig:tfOut}, é possível observar a simulação do modelo obtido para cada eixo. Nota-se que para ambos os eixos os modelos obtiveram um índice $nRMSE$ superior à $97\%$.
+Na Figura \ref{fig:tfOut}, é possível observar a simulação do modelo obtido para cada eixo. Nota-se que para ambos os eixos os modelos obtiveram um $nRMSE$ superior à $97\%$.
 
 \begin{figure}[!ht]
 	\centering
@@ -675,17 +774,17 @@ Nas Equações \eqref{eq:tfDiscX}, \eqref{eq:tfDiscY} e \eqref{eq:tfDiscTheta} �
 
 \begin{equation}
 \label{eq:tfDiscX}
-\frac{P_x(z)}{V_x(z)} = \frac{0.0003494}{ z^{2}-1.97\times z+0.97}
+\frac{P_x(z)}{V_x(z)} = \frac{0.0003494}{ z^{2}-1.97 z+0.97}
 \end{equation}
 
 \begin{equation}
 \label{eq:tfDiscY}
-\frac{P_y(z)}{V_y(z)} = \frac{0.0006378}{z^{2} - 1.94\times z+0.9399}
+\frac{P_y(z)}{V_y(z)} = \frac{0.0006378}{z^{2} - 1.94 z+0.9399}
 \end{equation}
 
 \begin{equation}
 \label{eq:tfDiscTheta}
-\frac{P_\theta(z)}{V_\theta(z)} = \frac{0.001623}{ z^{2} - 1.901\times z+0.9009}
+\frac{P_\theta(z)}{V_\theta(z)} = \frac{0.001623}{ z^{2} - 1.901 z+0.9009}
 \end{equation}
 
 
@@ -750,6 +849,72 @@ Vale a pena lembrar que, no caso do projeto de um MPC, a capacidade de previsão
 \chapter{Conclusão}
 
 
+\appendix
+\chapter{Modelo ARX}
+\label{ap:ARXModel}
+
+%\scalebox{1}[0.5]{
+%\rotatebox{90}
+%{
+%\begin{equation}
+%	$\left(\begin{array}{ccc}  1 - 0.885 q^{-1} - 0.2112 q^{-2} - 0.1299 q^{-3} + 0.03548 q^{-4} + 0.09406 q^{-5} + 0.09639 q^{-6} &  -0.003627 q^{-1} - 0.006891 q^{-2} + 0.03206 q^{-3} - 0.02135 q^{-4} + 0.01324 q^{-5} - 0.01332 q^{-6} &  -0.0008738 q^{-1} + 0.0004977 q^{-2} - 0.001596 q^{-3} + 0.0004087 q^{-4} + 0.002459 q^{-5} - 0.00089 q^{-6} \\  0.003293 q^{-1} - 0.01111 q^{-2} + 0.003368 q^{-3} - 0.02681 q^{-4} + 0.04446 q^{-5} - 0.0129 q^{-6} &  1 - 0.8801 q^{-1} - 0.2551 q^{-2} - 0.06401 q^{-3} + 0.005209 q^{-4} + 0.1147 q^{-5} + 0.07914 q^{-6} &  -0.001853 q^{-1} + 0.002451 q^{-2} - 0.0006699 q^{-3} + 0.001535 q^{-4} + 0.0005743 q^{-5} - 0.002047 q^{-6} \\  0.1802 q^{-1} - 0.01453 q^{-2} - 0.2173 q^{-3} + 0.1742 q^{-4} - 0.2167 q^{-5} + 0.09335 q^{-6} &  -0.0952 q^{-1} - 0.05093 q^{-2} + 0.1958 q^{-3} - 0.09866 q^{-4} + 0.1859 q^{-5} - 0.1356 q^{-6} &  1 - 1.123 q^{-1} - 0.09982 q^{-2} + 0.0936 q^{-3} + 0.09172 q^{-4} + 0.04044 q^{-5} - 0.002777 q^{-6} \end{array}\right) \times \left(\begin{array}{c} x(k)\\ y(k)\\ \theta(k) \end{array}\right) = \\ \left(\begin{array}{ccc}  0.0006201 q^{-6} + 0.0009395 q^{-7} + 0.0008685 q^{-8} + 0.001479 q^{-9} + 0.001719 q^{-10} &  -6.138e-05 q^{-6} + 0.0004715 q^{-7} + 0.0001788 q^{-8} - 1.466e-05 q^{-9} + 0.0002167 q^{-10} &  -1.85e-05 q^{-6} - 1.672e-05 q^{-7} + 6.551e-05 q^{-8} + 8.555e-06 q^{-9} - 5.865e-05 q^{-10} \\  0.0003192 q^{-6} - 3.809e-05 q^{-7} - 5.706e-05 q^{-8} + 0.0002062 q^{-9} - 9.036e-05 q^{-10} &  0.0007866 q^{-6} + 0.000446 q^{-7} + 0.001708 q^{-8} + 0.001527 q^{-9} + 0.001262 q^{-10} &  -2.034e-05 q^{-6} + 2.992e-05 q^{-7} - 1.636e-05 q^{-8} + 4.124e-05 q^{-9} - 5.365e-05 q^{-10} \\  0.0008151 q^{-6} + 0.001802 q^{-7} - 0.001527 q^{-8} + 0.002741 q^{-9} - 0.001456 q^{-10} &  0.0002854 q^{-6} + 0.001733 q^{-7} - 0.003848 q^{-8} + 0.001635 q^{-9} - 0.0001987 q^{-10} &  0.002228 q^{-6} + 0.001693 q^{-7} + 0.001636 q^{-8} + 0.0008824 q^{-9} + 0.0001856 q^{-10} \end{array}\right) \times \left(\begin{array}{c} u_{x}(k)\\ u_{y}(k)\\ u_{\theta}(k) \end{array}\right)$
+%\end{equation}
+%
+%}
+%}	
+
+%\scalebox{1}[0.5]{
+%\rotatebox{90}{
+%	\parbox{\textheight}{\begin{equation}
+%	\begin{split}
+%	\begin{bmatrix}
+%	1 - 0.885 q^{-1} - 0.2112 q^{-2} - 0.1299 q^{-3} + 0.03548 q^{-4} + 0.09406 q^{-5} + 0.09639 q^{-6} &  -0.003627 q^{-1} - 0.006891 q^{-2} + 0.03206 q^{-3} - 0.02135 q^{-4} + 0.01324 q^{-5} - 0.01332 q^{-6} &  -0.0008738 q^{-1} + 0.0004977 q^{-2} - 0.001596 q^{-3} + 0.0004087 q^{-4} + 0.002459 q^{-5} - 0.00089 q^{-6} \\  
+%	0.003293 q^{-1} - 0.01111 q^{-2} + 0.003368 q^{-3} - 0.02681 q^{-4} + 0.04446 q^{-5} - 0.0129 q^{-6} &  1 - 0.8801 q^{-1} - 0.2551 q^{-2} - 0.06401 q^{-3} + 0.005209 q^{-4} + 0.1147 q^{-5} + 0.07914 q^{-6} &  -0.001853 q^{-1} + 0.002451 q^{-2} - 0.0006699 q^{-3} + 0.001535 q^{-4} + 0.0005743 q^{-5} - 0.002047 q^{-6} \\  
+%	0.1802 q^{-1} - 0.01453 q^{-2} - 0.2173 q^{-3} + 0.1742 q^{-4} - 0.2167 q^{-5} + 0.09335 q^{-6} &  -0.0952 q^{-1} - 0.05093 q^{-2} + 0.1958 q^{-3} - 0.09866 q^{-4} + 0.1859 q^{-5} - 0.1356 q^{-6} &  1 - 1.123 q^{-1} - 0.09982 q^{-2} + 0.0936 q^{-3} + 0.09172 q^{-4} + 0.04044 q^{-5} - 0.002777 q^{-6}
+%	\end{bmatrix}
+%	\times
+%	\begin{bmatrix}
+%	x(k)\\ 
+%	y(k)\\ 
+%	\theta(k)
+%	\end{bmatrix} 
+%	= \\
+%	\begin{bmatrix}
+%	1+b_{1_{x}}q^{-1}+b_{2_{x}}q^{-2} & 0+b_{3_{x}}q^{-1}+b_{4_{x}}q^{-2} & 0+b_{5_{x}}q^{-1}+b_{6_{x}}q^{-2}\\ 
+%	0+b_{1_{y}}q^{-1}+b_{2_{y}}q^{-2} & 1+b_{3_{y}}q^{-1}+b_{4_{y}}q^{-2} & 0+b_{5_{y}}q^{-1}+b_{6_{y}}q^{-2}\\ 
+%	0+b_{1_{\theta}}q^{-1}+b_{2_{\theta}}q^{-2} & 0+b_{3_{\theta}}q^{-1}+b_{4_{\theta}}q^{-2} & 1+b_{5_{\theta}}q^{-1}+b_{6_{\theta}}q^{-2}
+%	\end{bmatrix}
+%	\times
+%	\begin{bmatrix}
+%	u_{x}(k)\\ 
+%	u_{y}(k)\\ 
+%	u_{\theta}(k)
+%	\end{bmatrix}
+%	+ \\
+%	\begin{bmatrix}
+%	v_{x}(k)\\ 
+%	v_{y}(k)\\ 
+%	v_{\theta}(k)
+%	\end{bmatrix}
+%	\end{split}
+%	\end{equation}}
+%}
+%}
+
+\chapter{Modelo ARMAX}
+\label{ap:ARMAXmodel}
+
+%$\left(\begin{array}{ccc}  1 - 2.238 q^{-1} + 1.577 q^{-2} - 0.339 q^{-3} &  -0.009126 q^{-1} + 0.02219 q^{-2} - 0.01303 q^{-3} &  0.01187 q^{-1} - 0.01945 q^{-2} + 0.007578 q^{-3} \\  -0.01716 q^{-1} + 0.02858 q^{-2} - 0.01137 q^{-3} &  1 - 2.307 q^{-1} + 1.709 q^{-2} - 0.4021 q^{-3} &  -0.009473 q^{-1} + 0.02006 q^{-2} - 0.01059 q^{-3} \\  0.3336 q^{-1} - 0.6256 q^{-2} + 0.2918 q^{-3} &  -0.12 q^{-1} + 0.2246 q^{-2} - 0.1041 q^{-3} &  1 - 2.372 q^{-1} + 1.888 q^{-2} - 0.5161 q^{-3} \end{array}\right) \times \left(\begin{array}{c} x(k)\\ y(k)\\ \theta(k) \end{array}\right) = 
+%\left(\begin{array}{ccc}  -0.0007504 q^{-5} + 0.001807 q^{-6} &  -0.0001105 q^{-5} + 0.0002622 q^{-6} &  -5.317e-05 q^{-5} + 8.376e-05 q^{-6} \\  6.64e-05 q^{-5} - 1.362e-05 q^{-6} &  -0.0005729 q^{-5} + 0.001574 q^{-6} &  1.179e-05 q^{-5} - 2.555e-05 q^{-6} \\  0.0005984 q^{-5} + 0.0001707 q^{-6} &  0.0003465 q^{-5} - 0.0003667 q^{-6} &  0.000616 q^{-5} + 0.001062 q^{-6} \end{array}\right) \times \left(\begin{array}{c} u_{x}(k)\\ u_{y}(k)\\ u_{\theta}(k) \end{array}\right) + 
+%\left(\begin{array}{ccc}  1 - 1.325 q^{-1} + 0.5609 q^{-2} \\  1 - 1.397 q^{-1} + 0.6124 q^{-2} \\  1 - 1.221 q^{-1} + 0.5131 q^{-2} \end{array}\right) \times \left(\begin{array}{c} e_{x}(k)\\ e_{y}(k)\\ e_{\theta}(k) \end{array}\right)$
+
+\begin{figure}[!ht]
+	\centering
+	\caption{ Modelo ARMAX Final.}
+	\includegraphics[width=1\textheight, angle=90]{./Imagens/modeloARMAX}
+	\smallcaption{ Fonte: Autor.}
+	\label{fig:modeloARMAX}
+\end{figure}
 
 \printbibliography
 

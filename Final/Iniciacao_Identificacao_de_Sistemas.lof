@@ -44,14 +44,32 @@
 \defcounter {refsection}{0}\relax
 \contentsline {figure}{\numberline {21}{\ignorespaces Interface de identifica\IeC {\c c}\IeC {\~a}o dos modelos.\relax }}{30}{figure.caption.22}%
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {22}{\ignorespaces Resposta ao degrau para cada eixo do rob\IeC {\^o}.\relax }}{31}{figure.caption.23}%
+\contentsline {figure}{\numberline {22}{\ignorespaces Compara\IeC {\c c}\IeC {\~a}o entre os modelos gerados para o eixo $X$ utilizando o nMRSE.\relax }}{31}{figure.caption.23}%
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {23}{\ignorespaces Simula\IeC {\c c}\IeC {\~a}o dos modelos de FT obtidos.\relax }}{32}{figure.caption.24}%
+\contentsline {figure}{\numberline {23}{\ignorespaces Compara\IeC {\c c}\IeC {\~a}o entre os modelos gerados para o eixo $Y$ utlizando o nMRSE.\relax }}{31}{figure.caption.23}%
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {24}{\ignorespaces Diagrama de blocos utilizado no projeto do controlador para o eixo $X$.\relax }}{33}{figure.caption.25}%
+\contentsline {figure}{\numberline {24}{\ignorespaces Compara\IeC {\c c}\IeC {\~a}o entre os modelos gerados para o eixo $\theta $ utilizando o nMRSE.\relax }}{32}{figure.caption.24}%
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {25}{\ignorespaces \textit {PIDTuner}.\relax }}{33}{figure.caption.26}%
+\contentsline {figure}{\numberline {25}{\ignorespaces Compara\IeC {\c c}\IeC {\~a}o entre os modelos gerados utilizando o MRSE.\relax }}{32}{figure.caption.25}%
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {26}{\ignorespaces Diagrama de blocos finalizado para o eixo $X$.\relax }}{34}{figure.caption.27}%
+\contentsline {figure}{\numberline {26}{\ignorespaces Compara\IeC {\c c}\IeC {\~a}o entre os modelos gerados para o eixo $X$ utilizando o nMRSE.\relax }}{33}{figure.caption.26}%
 \defcounter {refsection}{0}\relax
-\contentsline {figure}{\numberline {27}{\ignorespaces Resposta ao degrau para os eixos do rob\IeC {\^o}.\relax }}{34}{figure.caption.28}%
+\contentsline {figure}{\numberline {27}{\ignorespaces Compara\IeC {\c c}\IeC {\~a}o entre os modelos gerados para o eixo $Y$ utilizando o nMRSE.\relax }}{33}{figure.caption.26}%
+\defcounter {refsection}{0}\relax
+\contentsline {figure}{\numberline {28}{\ignorespaces Compara\IeC {\c c}\IeC {\~a}o entre os modelos gerados para o eixo $\theta $ utilizando o nMRSE.\relax }}{34}{figure.caption.27}%
+\defcounter {refsection}{0}\relax
+\contentsline {figure}{\numberline {29}{\ignorespaces Compara\IeC {\c c}\IeC {\~a}o entre os modelos gerados utilizando o MRSE.\relax }}{34}{figure.caption.28}%
+\defcounter {refsection}{0}\relax
+\contentsline {figure}{\numberline {30}{\ignorespaces Resposta ao degrau para cada eixo do rob\IeC {\^o}.\relax }}{35}{figure.caption.29}%
+\defcounter {refsection}{0}\relax
+\contentsline {figure}{\numberline {31}{\ignorespaces Simula\IeC {\c c}\IeC {\~a}o dos modelos de FT obtidos.\relax }}{36}{figure.caption.30}%
+\defcounter {refsection}{0}\relax
+\contentsline {figure}{\numberline {32}{\ignorespaces Diagrama de blocos utilizado no projeto do controlador para o eixo $X$.\relax }}{37}{figure.caption.31}%
+\defcounter {refsection}{0}\relax
+\contentsline {figure}{\numberline {33}{\ignorespaces \textit {PIDTuner}.\relax }}{37}{figure.caption.32}%
+\defcounter {refsection}{0}\relax
+\contentsline {figure}{\numberline {34}{\ignorespaces Diagrama de blocos finalizado para o eixo $X$.\relax }}{38}{figure.caption.33}%
+\defcounter {refsection}{0}\relax
+\contentsline {figure}{\numberline {35}{\ignorespaces Resposta ao degrau para os eixos do rob\IeC {\^o}.\relax }}{38}{figure.caption.34}%
+\defcounter {refsection}{0}\relax
+\contentsline {figure}{\numberline {36}{\ignorespaces Modelo ARMAX Final.\relax }}{43}{figure.caption.37}%

@@ -1,11 +1,11 @@
-close all; clc; %clear; 
+close all;% clc; %clear; 
 %% Definição dos experimentos
-Enderecos = cell(3);
+Enderecos = cell(3,1);
+endBase = uigetdir(pwd,"Select the folder containing the experiment data");
+Enderecos{1} = {endBase + "/PRBS_0/Data_"};
+Enderecos{2} = {endBase + "/PRBS_1/Data_"};
+Enderecos{3} = {endBase + "/GBN_70/Data_"};
 
-    for i=1:3
-        Enderecos{i} = uigetdir(pwd,"Select the folder containing the experiment data");
-        Enderecos{i} = strcat(Enderecos{i}, "/Data_");
-    end
 %% Leitura dos experimentos
 expData = cell(3,1);
 expLength = zeros(3,1);
@@ -41,7 +41,9 @@ NK = ones(3,3);
 ordensARMAX = [3,2,2,5];
 ordensARX = [6,5,6];
 
-armaxModel = armax(expData{1}, ...
+expForIdent = 3;
+
+armaxModel = armax(expData{expForIdent}, ...
                 [ordensARMAX(1)*NA ordensARMAX(2)*NB ...
                  ordensARMAX(3)*NC ordensARMAX(4)*NK], OptArmax);
              
@@ -50,7 +52,7 @@ armaxModel.Name = strcat("Armax(", string(ordensARMAX(1)) , ",",...
                                    string(ordensARMAX(3)) ,") with nK = ",...
                                    string(ordensARMAX(4)) );
                                
-arxModel = arx(expData{1}(1:expLength(1) ), ...
+arxModel = arx(expData{expForIdent}, ...
                 [ordensARX(1)*NA ordensARX(2)*NB ...
                  ordensARX(3)*NK], OptArx);
              
@@ -58,12 +60,12 @@ arxModel.Name = strcat("Arx(", string(ordensARX(1)) , ",",...
                                string(ordensARX(2)) , ") with nK = ",...
                                string(ordensARX(3)) );
 %% Compara os modelos
-    for i=1:3
-        figure;                      
-        compare(expData{i}, arxModel, armaxModel, 10);
-        xlim([0 expLength(i)*15e-3])
-        grid on;  
-    end
+%     for i=1:3
+%         figure;                      
+%         compare(expData{i}, arxModel, armaxModel, 10);
+%         xlim([0 expLength(i)*15e-3])
+%         grid on;  
+%     end
 %% Calculo do MRSE
 valMRSEarx    = zeros(3,4);
 valMRSEarmax  = zeros(3,4);
@@ -102,11 +104,12 @@ nPred = [1,5,10,20];
 fitARX = convertFit(valNMRSEarx, 3*length(nPred), 3);
 fitARMAX = convertFit(valNMRSEarmax, 3*length(nPred), 3);
 
-% writematrix(fitARX,'fitARX.csv','Delimiter',',');
-% writematrix(fitARMAX,'fitARMAX.csv','Delimiter',',');
+writematrix(fitARX,"fitARX" + string(expForIdent) + "_.csv",'Delimiter',',');
+writematrix(fitARMAX,"fitARMAX" + string(expForIdent) + "_.csv",'Delimiter',',');
 
-% writematrix(valMRSEarx,'mrseARX.csv','Delimiter',',');
-% writematrix(valMRSEarmax,'mrseARMAX.csv','Delimiter',',');
+writematrix(valMRSEarx,"mrseARX" + string(expForIdent) + "_.csv",'Delimiter',',');
+writematrix(valMRSEarmax,"mrseARMAX" + string(expForIdent) + "_.csv",'Delimiter',',');
+
 arxName = " $ARX(" + join(string(ordensARX(1:end-1)), ",") + ...
     ")$ com $n_k=" + string(ordensARX(end)) + "$";
 armaxName =  " $ARMAX(" + join(string(ordensARMAX(1:end-1)), ",") + ...
