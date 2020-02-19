@@ -9,7 +9,8 @@
 \usepackage{chngcntr} %Faz com que o numero das notas de rodape aumente crescentemente
 \usepackage{appendix}
 \counterwithout{footnote}{chapter}% "
-\usepackage{rotating}
+\usepackage{siunitx}
+\sisetup{output-exponent-marker=\ensuremath{\mathrm{e}}}
 % escrita que precede cada entrada na lista de ilustrações
 \renewcommand{\cftfigurepresnum}{Figura }
 \setlength{\cftfigurenumwidth}{5.7em}
@@ -52,7 +53,7 @@ Vale a pena deixar claro que de acordo com \textcite{beer1991er} um modelo cinem
 
 \section{Objetivo}
 
-Este estudo tem como objetivo desenvolver um software para aquisição dos dados necessários para criar os modelos dinâmicos dos robôs de forma automática e apresentar cinco tipos de representações utilizadas na identificação de sistemas, sendo elas, o \textit{Autoregression with Extra Inputs} (ARX) \cite{aguirre2004introduccao,ljung1998system}, \textit{Autoregressive Moving Average with Exogenous Inputs} (ARMAX) \cite{aguirre2004introduccao,ljung1998system}, \textit{Output Error} (OE)\cite{aguirre2004introduccao,ljung1998system}, Box-Jenkins (BJ) \cite{aguirre2004introduccao,ljung1998system} e o modelo de Função de Transferência (FT)\cite{ogata2002modern}. Onde foram escolhidas três representações para serem testadas no robô da categoria SSL da equipe RoboFEI, são elas: ARX, ARMAX e FT. Por fim, utilizando o MatLab\textsuperscript{\textregistered} foram obtidos os modelos dinâmicos dos robôs, que foram comparados para descobrir qual fornece maior precisão a respeito do comportamento do robô.
+Este estudo teve como objetivo desenvolver um software para aquisição dos dados necessários para criar os modelos dinâmicos dos robôs de forma automática e apresentar cinco tipos de representações utilizadas na identificação de sistemas, sendo elas, o \textit{Autoregression with Extra Inputs} (ARX) \cite{aguirre2004introduccao,ljung1998system}, \textit{Autoregressive Moving Average with Exogenous Inputs} (ARMAX) \cite{aguirre2004introduccao,ljung1998system}, \textit{Output Error} (OE)\cite{aguirre2004introduccao,ljung1998system}, Box-Jenkins (BJ) \cite{aguirre2004introduccao,ljung1998system} e o modelo de Função de Transferência (FT)\cite{ogata2002modern}. Onde foram escolhidas três representações para serem testadas no robô da categoria SSL da equipe RoboFEI, são elas: ARX, ARMAX e FT. Por fim, utilizando o MATLAB foram obtidos os modelos dinâmicos dos robôs, que foram comparados para descobrir qual fornece maior precisão a respeito do comportamento do robô.
 
 Além disso, os modelos foram obtidos de forma o mais "caixa preta" (ver Seção \ref{page:caixaP}) possível, assim, demandando o mínimo de conhecimento sobre o sistema por parte do operador. A ideia é que os modelos possam ser facilmente estimados ao trocar o ambiente em que o robô será utilizado, por exemplo, ao chegar numa competição, trocar o carpete do laboratório ou utilizar rodas com um atrito diferente. Dessa forma, caso algum controlador utilize o modelo, ele estará sempre com uma representação fiel do comportamento do robô.
 
@@ -60,7 +61,7 @@ Além disso, os modelos foram obtidos de forma o mais "caixa preta" (ver Seção
 
 Devido à necessidade de possuir um bom controlador de posição dos robôs é preciso que se tenha em mãos os modelos dinâmicos dos robôs. Porém, alguns motivos dificultam a obtenção destes modelos a partir das leis da física. Alguns destes motivos são: dificuldade de obtenção de alguns parâmetros, como o atrito com o carpete; ou variações na estrutura mecânica de cada robô como, por exemplo, utilizar robôs com motores mais desgastados junto com robôs com motores novos. Dados estes empecilhos ao obter o modelo dinâmico do robô, a técnica de identificação de sistemas mostra-se de grande utilidade, já que através dela obtém-se o modelo de qualquer planta a partir de dados reais a respeito da entrada e da saída do sistema, assim, quaisquer fenômenos físicos presentes no processo serão levados em conta no modelo final.
 
-Além de empregar a técnica de identificação de sistemas é necessário que a obtenção dos dados e criação dos modelos sejam feitas de forma rápida e sem demandar conhecimento do operador no assunto, assim, qualquer membro da equipe será capaz de obter os modelos de cada robô. Isto é de grande importância, pois, a aquisição dos modelos deverá ser feita para seis até onze robôs antes de cada competição, já que alguns parâmetros poderão mudar em relação ao ambiente de laboratório. Pensando nisso, será desenvolvido um software que irá realizar os testes necessários em cada robô de forma automática, obtendo assim os dados requeridos para criar os modelos dinâmicos, estes dados serão devolvidos ao usuário que deverá fornecê-los ao MatLab\textsuperscript{\textregistered} que será o responsável por gerar os modelos. 
+Além de empregar a técnica de identificação de sistemas é necessário que a obtenção dos dados e criação dos modelos sejam feitas de forma rápida e sem demandar conhecimento do operador no assunto, assim, qualquer membro da equipe será capaz de obter os modelos de cada robô. Isto é de grande importância, pois, a aquisição dos modelos deverá ser feita para seis até onze robôs antes de cada competição, já que alguns parâmetros poderão mudar em relação ao ambiente de laboratório. Pensando nisso, será desenvolvido um software que irá realizar os testes necessários em cada robô de forma automática, obtendo assim os dados requeridos para criar os modelos dinâmicos, estes dados serão devolvidos ao usuário que deverá fornecê-los ao MATLAB que será o responsável por gerar os modelos. 
 
 Com a obtenção de tais modelos torna-se possível a implementação de técnicas de controle sofisticadas de forma mais rápida. De acordo com \textcite{raimundo2013simulaccao} um controlador muito utilizado que faz o uso de modelos da planta é o \textit{Model Predictive Control} (MPC). Este é um controlador que pode ser de grande uso para a equipe pois ele é capaz de trabalhar com sistemas multivariáveis, que é o caso do SSL, onde, têm-se três entradas, velocidades em X, Y e rotação, e três saídas, posição em X, Y e ângulo da frente do robô.
 
@@ -113,7 +114,7 @@ Como o modelo de FT é empregado para sistemas SISO, ele será estimado a partir
 
 Para diversas áreas do conhecimento o ser humano procura modelos para representar fenômenos físicos para que assim possa-se obter certo domínio do que pode acontecer no presente e até no futuro. Um modelo nada mais é do que uma representação matemática a respeito do comportamento de um determinado sistema. Todo modelo possui uma característica em comum que é tentar unir diversas observações em algum tipo de padrão \cite{ljung1987system}.
 
-De acordo com \textcite{aguirre2004introduccao}, o ser humano mesmo sem perceber está sempre gerando e adaptando modelos a fim de realizar tarefas do dia a dia, por exemplo, dirigir um carro. Embora a tarefa de gerar modelos mentais para as tarefas corriqueiras do dia pareça ser simples, como que isto pode ser feito quando deseja-se obter o modelo de algum sistema dinâmico mais complexo, como uma torre de destilação \cite{sriniwas1995nonlinear}. Assim como os seres humanos obtêm seus modelos mentais a partir de sua experiência e dados obtidos ao longo de sua vida, a técnica de identificação de sistemas tem o mesmo princípio, que é o de gerar modelos a respeito de um sistema a partir dos dados de entrada e saída do mesmo.
+De acordo com \textcite{aguirre2004introduccao}, o ser humano mesmo sem perceber está sempre gerando e adaptando modelos a fim de realizar tarefas do dia a dia, por exemplo, dirigir um carro. EmboO objetivo deste trabalho foi comparar os algoritmos A* e RRT a fim de definir qual o melhor para as necessidades da equipe RoboFEI-SSL. Foram definidos os conceitos necessários para implementar de forma eficiente ambos algoritmos e também apresentadas certas características de cada um deles que devem ser levadas em conta ao utilizá-los.ra a tarefa de gerar modelos mentais para as tarefas corriqueiras do dia pareça ser simples, como que isto pode ser feito quando deseja-se obter o modelo de algum sistema dinâmico mais complexo, como uma torre de destilação \cite{sriniwas1995nonlinear}. Assim como os seres humanos obtêm seus modelos mentais a partir de sua experiência e dados obtidos ao longo de sua vida, a técnica de identificação de sistemas tem o mesmo princípio, que é o de gerar modelos a respeito de um sistema a partir dos dados de entrada e saída do mesmo.
 
 De acordo com \textcite{aguirre2004introduccao}, existem diversas formas de classificar as técnicas de modelagem. Uma delas classifica os métodos em modelagem caixa branca, modelagem caixa preta e modelagem caixa cinza. A modelagem caixa branca ou então modelagem pela física é a mais conhecida, nela é preciso um grande conhecimento a respeito das leis físicas que regem o sistema a ser estudado e também de diversas constantes, que são obtidas através de testes. Essa forma de modelagem possui um grande nível de dificuldade de ser realizada devido à necessidade de possuir grande conhecimento do sistema. A modelagem caixa preta é a que se enquadra na área de identificação de sistemas, pois, nesse tipo de modelagem o conhecimento necessário a respeito do sistema é pouco ou nenhum, basta ter acesso a medições realizadas na entrada e saída do sistema. A modelagem caixa cinza é uma mistura dos outros dois tipos de modelagem, ela pode ser mais "clara" ou "escura" dependendo do nível de informações que se possui do sistema, um exemplo desse tipo de modelagem pode ser visto em \textcite{aguirre2004introduccao}.
 
@@ -210,7 +211,7 @@ Nesta seção serão apresentadas duas formas de perturbação utilizando sinais
 	\end{minipage}%
 	\begin{minipage}{.5\textwidth}
 		\centering
-		\captionof{figure}{PRBS gerado através do MatLab\textsuperscript{\textregistered}}
+		\captionof{figure}{PRBS gerado através do MATLAB}
 		\includegraphics[width=1\linewidth]{./Imagens/PRBS_signal.png}
 		\smallcaption{Fonte: Autor.}
 		\label{fig:PRBS_Sig}
@@ -412,7 +413,7 @@ Para realizar a predição de um passo à frente com este tipo de modelo utiliza
 
 De forma análoga ao modelo ARX, para o ARMAX também serão obtidas matrizes de polinômios, a utilização será parecida, porém, claramente existirá a adição de uma matriz com os polinômios $C(q)$ na equação.
 
-O modelo ARMAX também será referido de forma similar ao ARX, que será: $ARMAX(n_{a},n_{b},n_{c})$ com atraso $n_{k}$, onde $n_{k}$ é o atraso entre a entrada e a saída.
+O modelo ARMAX será referido como: $ARMAX(n_{a},n_{b},n_{c})$ com atraso $n_{k}$, onde $n_{k}$ é o atraso entre a entrada e a saída.
 
 \subsubsection{Output Error (OE)}
 
@@ -451,7 +452,7 @@ Assim como o modelo OE, o BJ também é considerado um modelo do tipo erro na sa
 
 De acordo com \textcite{hipel1977advances}, o método proposto em \textcite{mcleod1977improved} é capaz de produzir resultados satisfatórios na estimação dos parâmetros para este modelo.
 
-Embora o modelo BJ seja um dos mais flexíveis, devido à parametrização independente do sinal de entrada e do ruído, este tipo de modelo tem uma complexidade elevada na estimação de seus parâmetros e por isso não costuma ser escolhido a priori \cite{tangirala2014principles}. Neste trabalho a estimação dos modelos é feita utilizando as ferramentas disponibilizadas pelo MatLab\textsuperscript{\textregistered}, portanto, o trabalho empregado na estimação dos parâmetros não será levado em conta. Porém, é importante saber que não se deve utilizar um modelo que leve ao efeito conhecido como \textit{overfitting}, que é quando um modelo é parametrizado de tal forma que se ajuste demais aos dados utilizados na identificação, fazendo com que sua resposta para outras situações não seja satisfatória. O mesmo vale para a decisão de qual o grau que deve-se utilizar no modelo estimado.
+Embora o modelo BJ seja um dos mais flexíveis, devido à parametrização independente do sinal de entrada e do ruído, este tipo de modelo tem uma complexidade elevada na estimação de seus parâmetros e por isso não costuma ser escolhido a priori \cite{tangirala2014principles}. Neste trabalho a estimação dos modelos é feita utilizando as ferramentas disponibilizadas pelo MATLAB, portanto, o trabalho empregado na estimação dos parâmetros não será levado em conta. Porém, é importante saber que não se deve utilizar um modelo que leve ao efeito conhecido como \textit{overfitting}, que é quando um modelo é parametrizado de tal forma que se ajuste demais aos dados utilizados na identificação, fazendo com que sua resposta para outras situações não seja satisfatória. O mesmo vale para a decisão de qual o grau que deve-se utilizar no modelo estimado.
 
 \section{Trabalhos Correlatos}
 
@@ -467,9 +468,9 @@ Ambos os trabalhos foram de grande valor para esta pesquisa, pois, fornecem uma 
 
 Foi feita uma pesquisa a respeito de cada um dos três modelos de identificação de sistemas escolhidos e também sobre as formas de perturbação do sistema a fim de obter os dados necessários para utilizar tais modelos, como o PRBS ou o GBN.
 
-O software responsável por realizar os testes necessários em cada robô foi desenvolvido e devidamente integrado com o MatLab\textsuperscript{\textregistered}. Com os dados em mãos foi utilizada a ferramenta \textit{System Identification Toolbox} do MatLab\textsuperscript{\textregistered}, para gerar os modelos dinâmicos do robô. Esses modelos foram gerados a partir das três formas de modelagem estudadas anteriormente, que serão testadas a fim de determinar qual possui maior precisão em representar o comportamento do robô. 
+O software responsável por realizar os testes necessários em cada robô foi desenvolvido e devidamente integrado com o MATLAB. Com os dados em mãos foi utilizada a ferramenta \textit{System Identification Toolbox} do MATLAB, para gerar os modelos dinâmicos do robô. Esses modelos foram gerados a partir das três formas de modelagem estudadas anteriormente, que serão testadas a fim de determinar qual possui maior precisão em representar o comportamento do robô. 
 
-Foram utilizadas três métricas para determinar a adequação dos modelos gerados, sendo elas: a forma gráfica, onde é verificado se o modelo é capaz de reproduzir valores próximos dos reais para uma amostra diferente da utilizada para gera-lo; o cálculo do erro médio quadrático relativo (\textit{Mean Relative Squared Error} - MRSE) e do erro médio quadrático normalizado (\textit{normalized Root Mean Squared Error } - nRMSE) conforme as Equações \ref{eq:MRSE} e \ref{eq:nMRSE}. Ambas são métricas utilizadas na literatura e a última é calculada automaticamente pelo MatLab\textsuperscript{\textregistered} \cite{orenstein2013procedimento}.
+Foram utilizadas três métricas para determinar a adequação dos modelos gerados, sendo elas: a forma gráfica, onde é verificado se o modelo é capaz de reproduzir valores próximos dos reais para uma amostra diferente da utilizada para gera-lo; o cálculo do erro médio quadrático relativo (\textit{Mean Relative Squared Error} - MRSE) e do erro médio quadrático normalizado (\textit{normalized Root Mean Squared Error } - nRMSE) conforme as Equações \ref{eq:MRSE} e \ref{eq:nMRSE}. Ambas são métricas utilizadas na literatura e a última é calculada automaticamente pelo MATLAB \cite{orenstein2013procedimento}.
 
 \begin{equation}
 MRSE = \frac{1}{k}\sum_{i=1}^{k} \sqrt{\frac{\sum_{j=1}^{N} \hat{e}_{ij}^{2}}{\sum_{j=1}^{N} y_{ij}^{2}}}100\%
@@ -483,11 +484,11 @@ nRMSE = \Bigl(1 - \frac{\sqrt{\sum_{j=1}^{N} \hat{e}_{ij}^{2}}}{\sqrt{\sum_{j=1}
 
 Onde $ k $ é o número de saídas do sistema, $ N $ é o número de pontos medidos, $ \hat{e} $ é o erro da medida menos a previsão no instante $ j $, $ y $ é a medida no instante $ j $, $\bar{y}$ é a média do sinal de saída. Para um modelo bem ajustado aos dados, o valor do MRSE tende à $0\%$ e o nRMSE tende à $100\%$, se o nMRSE for igual à zero, isso significa que uma linha reta com o valor da média é melhor que o modelo gerado.
 
-Os modelos foram testados através das métricas estabelecidas, o procedimento foi feito utilizando o método de validação cruzada. De acordo com \textcite{ljung1987system} este método consiste em gerar o modelo a partir de um conjunto de dados, e simular a resposta do modelo utilizando um segundo conjunto de dados obtido através de um outro experimento. Para isso, serão coletadas cerca de três amostras de dados para diferentes perturbações na entrada, com uma dessas amostras serão gerados os modelos do robô, com as outras duas amostras o modelo será testado. Todos os testes citados serão feitos utilizando o MatLab\textsuperscript{\textregistered}.
+Os modelos foram testados através das métricas estabelecidas, o procedimento foi feito utilizando o método de validação cruzada. De acordo com \textcite{ljung1987system} este método consiste em gerar o modelo a partir de um conjunto de dados, e simular a resposta do modelo utilizando um segundo conjunto de dados obtido através de um outro experimento. Para isso, serão coletadas cerca de três amostras de dados para diferentes perturbações na entrada, com uma dessas amostras serão gerados os modelos do robô, com as outras duas amostras o modelo será testado. Todos os testes citados serão feitos utilizando o MATLAB.
 
-Em \textcite{ljung1987system} também é definido o método de simulação para a validação do modelo. Nesse método é feito o cálculo da resposta do modelo sem utilizar as saídas anteriores (como num modelo do tipo OE). Embora este método de validação não seja interessante no caso estudado, é importante saber que o MatLab\textsuperscript{\textregistered}, ao simular um modelo, utiliza esta técnica independentemente da estrutura utilizada, ou seja, ao simular um modelo ARX, o mesmo irá apresentar o mesmo comportamento de um modelo OE de mesma ordem. Portanto, para observar a resposta real do modelo é preciso fazer com que o MatLab\textsuperscript{\textregistered} faça a predição um passo à frente, dessa forma, a resposta do modelo será calculada usando os valores de entrada e saída anteriores.
+Em \textcite{ljung1987system} também é definido o método de simulação para a validação do modelo. Nesse método é feito o cálculo da resposta do modelo sem utilizar as saídas anteriores (como num modelo do tipo OE). Embora este método de validação não seja interessante no caso estudado, é importante saber que o MATLAB, ao simular um modelo, utiliza esta técnica independentemente da estrutura utilizada, ou seja, ao simular um modelo ARX, o mesmo irá apresentar o mesmo comportamento de um modelo OE de mesma ordem. Portanto, para observar a resposta real do modelo é preciso fazer com que o MATLAB faça a predição um passo à frente, dessa forma, a resposta do modelo será calculada usando os valores de entrada e saída anteriores.
 
-A fim de comprovar a efetividade dos modelos de FT foi feita a modelagem de um controlador Proporcional Integral Derivativo (PID), utilizando a ferramenta \textit{PIDTuner} do MatLab\textsuperscript{\textregistered}, para substituir o atual controlador de posição do robô que a equipe utiliza Proporcional Integral Derivativo (PID) \cite{ogata2002modern}. 
+A fim de comprovar a efetividade dos modelos de FT foi feita a modelagem de um controlador Proporcional Integral Derivativo (PID), utilizando a ferramenta \textit{PIDTuner} do MATLAB, para substituir o atual controlador de posição do robô que a equipe utiliza Proporcional Integral Derivativo (PID) \cite{ogata2002modern}. 
 
 \section{Normalização do Ângulo do Robô}
 
@@ -587,9 +588,9 @@ Na Figura \ref{fig:systemID} é possível ver uma imagem da interface do softwar
 	\label{fig:systemID}
 \end{figure}
 
-\subsection{Aplicativo em MatLab\textsuperscript{\textregistered} para Identificação dos Modelos}% APP DO MATLAB
+\subsection{Aplicativo em MATLAB para Identificação dos Modelos}% APP DO MATLAB
 
-Para facilitar o processo de identificação dos modelos, foi criado um aplicativo utilizando o MatLab\textsuperscript{\textregistered}. Ele é responsável por ler os dados coletados pelo software de aquisição e gerar os modelos conforme o usuário desejar. O aplicativo pode ser visto nas Figuras \ref{fig:appInt1} e \ref{fig:appInt2}.
+Para facilitar o processo de identificação dos modelos, foi criado um aplicativo utilizando o MATLAB. Ele é responsável por ler os dados coletados pelo software de aquisição e gerar os modelos conforme o usuário desejar. O aplicativo pode ser visto nas Figuras \ref{fig:appInt1} e \ref{fig:appInt2}.
 
 O aplicativo é distribuído em duas abas, a primeira (Figura \ref{fig:appInt1}) é onde é feito o carregamento dos dados do experimento realizado. Nesta aba é realizada a configuração do tempo de amostragem utilizado no experimento e também é possível visualizar os gráficos dos dados de entrada e saída do robô.
 
@@ -619,6 +620,8 @@ Todos os dados obtidos foram coletados utilizando o robô real no laboratório d
 
 Nos modelos identificados, foi considerado como sendo a saída a posição do robô $(X,Y,\theta)$ e como entrada a velocidade enviada. A velocidade medida não foi considerada devido ao ruído presente nas leituras. 
 
+Os modelos foram comparados em relação á capacidade de predição de $1$, $5$, $10$ e $20$ passos à frente, lembrando que cada passo equivale à $15 \;ms$.
+
 \subsection{Experimentos Realizados}
 
 Como dito no Capítulo \ref{sec:met}, os modelos serão comparados utilizados dados de três experimentos distintos. Com um conjunto de dados foi feita a identificação dos modelos e com os outros dois foi feita a comparação. É importante ressaltar que o coeficiente de correlação entre os sinais de entrada de todos os experimentos é menor do que $0.05$ em valor absoluto.
@@ -631,7 +634,7 @@ Os parâmetros dos sinais de entrada para cada experimento são:
 	\item Experimento \#3: Sinal GBN, probabilidades para os eixos  $X$, $Y$, $\theta$ de $0.35$, $0.35$, $0.8$ e amplitudes de $0.3\;m/s$, $0.3\;m/s$, $1.25\;rad/s$, respectivamente.
 \end{itemize}
 
-\subsection{ARX}
+\subsection{ARX}\label{sec:ARX}
 
 Para que as Figuras \ref{fig:barFitGBN_B}, \ref{fig:barFitGBN_R}, \ref{fig:barFitPRBS_B} e \ref{fig:barFitPRBS_R} não ficassem congestionadas, foram omitidas as ordens dos modelos utilizados, porém, o modelo ARX que obteve os melhores resultados foi o $ARX(6,5)$ com $n_k=6$. Portanto, os parâmetros para o modelo ARX que serão utilizados até o fim do trabalho são $n_a=6$, $n_b=5$ e $n_k=6$.
 
@@ -670,9 +673,7 @@ Para avaliar a performance do modelo ARX, foi feita a validação cruzada utiliz
 	\label{fig:MRSE_ARX}
 \end{figure}
 
-\subsubsection{Análise dos Resultados}
-
-Os modelos foram comparados em relação á capacidade de predição de $1$, $5$, $10$ e $20$ passos à frente, lembrando que cada passo equivale à $15 \;ms$.
+%\subsubsection{Análise dos Resultados}
 
 Analisando as Figuras \ref{fig:nMRSE_X_ARX_}, \ref{fig:nMRSE_Y_ARX_} e \ref{fig:nMRSE_theta_ARX_} fica evidente que a precisão do modelo decai conforme o limite de predição aumenta, este é um resultado óbvio. Entretanto, nota-se que no geral, esta perda de precisão não chega a superar cerca de $7\%$ para os eixos $X$, $Y$ e cerca de $4\%$ para o eixo $\theta$, no nMRSE.
 
@@ -684,7 +685,7 @@ Das Figuras \ref{fig:nMRSE_X_ARX_}, \ref{fig:nMRSE_Y_ARX_} e \ref{fig:nMRSE_thet
 
 Dessa forma, o melhor modelo ARX obtido foi o estimado a partir dos dados do experimento número três. Este modelo pode ser visto no Apêndice A. %\ref{ap:ARXModel}.
 
-\subsection{ARMAX}
+\subsection{ARMAX}\label{sec:ARMAX}
 
 De forma similar ao modelo ARX, a partir dos testes realizados nas Figuras \ref{fig:barFitGBN_B}, \ref{fig:barFitGBN_R}, \ref{fig:barFitPRBS_B} e \ref{fig:barFitPRBS_R} o melhor modelo ARMAX foi o $ARMAX(3,2,2)$ com $n_k=5$. Portanto, os parâmetros para o modelo ARMAX que serão utilizados até o fim do trabalho são $n_a=3$, $n_b=2$, $n_c=2$ e $n_k=5$.
 
@@ -723,9 +724,7 @@ Os modelos ARMAX também foram analisados utilizando a validação cruzada. O re
 	\label{fig:MRSE_ARMAX}
 \end{figure}
 
-\subsubsection{Análise dos Resultados}
-
-Os modelos ARMAX foram comparados em relação à capacidade de predição de $1$, $5$, $10$ e $20$ passos à frente.
+%\subsubsection{Análise dos Resultados}
 
 Analisando as Figuras \ref{fig:nMRSE_X_ARMAX_}, \ref{fig:nMRSE_Y_ARMAX_} e \ref{fig:nMRSE_theta_ARMAX_}, nota-se que a precisão dos modelos decai ao aumentar o limite de predição, para os eixos $X$, $Y$ e $\theta$ houve um decréscimo de cerca de $7\%$, $6\%$ e $3\%$, respectivamente, no nMRSE.
 
@@ -735,7 +734,39 @@ De acordo com as Figuras \ref{fig:nMRSE_X_ARMAX_}, \ref{fig:nMRSE_Y_ARMAX_} e \r
 
 Dessa forma, o melhor modelo ARMAX obtido foi o estimado a partir dos dados do experimento número três. Este modelo pode ser visto no Apêndice A.
 
-\section{Controlador de Posição Utilizando os Modelos de Função de Transferência Estimados}% CONTROLADOR
+\subsection{Comparação Entre os Modelos ARX e ARMAX Finais}
+
+Como visto nas Seções \ref{sec:ARX} e \ref{sec:ARMAX}, a partir dos gráficos gerados foi possível determinar os modelos que melhor representam o comportamento do robô. Esses modelos são aqueles que apresentaram um pequeno erro para dados desconhecidos, i.e., que não fizeram parte do processo de identificação.
+
+Enfim, como análise final basta decidir qual o formato é mais adequado para ser utilizado.
+
+Nas Figuras \ref{fig:compFinalExp1} e \ref{fig:compFinalExp2} é possível observar a resposta dos modelos identificados a partir do experimento três nos outros dois experimentos.
+
+\begin{figure}[!ht]
+	\centering
+	\caption{ Predição de $20$ passos à frente utilizando os dados do experimento um como entrada.}
+	\includegraphics[width=0.9\textwidth]{./Imagens/compFinalExp1}
+	\smallcaption{ Fonte: Autor.}
+	\label{fig:compFinalExp1}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\caption{ Predição de $20$ passos à frente utilizando os dados do experimento dois como entrada.}
+	\includegraphics[width=0.9\textwidth]{./Imagens/compFinalExp2}
+	\smallcaption{ Fonte: Autor.}
+	\label{fig:compFinalExp2}
+\end{figure}
+
+As simulações foram feitas utilizando a predição de $20$ passos, pois, este é o ponto em que a precisão dos modelos começam a decair significativamente.
+
+Na Figura \ref{fig:compFinalExp1}, nota-se um ruído considerável que não aparece na Figura \ref{fig:compFinalExp2}, isto ocorre devido à possível presença de não-linearidades que o robô apresenta em baixas velocidades. Como na maioria das vezes os robôs estão se movimentando pelo campo em velocidades superiores à $1\;m/s$, isto não é um problema.
+
+%\ref{fig:nMRSE_Y_ARX_}, \ref{fig:nMRSE_theta_ARX_}, \ref{fig:MRSE_ARX}, \ref{fig:nMRSE_X_ARMAX_}, \ref{fig:nMRSE_Y_ARMAX_}, \ref{fig:nMRSE_theta_ARMAX_}, \ref{fig:MRSE_ARMAX}, \ref{fig:compFinalExp1}
+
+Analisando as Figuras \ref{fig:nMRSE_X_ARX_} a \ref{fig:compFinalExp2} é possível afirmar que a precisão dos modelos ARX e ARMAX são muito próximas no geral, são poucos casos em que um modelo tem mais de $1\%$ de diferença para o outro, tanto no nMRSE quanto no MRSE. Portanto, de acordo com as métricas estabelecidas, ambos os modelos são capazes de representar fielmente o comportamento do robô. Uma forma de desempatar esta escolha é levar em conta a complexidade do modelo. Embora o modelo ARX apresente praticamente a mesma performance do modelo ARMAX, a sua complexidade é muito maior, seus polinômios tem ordens de $6$ a $5$, enquanto que o modelo ARMAX possui polinômios de ordem $3$ a $2$. Dessa forma, o modelo mais apropriado para uso é o ARMAX, devido ao seu alto nMRSE, baixo MRSE e baixa ordem dos polinômios A,B e C.
+
+\section{Controlador de Posição Utilizando os Modelos de FT Estimados}% CONTROLADOR
 % VARIACOES DE UM ROBO PARA OUTRO
 
 Ao utilizar os modelos ARX e ARMAX é possível modelar de forma satisfatória diversos tipos de processos, porém, para projetar um controlador utilizando este tipo de modelo não é uma tarefa tão simples quanto a identificação dos mesmos. Por esse motivo, o terceiro formato de modelo escolhido foi a FT. Embora não seja possível modelar o robô como sendo um sistema MIMO, o uso da FT traz grande facilidade na hora de projetar controladores simples, mas eficazes.
@@ -756,7 +787,7 @@ Na Figura \ref{fig:inputDeg}, é possível ver os dados obtidos após realizar a
 
 \subsection{Identificação das Funções de Transferência}
 
-Um cuidado especial que deve ser tomado ao estimar modelos de FT é que é importante que os dados iniciem sempre do zero, ou seja, as condições iniciais devem ser nulas. Embora o MatLab\textsuperscript{\textregistered} tenha a opção de utilizar condições iniciais não nulas, será mais simples de trabalhar com o modelo na hora de projetar o controlador caso as mesmas sejam nulas.
+Um cuidado especial que deve ser tomado ao estimar modelos de FT é que é importante que os dados iniciem sempre do zero, ou seja, as condições iniciais devem ser nulas. Embora o MATLAB tenha a opção de utilizar condições iniciais não nulas, será mais simples de trabalhar com o modelo na hora de projetar o controlador caso as mesmas sejam nulas.
 
 Após realizar a resposta ao degrau e ajustar os dados obtidos, para identificar os modelos basta definir quantidade de polos e zeros que a FT irá possuir. De forma similar à escolha da ordem dos polinômios nos modelos ARX e ARMAX, esta tarefa consiste de tentativa e erro até encontrar uma quantidade adequada de polos e zeros que represente de forma satisfatória o sistema. Porém, de forma geral, os sistemas costumam possuir entre um e três polos no máximo. Com isso em mente, realizando poucos testes foi possível determinar que ambos os eixos do robô podem ser modelados como sendo funções de transferência de dois polos e nenhum zero.
 
@@ -792,7 +823,7 @@ Nas Equações \eqref{eq:tfDiscX}, \eqref{eq:tfDiscY} e \eqref{eq:tfDiscTheta} �
 
 Com as funções de transferência estimadas é possível realizar o projeto dos controladores de posição do robô. 
 
-O controlador a ser projetado é o PID. Ele foi escolhido por ser um controlador robusto e por ser facilmente calibrado utilizando o MatLab\textsuperscript{\textregistered} \cite{ogata2002modern}.
+O controlador a ser projetado é o PID. Ele foi escolhido por ser um controlador robusto e por ser facilmente calibrado utilizando o MATLAB \cite{ogata2002modern}.
 
 Para projetar o controlador, a maneira mais simples é montar o diagrama de blocos do sistema no \textit{Simulink}. O diagrama feito para o eixo $X$ pode ser visto na Figura \ref{fig:PIDTunBlockDiag}, para os outros eixos o diagrama é o mesmo, com exceção dos parâmetros da FT.
 
@@ -848,58 +879,115 @@ Vale a pena lembrar que, no caso do projeto de um MPC, a capacidade de previsão
 
 \chapter{Conclusão}
 
+O objetivo deste trabalho foi desenvolver um software de aquisição de dados para a aquisição dos modelos dinâmicos de um robô móvel omnidirecional da categoria SSL e realizar a identificação deste modelo utilizando a técnica de identificação de sistemas. Para isso, foi feita a apresentação dos formatos de modelos clássicos da técnica de identificação de sistemas, que são: FT, ARX, ARMAX, OE e BJ, e dos tipos de sinais comumente utilizados, PRBS e GBN.
+
+Utilizando o nMRSE e o MRSE foi possível analisar a performance de diversas parametrizações de modelos e de sinais de entrada, a fim de determinar qual a ordem de modelo e parametrização do sinal de entrada, de forma a obter um modelo com a melhor precisão possível.
+
+A partir do estudo realizado foi definido que os modelos testados seriam: ARX, ARMAX e FT. Com isso, o modelo ARMAX mostrou-se como sendo o melhor para modelar o comportamento do robô. 
+
+O modelo de FT teve sua eficiência comprovada ao utilizá-lo no projeto de um controlador PID para a posição do robô, que proporcionou uma grande melhora no desempenho dos robôs da equipe RoboFEI. 
 
 \appendix
 \chapter{Modelo ARX}
 \label{ap:ARXModel}
 
-%\scalebox{1}[0.5]{
-%\rotatebox{90}
-%{
-%\begin{equation}
-%	$\left(\begin{array}{ccc}  1 - 0.885 q^{-1} - 0.2112 q^{-2} - 0.1299 q^{-3} + 0.03548 q^{-4} + 0.09406 q^{-5} + 0.09639 q^{-6} &  -0.003627 q^{-1} - 0.006891 q^{-2} + 0.03206 q^{-3} - 0.02135 q^{-4} + 0.01324 q^{-5} - 0.01332 q^{-6} &  -0.0008738 q^{-1} + 0.0004977 q^{-2} - 0.001596 q^{-3} + 0.0004087 q^{-4} + 0.002459 q^{-5} - 0.00089 q^{-6} \\  0.003293 q^{-1} - 0.01111 q^{-2} + 0.003368 q^{-3} - 0.02681 q^{-4} + 0.04446 q^{-5} - 0.0129 q^{-6} &  1 - 0.8801 q^{-1} - 0.2551 q^{-2} - 0.06401 q^{-3} + 0.005209 q^{-4} + 0.1147 q^{-5} + 0.07914 q^{-6} &  -0.001853 q^{-1} + 0.002451 q^{-2} - 0.0006699 q^{-3} + 0.001535 q^{-4} + 0.0005743 q^{-5} - 0.002047 q^{-6} \\  0.1802 q^{-1} - 0.01453 q^{-2} - 0.2173 q^{-3} + 0.1742 q^{-4} - 0.2167 q^{-5} + 0.09335 q^{-6} &  -0.0952 q^{-1} - 0.05093 q^{-2} + 0.1958 q^{-3} - 0.09866 q^{-4} + 0.1859 q^{-5} - 0.1356 q^{-6} &  1 - 1.123 q^{-1} - 0.09982 q^{-2} + 0.0936 q^{-3} + 0.09172 q^{-4} + 0.04044 q^{-5} - 0.002777 q^{-6} \end{array}\right) \times \left(\begin{array}{c} x(k)\\ y(k)\\ \theta(k) \end{array}\right) = \\ \left(\begin{array}{ccc}  0.0006201 q^{-6} + 0.0009395 q^{-7} + 0.0008685 q^{-8} + 0.001479 q^{-9} + 0.001719 q^{-10} &  -6.138e-05 q^{-6} + 0.0004715 q^{-7} + 0.0001788 q^{-8} - 1.466e-05 q^{-9} + 0.0002167 q^{-10} &  -1.85e-05 q^{-6} - 1.672e-05 q^{-7} + 6.551e-05 q^{-8} + 8.555e-06 q^{-9} - 5.865e-05 q^{-10} \\  0.0003192 q^{-6} - 3.809e-05 q^{-7} - 5.706e-05 q^{-8} + 0.0002062 q^{-9} - 9.036e-05 q^{-10} &  0.0007866 q^{-6} + 0.000446 q^{-7} + 0.001708 q^{-8} + 0.001527 q^{-9} + 0.001262 q^{-10} &  -2.034e-05 q^{-6} + 2.992e-05 q^{-7} - 1.636e-05 q^{-8} + 4.124e-05 q^{-9} - 5.365e-05 q^{-10} \\  0.0008151 q^{-6} + 0.001802 q^{-7} - 0.001527 q^{-8} + 0.002741 q^{-9} - 0.001456 q^{-10} &  0.0002854 q^{-6} + 0.001733 q^{-7} - 0.003848 q^{-8} + 0.001635 q^{-9} - 0.0001987 q^{-10} &  0.002228 q^{-6} + 0.001693 q^{-7} + 0.001636 q^{-8} + 0.0008824 q^{-9} + 0.0001856 q^{-10} \end{array}\right) \times \left(\begin{array}{c} u_{x}(k)\\ u_{y}(k)\\ u_{\theta}(k) \end{array}\right)$
-%\end{equation}
-%
-%}
-%}	
+\begin{equation}
+\begin{split}
+\begin{bmatrix}
+a_{11} & a_{12} & a_{13}\\ 
+a_{21} & a_{22} & a_{23}\\ 
+a_{31} & a_{32} & a_{33}
+\end{bmatrix}
+\times
+\begin{bmatrix}
+x(k)\\ 
+y(k)\\ 
+\theta(k)
+\end{bmatrix} 
+= 
+\begin{bmatrix}
+b_{11} & b_{12} & b_{13}\\ 
+b_{21} & b_{22} & b_{23}\\ 
+b_{31} & b_{32} & b_{33}
+\end{bmatrix}
+\times
+\begin{bmatrix}
+u_{x}(k)\\ 
+u_{y}(k)\\ 
+u_{\theta}(k)
+\end{bmatrix}
++ 
+\begin{bmatrix}
+v_{x}(k)\\ 
+v_{y}(k)\\ 
+v_{\theta}(k)
+\end{bmatrix}
+\end{split}
+\end{equation}
 
-%\scalebox{1}[0.5]{
-%\rotatebox{90}{
-%	\parbox{\textheight}{\begin{equation}
-%	\begin{split}
-%	\begin{bmatrix}
-%	1 - 0.885 q^{-1} - 0.2112 q^{-2} - 0.1299 q^{-3} + 0.03548 q^{-4} + 0.09406 q^{-5} + 0.09639 q^{-6} &  -0.003627 q^{-1} - 0.006891 q^{-2} + 0.03206 q^{-3} - 0.02135 q^{-4} + 0.01324 q^{-5} - 0.01332 q^{-6} &  -0.0008738 q^{-1} + 0.0004977 q^{-2} - 0.001596 q^{-3} + 0.0004087 q^{-4} + 0.002459 q^{-5} - 0.00089 q^{-6} \\  
-%	0.003293 q^{-1} - 0.01111 q^{-2} + 0.003368 q^{-3} - 0.02681 q^{-4} + 0.04446 q^{-5} - 0.0129 q^{-6} &  1 - 0.8801 q^{-1} - 0.2551 q^{-2} - 0.06401 q^{-3} + 0.005209 q^{-4} + 0.1147 q^{-5} + 0.07914 q^{-6} &  -0.001853 q^{-1} + 0.002451 q^{-2} - 0.0006699 q^{-3} + 0.001535 q^{-4} + 0.0005743 q^{-5} - 0.002047 q^{-6} \\  
-%	0.1802 q^{-1} - 0.01453 q^{-2} - 0.2173 q^{-3} + 0.1742 q^{-4} - 0.2167 q^{-5} + 0.09335 q^{-6} &  -0.0952 q^{-1} - 0.05093 q^{-2} + 0.1958 q^{-3} - 0.09866 q^{-4} + 0.1859 q^{-5} - 0.1356 q^{-6} &  1 - 1.123 q^{-1} - 0.09982 q^{-2} + 0.0936 q^{-3} + 0.09172 q^{-4} + 0.04044 q^{-5} - 0.002777 q^{-6}
-%	\end{bmatrix}
-%	\times
-%	\begin{bmatrix}
-%	x(k)\\ 
-%	y(k)\\ 
-%	\theta(k)
-%	\end{bmatrix} 
-%	= \\
-%	\begin{bmatrix}
-%	1+b_{1_{x}}q^{-1}+b_{2_{x}}q^{-2} & 0+b_{3_{x}}q^{-1}+b_{4_{x}}q^{-2} & 0+b_{5_{x}}q^{-1}+b_{6_{x}}q^{-2}\\ 
-%	0+b_{1_{y}}q^{-1}+b_{2_{y}}q^{-2} & 1+b_{3_{y}}q^{-1}+b_{4_{y}}q^{-2} & 0+b_{5_{y}}q^{-1}+b_{6_{y}}q^{-2}\\ 
-%	0+b_{1_{\theta}}q^{-1}+b_{2_{\theta}}q^{-2} & 0+b_{3_{\theta}}q^{-1}+b_{4_{\theta}}q^{-2} & 1+b_{5_{\theta}}q^{-1}+b_{6_{\theta}}q^{-2}
-%	\end{bmatrix}
-%	\times
-%	\begin{bmatrix}
-%	u_{x}(k)\\ 
-%	u_{y}(k)\\ 
-%	u_{\theta}(k)
-%	\end{bmatrix}
-%	+ \\
-%	\begin{bmatrix}
-%	v_{x}(k)\\ 
-%	v_{y}(k)\\ 
-%	v_{\theta}(k)
-%	\end{bmatrix}
-%	\end{split}
-%	\end{equation}}
-%}
-%}
+Onde,
+
+\begin{align*}
+	a_{11} &= 1 + (- 885 q^{-1} - 211.2 q^{-2} - 129.9 q^{-3} + 35.48 q^{-4} + 94.06 q^{-5} + 96.39 q^{-6})\times \num{1E-3}\\
+	a_{12} &= (-3.627 q^{-1} - 6.891 q^{-2} + 32.06 q^{-3} - 21.35 q^{-4} + 13.24 q^{-5} - 13.32 q^{-6})\times \num{1E-3}\\
+	a_{13} &= (-0.8738 q^{-1} + 0.4977 q^{-2} - 1.596 q^{-3} + 0.4087 q^{-4} + 2.459 q^{-5} - 0.89 q^{-6})\times \num{1E-3}\\
+	a_{21} &= (3.293 q^{-1} - 11.11 q^{-2} + 3.368 q^{-3} - 26.81 q^{-4} + 44.46 q^{-5} - 12.9 q^{-6})\times \num{1E-3}\\
+	a_{22} &=  1 + (- 880.1 q^{-1} - 255.1 q^{-2} - 64.01 q^{-3} + 5.209 q^{-4} + 114.7 q^{-5} + 79.14 q^{-6})\times \num{1E-3}\\
+	a_{23} &= (-1.853 q^{-1} + 2.451 q^{-2} - 0.6699 q^{-3} + 1.535 q^{-4} + 0.5743 q^{-5} - 2.047 q^{-6})\times \num{1E-3}\\
+	a_{31} &= (180.2 q^{-1} - 14.53 q^{-2} - 217.3 q^{-3} + 174.2 q^{-4} - 216.7 q^{-5} + 93.35 q^{-6})\times \num{1E-3}\\
+	a_{32} &= (-95.2 q^{-1} - 50.93 q^{-2} + 195.8 q^{-3} - 98.66 q^{-4} + 185.9 q^{-5} - 135.6 q^{-6})\times \num{1E-3}\\
+	a_{33} &= 1 + ( - 1123 q^{-1} - 99.82 q^{-2} + 93.6 q^{-3} + 91.72 q^{-4} + 40.44 q^{-5} - 2.777 q^{-6})\times \num{1E-3}\\
+\end{align*}
+
+\begin{align*}
+b_{11} &= (0.6201 q^{-6} + 0.9395 q^{-7} + 0.8685 q^{-8} + 1.479 q^{-9} + 1.719 q^{-10})\times \num{1E-3} \\
+b_{12} &= (-0.06138 q^{-6} + 0.4715 q^{-7} + 0.1788 q^{-8} - 0.01466e-02 q^{-9} + 0.2167 q^{-10})\times \num{1E-3} \\
+b_{13} &= ( -0.0185 q^{-6} - 0.01672 q^{-7} + 0.06551 q^{-8} + 0.008555 q^{-9} - 0.05865 q^{-10})\times \num{1E-3} \\
+b_{21} &= ( 0.3192 q^{-6} - 0.03809 q^{-7} - 0.05706 q^{-8} + 0.2062 q^{-9} - 0.09036 q^{-10})\times \num{1E-3} \\
+b_{22} &= (  0.7866 q^{-6} + 0.446 q^{-7} + 1.708 q^{-8} + 1.527 q^{-9} + 1.262 q^{-10})\times \num{1E-3} \\
+b_{23} &= ( -0.02034 q^{-6} + 0.02992 q^{-7} - 0.01636 q^{-8} + 0.04124 q^{-9} - 0.05365 q^{-10})\times \num{1E-3} \\
+b_{31} &= ( 0.8151 q^{-6} + 1.802 q^{-7} - 1.527 q^{-8} + 2.741 q^{-9} - 1.456 q^{-10})\times \num{1E-3} \\
+b_{32} &= ( 0.2854 q^{-6} + 1.733 q^{-7} - 3.848 q^{-8} + 1.635 q^{-9} - 0.1987 q^{-10})\times \num{1E-3} \\
+b_{33} &= ( 2.228 q^{-6} + 1.693 q^{-7} + 1.636 q^{-8} + 0.8824 q^{-9} + 0.1856 q^{-10})\times \num{1E-3} \\
+\end{align*}
+
+\scalebox{1}[1]{
+\rotatebox{90}{
+	\parbox{\textheight}{\begin{equation}
+	\begin{split}
+	\begin{bmatrix}
+	 &   &  \\  
+	 &  &  \\  
+	 &   &  
+	\end{bmatrix}
+	\times
+	\begin{bmatrix}
+	x(k)\\ 
+	y(k)\\ 
+	\theta(k)
+	\end{bmatrix} 
+	= \\
+	\begin{bmatrix}
+	1+b_{1_{x}}q^{-1}+b_{2_{x}}q^{-2} & 0+b_{3_{x}}q^{-1}+b_{4_{x}}q^{-2} & 0+b_{5_{x}}q^{-1}+b_{6_{x}}q^{-2}\\ 
+	0+b_{1_{y}}q^{-1}+b_{2_{y}}q^{-2} & 1+b_{3_{y}}q^{-1}+b_{4_{y}}q^{-2} & 0+b_{5_{y}}q^{-1}+b_{6_{y}}q^{-2}\\ 
+	0+b_{1_{\theta}}q^{-1}+b_{2_{\theta}}q^{-2} & 0+b_{3_{\theta}}q^{-1}+b_{4_{\theta}}q^{-2} & 1+b_{5_{\theta}}q^{-1}+b_{6_{\theta}}q^{-2}
+	\end{bmatrix}
+	\times
+	\begin{bmatrix}
+	u_{x}(k)\\ 
+	u_{y}(k)\\ 
+	u_{\theta}(k)
+	\end{bmatrix}
+	+ \\
+	\begin{bmatrix}
+	v_{x}(k)\\ 
+	v_{y}(k)\\ 
+	v_{\theta}(k)
+	\end{bmatrix}
+	\end{split}
+	\end{equation}}
+}
+}
 
 \chapter{Modelo ARMAX}
 \label{ap:ARMAXmodel}

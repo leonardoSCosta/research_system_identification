@@ -24,20 +24,19 @@
 \BOOKMARK [2][-]{subsection.4.1.1}{GBN}{section.4.1}% 24
 \BOOKMARK [2][-]{subsection.4.1.2}{PRBS}{section.4.1}% 25
 \BOOKMARK [1][-]{section.4.2}{Software de Aquisi\347\343o de Dados}{chapter.4}% 26
-\BOOKMARK [2][-]{subsection.4.2.1}{Aplicativo em MatLab\256 para Identifica\347\343o dos Modelos}{section.4.2}% 27
+\BOOKMARK [2][-]{subsection.4.2.1}{Aplicativo em MATLAB para Identifica\347\343o dos Modelos}{section.4.2}% 27
 \BOOKMARK [1][-]{section.4.3}{Modelos ARX e ARMAX}{chapter.4}% 28
 \BOOKMARK [2][-]{subsection.4.3.1}{Experimentos Realizados}{section.4.3}% 29
 \BOOKMARK [2][-]{subsection.4.3.2}{ARX}{section.4.3}% 30
-\BOOKMARK [3][-]{subsubsection.4.3.2.1}{An\341lise dos Resultados}{subsection.4.3.2}% 31
-\BOOKMARK [2][-]{subsection.4.3.3}{ARMAX}{section.4.3}% 32
-\BOOKMARK [3][-]{subsubsection.4.3.3.1}{An\341lise dos Resultados}{subsection.4.3.3}% 33
-\BOOKMARK [1][-]{section.4.4}{Controlador de Posi\347\343o Utilizando os Modelos de Fun\347\343o de Transfer\352ncia Estimados}{chapter.4}% 34
-\BOOKMARK [2][-]{subsection.4.4.1}{Sinal de Entrada}{section.4.4}% 35
-\BOOKMARK [2][-]{subsection.4.4.2}{Identifica\347\343o das Fun\347\365es de Transfer\352ncia}{section.4.4}% 36
-\BOOKMARK [2][-]{subsection.4.4.3}{Projeto do Controlador de Posi\347\343o}{section.4.4}% 37
-\BOOKMARK [2][-]{subsection.4.4.4}{Implementa\347\343o do Controlador}{section.4.4}% 38
-\BOOKMARK [2][-]{subsection.4.4.5}{Resultados}{section.4.4}% 39
-\BOOKMARK [0][-]{chapter.5}{Conclus\343o}{}% 40
-\BOOKMARK [0][-]{section*.35}{ AP\312NDICE A \205 Modelo ARX}{}% 41
-\BOOKMARK [0][-]{section*.36}{ AP\312NDICE B \205 Modelo ARMAX}{}% 42
-\BOOKMARK [0][-]{section*.38}{ REFER\312NCIAS}{}% 43
+\BOOKMARK [2][-]{subsection.4.3.3}{ARMAX}{section.4.3}% 31
+\BOOKMARK [2][-]{subsection.4.3.4}{Compara\347\343o Entre os Modelos ARX e ARMAX Finais}{section.4.3}% 32
+\BOOKMARK [1][-]{section.4.4}{Controlador de Posi\347\343o Utilizando os Modelos de FT Estimados}{chapter.4}% 33
+\BOOKMARK [2][-]{subsection.4.4.1}{Sinal de Entrada}{section.4.4}% 34
+\BOOKMARK [2][-]{subsection.4.4.2}{Identifica\347\343o das Fun\347\365es de Transfer\352ncia}{section.4.4}% 35
+\BOOKMARK [2][-]{subsection.4.4.3}{Projeto do Controlador de Posi\347\343o}{section.4.4}% 36
+\BOOKMARK [2][-]{subsection.4.4.4}{Implementa\347\343o do Controlador}{section.4.4}% 37
+\BOOKMARK [2][-]{subsection.4.4.5}{Resultados}{section.4.4}% 38
+\BOOKMARK [0][-]{chapter.5}{Conclus\343o}{}% 39
+\BOOKMARK [0][-]{section*.37}{ AP\312NDICE A \205 Modelo ARX}{}% 40
+\BOOKMARK [0][-]{section*.38}{ AP\312NDICE B \205 Modelo ARMAX}{}% 41
+\BOOKMARK [0][-]{section*.40}{ REFER\312NCIAS}{}% 42

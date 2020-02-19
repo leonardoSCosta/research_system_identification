@@ -1,10 +1,10 @@
-close all;% clc; %clear; 
+close all; clc; %clear; 
 %% Definição dos experimentos
-Enderecos = cell(3,1);
-endBase = uigetdir(pwd,"Select the folder containing the experiment data");
-Enderecos{1} = {endBase + "/PRBS_0/Data_"};
-Enderecos{2} = {endBase + "/PRBS_1/Data_"};
-Enderecos{3} = {endBase + "/GBN_70/Data_"};
+% Enderecos = cell(3,1);
+% endBase = uigetdir(pwd,"Select the folder containing the experiment data");
+% Enderecos{1} = {endBase + "/PRBS_0/Data_"};
+% Enderecos{2} = {endBase + "/PRBS_1/Data_"};
+% Enderecos{3} = {endBase + "/GBN_70/Data_"};
 
 %% Leitura dos experimentos
 expData = cell(3,1);
@@ -59,13 +59,13 @@ arxModel = arx(expData{expForIdent}, ...
 arxModel.Name = strcat("Arx(", string(ordensARX(1)) , ",",...
                                string(ordensARX(2)) , ") with nK = ",...
                                string(ordensARX(3)) );
-%% Compara os modelos
-%     for i=1:3
-%         figure;                      
-%         compare(expData{i}, arxModel, armaxModel, 10);
-%         xlim([0 expLength(i)*15e-3])
-%         grid on;  
-%     end
+% Compara os modelos
+    for i=1:3
+        figure('Name',strcat("Experimento ", string(i)),'NumberTitle','off');                      
+        compare(expData{i}, arxModel, armaxModel, 20);
+        xlim([0 expLength(i)*15e-3])
+        grid on;  
+    end
 %% Calculo do MRSE
 valMRSEarx    = zeros(3,4);
 valMRSEarmax  = zeros(3,4);
@@ -104,21 +104,25 @@ nPred = [1,5,10,20];
 fitARX = convertFit(valNMRSEarx, 3*length(nPred), 3);
 fitARMAX = convertFit(valNMRSEarmax, 3*length(nPred), 3);
 
-writematrix(fitARX,"fitARX" + string(expForIdent) + "_.csv",'Delimiter',',');
-writematrix(fitARMAX,"fitARMAX" + string(expForIdent) + "_.csv",'Delimiter',',');
+writematrix(fitARX,"fitARX" + string(expForIdent) + "_.csv",...
+    'Delimiter', ',');
+writematrix(fitARMAX,"fitARMAX" + string(expForIdent) + "_.csv",...
+    'Delimiter', ',');
 
-writematrix(valMRSEarx,"mrseARX" + string(expForIdent) + "_.csv",'Delimiter',',');
-writematrix(valMRSEarmax,"mrseARMAX" + string(expForIdent) + "_.csv",'Delimiter',',');
-
-arxName = " $ARX(" + join(string(ordensARX(1:end-1)), ",") + ...
-    ")$ com $n_k=" + string(ordensARX(end)) + "$";
-armaxName =  " $ARMAX(" + join(string(ordensARMAX(1:end-1)), ",") + ...
-    ")$ com $n_k=" + string(ordensARMAX(end)) + "$";
-plotBoxPlot(cell2mat(valNMRSEarx), arxName);
-plotBoxPlot(cell2mat(valNMRSEarmax), armaxName);
-
-plotMRSE(valMRSEarx', arxName);
-plotMRSE(valMRSEarmax', armaxName);
+writematrix(valMRSEarx,"mrseARX" + string(expForIdent) + "_.csv",...
+    'Delimiter', ',');
+writematrix(valMRSEarmax,"mrseARMAX" + string(expForIdent) + "_.csv",...
+    'Delimiter', ',');
+% 
+% arxName = " $ARX(" + join(string(ordensARX(1:end-1)), ",") + ...
+%     ")$ com $n_k=" + string(ordensARX(end)) + "$";
+% armaxName =  " $ARMAX(" + join(string(ordensARMAX(1:end-1)), ",") + ...
+%     ")$ com $n_k=" + string(ordensARMAX(end)) + "$";
+% plotBoxPlot(cell2mat(valNMRSEarx), arxName);
+% plotBoxPlot(cell2mat(valNMRSEarmax), armaxName);
+% 
+% plotMRSE(valMRSEarx', arxName);
+% plotMRSE(valMRSEarmax', armaxName);
 %% Verificação de correlação
     for i=1:3
         inpData_1 = get(expData{i}, 'InputData');
