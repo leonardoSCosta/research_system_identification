@@ -891,6 +891,8 @@ O modelo de FT teve sua eficiência comprovada ao utilizá-lo no projeto de um c
 \chapter{Modelo ARX}
 \label{ap:ARXModel}
 
+Este apêndice apresenta o modelo ARX obtido neste trabalho.
+
 \begin{equation}
 \begin{split}
 \begin{bmatrix}
@@ -951,58 +953,82 @@ b_{32} &= ( 0.2854 q^{-6} + 1.733 q^{-7} - 3.848 q^{-8} + 1.635 q^{-9} - 0.1987 
 b_{33} &= ( 2.228 q^{-6} + 1.693 q^{-7} + 1.636 q^{-8} + 0.8824 q^{-9} + 0.1856 q^{-10})\times \num{1E-3} \\
 \end{align*}
 
-\scalebox{1}[1]{
-\rotatebox{90}{
-	\parbox{\textheight}{\begin{equation}
-	\begin{split}
-	\begin{bmatrix}
-	 &   &  \\  
-	 &  &  \\  
-	 &   &  
-	\end{bmatrix}
-	\times
-	\begin{bmatrix}
-	x(k)\\ 
-	y(k)\\ 
-	\theta(k)
-	\end{bmatrix} 
-	= \\
-	\begin{bmatrix}
-	1+b_{1_{x}}q^{-1}+b_{2_{x}}q^{-2} & 0+b_{3_{x}}q^{-1}+b_{4_{x}}q^{-2} & 0+b_{5_{x}}q^{-1}+b_{6_{x}}q^{-2}\\ 
-	0+b_{1_{y}}q^{-1}+b_{2_{y}}q^{-2} & 1+b_{3_{y}}q^{-1}+b_{4_{y}}q^{-2} & 0+b_{5_{y}}q^{-1}+b_{6_{y}}q^{-2}\\ 
-	0+b_{1_{\theta}}q^{-1}+b_{2_{\theta}}q^{-2} & 0+b_{3_{\theta}}q^{-1}+b_{4_{\theta}}q^{-2} & 1+b_{5_{\theta}}q^{-1}+b_{6_{\theta}}q^{-2}
-	\end{bmatrix}
-	\times
-	\begin{bmatrix}
-	u_{x}(k)\\ 
-	u_{y}(k)\\ 
-	u_{\theta}(k)
-	\end{bmatrix}
-	+ \\
-	\begin{bmatrix}
-	v_{x}(k)\\ 
-	v_{y}(k)\\ 
-	v_{\theta}(k)
-	\end{bmatrix}
-	\end{split}
-	\end{equation}}
-}
-}
-
 \chapter{Modelo ARMAX}
 \label{ap:ARMAXmodel}
 
-%$\left(\begin{array}{ccc}  1 - 2.238 q^{-1} + 1.577 q^{-2} - 0.339 q^{-3} &  -0.009126 q^{-1} + 0.02219 q^{-2} - 0.01303 q^{-3} &  0.01187 q^{-1} - 0.01945 q^{-2} + 0.007578 q^{-3} \\  -0.01716 q^{-1} + 0.02858 q^{-2} - 0.01137 q^{-3} &  1 - 2.307 q^{-1} + 1.709 q^{-2} - 0.4021 q^{-3} &  -0.009473 q^{-1} + 0.02006 q^{-2} - 0.01059 q^{-3} \\  0.3336 q^{-1} - 0.6256 q^{-2} + 0.2918 q^{-3} &  -0.12 q^{-1} + 0.2246 q^{-2} - 0.1041 q^{-3} &  1 - 2.372 q^{-1} + 1.888 q^{-2} - 0.5161 q^{-3} \end{array}\right) \times \left(\begin{array}{c} x(k)\\ y(k)\\ \theta(k) \end{array}\right) = 
-%\left(\begin{array}{ccc}  -0.0007504 q^{-5} + 0.001807 q^{-6} &  -0.0001105 q^{-5} + 0.0002622 q^{-6} &  -5.317e-05 q^{-5} + 8.376e-05 q^{-6} \\  6.64e-05 q^{-5} - 1.362e-05 q^{-6} &  -0.0005729 q^{-5} + 0.001574 q^{-6} &  1.179e-05 q^{-5} - 2.555e-05 q^{-6} \\  0.0005984 q^{-5} + 0.0001707 q^{-6} &  0.0003465 q^{-5} - 0.0003667 q^{-6} &  0.000616 q^{-5} + 0.001062 q^{-6} \end{array}\right) \times \left(\begin{array}{c} u_{x}(k)\\ u_{y}(k)\\ u_{\theta}(k) \end{array}\right) + 
-%\left(\begin{array}{ccc}  1 - 1.325 q^{-1} + 0.5609 q^{-2} \\  1 - 1.397 q^{-1} + 0.6124 q^{-2} \\  1 - 1.221 q^{-1} + 0.5131 q^{-2} \end{array}\right) \times \left(\begin{array}{c} e_{x}(k)\\ e_{y}(k)\\ e_{\theta}(k) \end{array}\right)$
+Este apêndice apresenta o modelo ARMAX obtido neste trabalho.
 
-\begin{figure}[!ht]
-	\centering
-	\caption{ Modelo ARMAX Final.}
-	\includegraphics[width=1\textheight, angle=90]{./Imagens/modeloARMAX}
-	\smallcaption{ Fonte: Autor.}
-	\label{fig:modeloARMAX}
-\end{figure}
+\begin{equation}
+\begin{split}
+\begin{bmatrix}
+a_{11} & a_{12} & a_{13}\\ 
+a_{21} & a_{22} & a_{23}\\ 
+a_{31} & a_{32} & a_{33}
+\end{bmatrix}
+\times
+\begin{bmatrix}
+x(k)\\ 
+y(k)\\ 
+\theta(k)
+\end{bmatrix} 
+= 
+\begin{bmatrix}
+b_{11} & b_{12} & b_{13}\\ 
+b_{21} & b_{22} & b_{23}\\ 
+b_{31} & b_{32} & b_{33}
+\end{bmatrix}
+\times
+\begin{bmatrix}
+u_{x}(k)\\ 
+u_{y}(k)\\ 
+u_{\theta}(k)
+\end{bmatrix}
++ 
+\begin{bmatrix}
+c_{1} \\ 
+c_{2} \\ 
+c_{3}
+\end{bmatrix}
+\times
+\begin{bmatrix}
+v_{x}(k)\\ 
+v_{y}(k)\\ 
+v_{\theta}(k)
+\end{bmatrix}
+\end{split}
+\end{equation}
+
+Onde,
+
+\begin{align*}
+a_{11} &=  1 - 2.238 q^{-1} + 1.577 q^{-2} - 0.339 q^{-3}    \\
+a_{12} &= -0.009126 q^{-1} + 0.02219 q^{-2} - 0.01303 q^{-3} \\
+a_{13} &= 0.01187 q^{-1} - 0.01945 q^{-2} + 0.007578 q^{-3}  \\
+a_{21} &= -0.01716 q^{-1} + 0.02858 q^{-2} - 0.01137 q^{-3}  \\
+a_{22} &=   1 - 2.307 q^{-1} + 1.709 q^{-2} - 0.4021 q^{-3}  \\
+a_{23} &= -0.009473 q^{-1} + 0.02006 q^{-2} - 0.01059 q^{-3} \\
+a_{31} &= 0.3336 q^{-1} - 0.6256 q^{-2} + 0.2918 q^{-3}      \\
+a_{32} &= -0.12 q^{-1} + 0.2246 q^{-2} - 0.1041 q^{-3}       \\
+a_{33} &= 1 - 2.372 q^{-1} + 1.888 q^{-2} - 0.5161 q^{-3}    \\
+\end{align*}
+
+\begin{align*}
+b_{11} &= -0.0007504 q^{-5} + 0.001807 q^{-6}  \\
+b_{12} &= -0.0001105 q^{-5} + 0.0002622 q^{-6} \\
+b_{13} &= -5.317e-05 q^{-5} + 8.376e-05 q^{-6} \\
+b_{21} &= 6.64e-05 q^{-5} - 1.362e-05 q^{-6}   \\
+b_{22} &= -0.0005729 q^{-5} + 0.001574 q^{-6}  \\
+b_{23} &= 1.179e-05 q^{-5} - 2.555e-05 q^{-6}  \\
+b_{31} &= 0.0005984 q^{-5} + 0.0001707 q^{-6}  \\
+b_{32} &= 0.0003465 q^{-5} - 0.0003667 q^{-6}  \\
+b_{33} &= 0.000616 q^{-5} + 0.001062 q^{-6}    \\
+\end{align*}
+
+\begin{align*}
+c_{1} &= 1 - 1.325 q^{-1} + 0.5609 q^{-2} \\
+c_{2} &= 1 - 1.397 q^{-1} + 0.6124 q^{-2} \\
+c_{3} &= 1 - 1.221 q^{-1} + 0.5131 q^{-2} \\
+\end{align*}
 
 \printbibliography
 
