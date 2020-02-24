@@ -23,7 +23,7 @@ Endereco = uigetdir(pwd,"Select the folder containing the experiment data");
 %% Cria as estruturas de dados para usar na identificação dos modelos
 sampleTime = (Tempo(end)-Tempo(1))/length(Tempo);
 disp(sampleTime)
-XRobo = iddata([PosXX,PosYY,Angle],[VelX,VelY,VelW],sampleTime);
+XRobo = iddata([PosXX,PosYY,Angle],[VelX,VelY,VelW],15e-3);
 
 XRobo.InputName  = {'VX','VY','VW'};
 XRobo.OutputName = {'Posição X', 'Posição Y', 'Angulo'};
@@ -32,7 +32,7 @@ XRobo.OutputUnit = {'m','m','rad'};
 
 %Mostra os gráficos dos dados carregados
 figure;
-plot(XRobo);
+plot(XRobo(1:200));
 
 %% Cria os modelos 
 OptArx = arxOptions;
@@ -66,7 +66,8 @@ for n=1:1:Order
                                          string(orderNC(n)),") with nK = ",...
                                          string(orderNK(n)));
                            
-   arxModel{n} = arx(XRobo(1:length(PosXX)/2),[NA, NB, NK], OptArx);
+%    arxModel{n} = arx(XRobo(1:length(PosXX)/2),[NA, NB, NK], OptArx);
+   arxModel{n} = oe(XRobo(1:length(PosXX)/2), [NA NB NK]);
    arxModel{n}.Name = strcat("Arx(", string(orderNA(n)), ",",...
                                      string(orderNB(n)), ") with nK =",...
                                      string(orderNK(n)));
@@ -110,7 +111,7 @@ for n=1:1:4
 end
 
 %%
-fitARX = ["X","Y","$\theta$"];
+fitARX = [0,0,0];%["X","Y","$\theta$"];
 fitARMAX = fitARX;
 
 for n=1:1:4
@@ -150,7 +151,7 @@ for n=1:1:4
 end
 
 writematrix(fitARX,'fitARX.csv','Delimiter',',')
-writematrix(fitARMAX,'fitARMAX.csv','Delimiter',',')
+% writematrix(fitARMAX,'fitARMAX.csv','Delimiter',',')
 
 % aux = get(YP1{1}, 'OutputData');
 % Xpred = aux(:,1);

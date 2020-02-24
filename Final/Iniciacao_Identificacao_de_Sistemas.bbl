@@ -49,14 +49,14 @@
     \endentry
     \entry{beer1991er}{misc}{}
       \name{author}{2}{}{%
-        {{uniquename=0,uniquepart=base,hash=1ea66b12ea8cce01af2efa57579505d6}{%
-           family={BEER},
+        {{uniquename=0,uniquepart=base,hash=221126a7be97b3cbd6ea1c1e8df48c5e}{%
+           family={Beer},
            familyi={B\bibinitperiod},
-           given={FERDINAND\bibnamedelima PIERRE},
+           given={Ferdinand\bibnamedelima Pierre},
            giveni={F\bibinitperiod\bibinitdelim P\bibinitperiod},
            givenun=0}}%
-        {{uniquename=0,uniquepart=base,hash=3eccbd35232ac59cbd05069bb6ae94e1}{%
-           family={JOHNSTON},
+        {{uniquename=0,uniquepart=base,hash=e3fb6b8d808638bae943255ff1368ac5}{%
+           family={Johnston},
            familyi={J\bibinitperiod},
            given={Jr},
            giveni={J\bibinitperiod},
@@ -65,12 +65,12 @@
       \list{publisher}{1}{%
         {McGraw-Hill, Brasil}%
       }
-      \strng{namehash}{ba41b7afbce28a00e4e31041eddc28d7}
-      \strng{fullhash}{ba41b7afbce28a00e4e31041eddc28d7}
-      \strng{bibnamehash}{ba41b7afbce28a00e4e31041eddc28d7}
-      \strng{authorbibnamehash}{ba41b7afbce28a00e4e31041eddc28d7}
-      \strng{authornamehash}{ba41b7afbce28a00e4e31041eddc28d7}
-      \strng{authorfullhash}{ba41b7afbce28a00e4e31041eddc28d7}
+      \strng{namehash}{71ccb72b1e6cb2b8ed9f2c970663e85c}
+      \strng{fullhash}{71ccb72b1e6cb2b8ed9f2c970663e85c}
+      \strng{bibnamehash}{71ccb72b1e6cb2b8ed9f2c970663e85c}
+      \strng{authorbibnamehash}{71ccb72b1e6cb2b8ed9f2c970663e85c}
+      \strng{authornamehash}{71ccb72b1e6cb2b8ed9f2c970663e85c}
+      \strng{authorfullhash}{71ccb72b1e6cb2b8ed9f2c970663e85c}
       \field{sortinit}{B}
       \field{sortinithash}{8de16967003c7207dae369d874f1456e}
       \field{extradatescope}{labelyear}
@@ -259,8 +259,8 @@
     \endentry
     \entry{mcleod1977improved}{article}{}
       \name{author}{1}{}{%
-        {{uniquename=0,uniquepart=base,hash=3811188fa5249192888ae9dc0d070c1d}{%
-           family={McLEOD},
+        {{uniquename=0,uniquepart=base,hash=fe19d65ca78d0b3cee8b14e46dfcaa55}{%
+           family={McLeod},
            familyi={M\bibinitperiod},
            given={AI},
            giveni={A\bibinitperiod},
@@ -269,12 +269,12 @@
       \list{publisher}{1}{%
         {Oxford University Press}%
       }
-      \strng{namehash}{3811188fa5249192888ae9dc0d070c1d}
-      \strng{fullhash}{3811188fa5249192888ae9dc0d070c1d}
-      \strng{bibnamehash}{3811188fa5249192888ae9dc0d070c1d}
-      \strng{authorbibnamehash}{3811188fa5249192888ae9dc0d070c1d}
-      \strng{authornamehash}{3811188fa5249192888ae9dc0d070c1d}
-      \strng{authorfullhash}{3811188fa5249192888ae9dc0d070c1d}
+      \strng{namehash}{fe19d65ca78d0b3cee8b14e46dfcaa55}
+      \strng{fullhash}{fe19d65ca78d0b3cee8b14e46dfcaa55}
+      \strng{bibnamehash}{fe19d65ca78d0b3cee8b14e46dfcaa55}
+      \strng{authorbibnamehash}{fe19d65ca78d0b3cee8b14e46dfcaa55}
+      \strng{authornamehash}{fe19d65ca78d0b3cee8b14e46dfcaa55}
+      \strng{authorfullhash}{fe19d65ca78d0b3cee8b14e46dfcaa55}
       \field{sortinit}{M}
       \field{sortinithash}{2e5c2f51f7fa2d957f3206819bf86dc3}
       \field{extradatescope}{labelyear}
