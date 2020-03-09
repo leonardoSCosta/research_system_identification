@@ -16,6 +16,7 @@ expLength = zeros(3,1);
         [Tempo , VelW, VelWMed, Angle]        =  importfileW(Enderecos{i}+"W.csv", [2, Inf]);
         
         expData{i} = iddata([PosXX,PosYY,Angle],[VelX,VelY,VelW],15e-3);
+%         expData{i} = iddata([VelXMed,VelYMed,VelWMed],[VelX,VelY,VelW],15e-3);
         expLength(i) = length(Tempo);
         
         expData{i}.InputName  = {'VX','VY','VW'};

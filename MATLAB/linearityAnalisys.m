@@ -3,15 +3,15 @@
 clear; close all;
 
 %% Lê os dados do teste de linearidade
-% Robo = "RoboReal/";
-Robo = "Final/";
+Robo = "RoboReal/";
+% Robo = "Final/";
 % Robo = "gRSim/";
 
-% Sinal = "SINE/";
-Sinal = "SINE_2/";
+Sinal = "SINE/";
+% Sinal = "SINE_2/";
 
-% nTeste = "Linearidade_2/";
-nTeste = "";
+nTeste = "Linearidade_2/";
+% nTeste = "";
 
 Endereco = "/home/leonardo/ic_identificacao/Testes/" + Robo + Sinal + nTeste ;
 %Carrega os dados do experimento
@@ -20,9 +20,9 @@ Endereco = "/home/leonardo/ic_identificacao/Testes/" + Robo + Sinal + nTeste ;
 [TempoW , VelW, VelWMed, Angle]        =  importfileW(Endereco+"Data_"+"W.csv", [2, Inf]);
 
 %% Ajusta a escala da Velocity enviada
-% VelX = VelX * 2.5/100;
-% VelY = VelY * 2.5/100;
-% VelW = VelW * 6.5/100;
+VelX = VelX * 2.5/100;
+VelY = VelY * 2.5/100;
+VelW = VelW * 6.5/100;
 
 %% Gera os gráficos
 
@@ -32,30 +32,48 @@ plot(TempoX, VelX, 'r', TempoX, VelXMed, 'b-');
 ylim([-1.5 1.5]);
 grid on; box on;
 title('X Axis','FontSize',12,'Interpreter','Latex');
-xlabel('Time [s]','FontSize',12,'Interpreter','Latex');
-ylabel('Velocity $[\frac{m}{s}]$','FontSize',14,'Interpreter','Latex')
-legend('$V_{in}$', '$V_{out}$','FontSize',14,'Interpreter','Latex');
+xlabel('Time [s]','FontSize',16,'Interpreter','Latex');
+ylabel('Velocity $[\frac{m}{s}]$','FontSize',16,'Interpreter','Latex')
+legend('$V_{in}$', '$V_{out}$','FontSize',16,'Interpreter','Latex');
 % saveas(gcf,Endereco+"Vx.png");
+
+a = get(gca,'XTickLabel');  
+set(gca,'XTickLabel',a,'fontsize',12)
+
+a = get(gca,'YTickLabel');  
+set(gca,'YTickLabel',a,'fontsize',12)
 
 % figure;
 subplot(3,1,2);
 plot(TempoY, VelY, 'r', TempoY, VelYMed, 'b-');
 grid on; box on;
 title('Y Axis','FontSize',12,'Interpreter','Latex');
-xlabel('Time [s]','FontSize',12,'Interpreter','Latex');
-ylabel('Velocity $[\frac{m}{s}]$','FontSize',14,'Interpreter','Latex')
-legend('$V_{in}$','$V_{out}$','FontSize',14,'Interpreter','Latex');
+xlabel('Time [s]','FontSize',16,'Interpreter','Latex');
+ylabel('Velocity $[\frac{m}{s}]$','FontSize',16,'Interpreter','Latex')
+legend('$V_{in}$','$V_{out}$','FontSize',16,'Interpreter','Latex');
 % saveas(gcf,Endereco+"Vy.png");
+
+a = get(gca,'XTickLabel');  
+set(gca,'XTickLabel',a,'fontsize',12)
+
+a = get(gca,'YTickLabel');  
+set(gca,'YTickLabel',a,'fontsize',12)
 
 % figure;
 subplot(3,1,3);
 plot(TempoW, VelW, 'r', TempoW, VelWMed, 'b-');
 grid on; box on;
 title('$\theta$ Axis','FontSize',12,'Interpreter','Latex');
-xlabel('Time [s]','FontSize',12,'Interpreter','Latex');
-ylabel('Velocity $[\frac{rad}{s}]$','FontSize',14,'Interpreter','Latex')
-legend('$V_{in}$','$V_{out}$','FontSize',14,'Interpreter','Latex');
-saveas(gcf,Endereco+"GraphLIN.png");
+xlabel('Time [s]','FontSize',16,'Interpreter','Latex');
+ylabel('Velocity $[\frac{rad}{s}]$','FontSize',16,'Interpreter','Latex')
+legend('$V_{in}$','$V_{out}$','FontSize',16,'Interpreter','Latex');
+% saveas(gcf,Endereco+"GraphLIN.png");
+
+a = get(gca,'XTickLabel');  
+set(gca,'XTickLabel',a,'fontsize',12)
+
+a = get(gca,'YTickLabel');  
+set(gca,'YTickLabel',a,'fontsize',12)
 
 %% Gera os gráficos da Transformada de Fourier do sinal
 % Frequência de amostragem em rad/s
