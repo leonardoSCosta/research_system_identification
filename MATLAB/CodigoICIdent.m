@@ -23,15 +23,22 @@ Endereco = uigetdir(pwd,"Select the folder containing the experiment data");
 %% Cria as estruturas de dados para usar na identificação dos modelos
 sampleTime = (Tempo(end)-Tempo(1))/length(Tempo);
 disp(sampleTime)
-% XRobo = iddata([PosXX,PosYY,Angle],[VelX,VelY,VelW],15e-3);
-XRobo = iddata([VelXMed, VelYMed, VelWMed], [VelX,VelY,VelW], 15e-3);
+
+tipoModelo = "Posicao";
+% tipoModelo = "Velocidade";
+
+if tipoModelo == "Posicao"
+    XRobo = iddata([PosXX,PosYY,Angle],[VelX,VelY,VelW],15e-3);
+    XRobo.OutputName = {'Posição X', 'Posição Y', 'Angulo'};
+    XRobo.OutputUnit = {'m','m','rad'};
+else
+    XRobo = iddata([VelXMed, VelYMed, VelWMed], [VelX,VelY,VelW], 15e-3);
+    XRobo.OutputName = {'Vel X', 'Vel Y', 'Vel Ang'};
+    XRobo.OutputUnit = {'m/s','m/s','rad/s'};
+end
 
 XRobo.InputName  = {'VX','VY','VW'};
-% XRobo.OutputName = {'Posição X', 'Posição Y', 'Angulo'};
-XRobo.OutputName = {'Vel X', 'Vel Y', 'Vel Ang'};
-XRobo.InputUnit  = {'m/s','m/s','m/s'};
-% XRobo.OutputUnit = {'m','m','rad'};
-XRobo.OutputUnit = {'m/s','m/s','rad/s'};
+XRobo.InputUnit  = {'m/s','m/s','rad/s'};
 
 %Mostra os gráficos dos dados carregados
 figure;
