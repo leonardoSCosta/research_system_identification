@@ -1,16 +1,18 @@
-[0] Config.pm:304> INFO - This is Biber 2.12
+[0] Config.pm:304> INFO - This is Biber 2.14 (beta)
 [0] Config.pm:307> INFO - Logfile is 'Iniciacao_Identificacao_de_Sistemas.blg'
-[17] biber:315> INFO - === seg fev 24, 2020, 18:37:44
-[32] Biber.pm:371> INFO - Reading 'Iniciacao_Identificacao_de_Sistemas.bcf'
-[82] Biber.pm:886> INFO - Using all citekeys in bib section 0
-[90] Biber.pm:4093> INFO - Processing section 0
-[97] Biber.pm:4254> INFO - Looking for bibtex format file 'Referencias.bib' for section 0
-[98] bibtex.pm:1512> INFO - LaTeX decoding ...
-[112] bibtex.pm:1329> INFO - Found BibTeX data source 'Referencias.bib'
-[188] UCollate.pm:68> INFO - Overriding locale 'pt-BR' defaults 'variable = shifted' with 'variable = non-ignorable'
-[188] UCollate.pm:68> INFO - Overriding locale 'pt-BR' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[188] Biber.pm:3921> INFO - Sorting list 'nty/global//global/global' of type 'entry' with template 'nty' and locale 'pt-BR'
-[188] Biber.pm:3927> INFO - No sort tailoring available for locale 'pt-BR'
-[200] bbl.pm:636> INFO - Writing 'Iniciacao_Identificacao_de_Sistemas.bbl' with encoding 'ascii'
-[200] bbl.pm:637> INFO - Converting UTF-8 to TeX macros on output to .bbl
-[215] bbl.pm:739> INFO - Output to Iniciacao_Identificacao_de_Sistemas.bbl
+[52] biber:322> INFO - === sáb jul 11, 2020, 17:35:46
+[64] Biber.pm:415> INFO - Reading 'Iniciacao_Identificacao_de_Sistemas.bcf'
+[121] Biber.pm:940> INFO - Using all citekeys in bib section 0
+[131] Biber.pm:4256> INFO - Processing section 0
+[131] Utils.pm:75> INFO - Globbing data source 'Referencias.bib'
+[131] Utils.pm:91> INFO - Globbed data source 'Referencias.bib' to Referencias.bib
+[139] Biber.pm:4455> INFO - Looking for bibtex format file 'Referencias.bib' for section 0
+[140] bibtex.pm:1653> INFO - LaTeX decoding ...
+[154] bibtex.pm:1471> INFO - Found BibTeX data source 'Referencias.bib'
+[250] UCollate.pm:68> INFO - Overriding locale 'pt-BR' defaults 'variable = shifted' with 'variable = non-ignorable'
+[250] UCollate.pm:68> INFO - Overriding locale 'pt-BR' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[250] Biber.pm:4084> INFO - Sorting list 'nty/global//global/global' of type 'entry' with template 'nty' and locale 'pt-BR'
+[250] Biber.pm:4090> INFO - No sort tailoring available for locale 'pt-BR'
+[264] bbl.pm:652> INFO - Writing 'Iniciacao_Identificacao_de_Sistemas.bbl' with encoding 'ascii'
+[264] bbl.pm:653> INFO - Converting UTF-8 to TeX macros on output to .bbl
+[278] bbl.pm:755> INFO - Output to Iniciacao_Identificacao_de_Sistemas.bbl

@@ -486,7 +486,7 @@ Os modelos foram testados através da avaliação gráfica e das métricas MRSE 
 
 Em \textcite{ljung1987system} também é definido o método de simulação para a validação do modelo. Nesse método é feito o cálculo da resposta do modelo sem utilizar as saídas anteriores (como num modelo do tipo OE). Embora este método de validação não seja interessante no caso estudado, é importante saber que o MATLAB, ao simular um modelo, utiliza esta técnica independentemente da estrutura utilizada, ou seja, ao simular um modelo ARX, o mesmo irá apresentar o mesmo comportamento de um modelo OE de mesma ordem. Portanto, para observar a resposta real do modelo é preciso fazer com que o MATLAB faça a predição um passo à frente, dessa forma, a resposta do modelo será calculada usando os valores de entrada e saída anteriores.
 
-A fim de comprovar a efetividade dos modelos de FT foi feita a modelagem de um controlador Proporcional Integral Derivativo (PID), utilizando a ferramenta \textit{PIDTuner} do MATLAB, para substituir o atual controlador de posição do robô que a equipe utiliza Proporcional Integral Derivativo (PID) \cite{ogata2002modern}. 
+A fim de comprovar a efetividade dos modelos de FT foi feita a modelagem de um controlador Proporcional Integral Derivativo (PID), utilizando a ferramenta \textit{PIDTuner} do MATLAB, para substituir o atual controlador de posição do robô que a equipe utiliza. 
 
 \section{Normalização do Ângulo do Robô}
 
