@@ -1,4 +1,9 @@
 clear; close all; clc;
+%% Adiciona as funções auxiliares
+addpath('importFunctions/');
+addpath('evaluationFunctions/');
+
+%% Carrega os dados do experimento
 %     % Robo = 'RoboReal'; 
 % Robo = 'Final';
 %     %Robo = "TestesVelhos/";
@@ -15,7 +20,6 @@ clear; close all; clc;
 % Endereco = join(Endereco,'/');
 
 Endereco = uigetdir(pwd,"Select the folder containing the experiment data");
-%% Carrega os dados do experimento
 [  ~   , VelX, VelXMed, PosXX,   ~  ] = importfileXY(Endereco+"/Data_"+"X.csv", [2, Inf]);
 [  ~   , VelY, VelYMed, ~    , PosYY] = importfileXY(Endereco+"/Data_"+"Y.csv", [2, Inf]);
 [Tempo , VelW, VelWMed, Angle]        =  importfileW(Endereco+"/Data_"+"W.csv", [2, Inf]);
