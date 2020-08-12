@@ -8,11 +8,11 @@ addpath('modelGenFunctions/');
 addpath('auxFunctions/');
 %% Definição da pasta de teste
 % Indica se o teste foi feito em campo real ou no grsim
-Robo = "RoboReal";
+% Robo = "RoboReal";
 %Robo = "gRSim";
 
 % Indica o endereço base da pasta de testes
-EnderecoBase = "/home/leonardo/ic_identificacao/Testes/" + Robo + "/";
+EnderecoBase = "/home/leonardo/Repositorios/ic_identificacao/Dados/RelatorioParcial/";
 
 %% Nome das pastas de testes feitos para cada tipo de sinal
 testesPRBS = getTestFolderNames(EnderecoBase + "PRBS"); 

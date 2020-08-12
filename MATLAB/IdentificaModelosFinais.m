@@ -3,6 +3,8 @@ close all; clc; %clear;
 addpath('importFunctions/');
 addpath('evaluationFunctions/');
 addpath('plotFunctions/');
+addpath('auxFunctions/');
+
 %% Definição dos experimentos
 Enderecos = cell(3,1);
 endBase = uigetdir(pwd,"Select the folder containing the experiment data");
@@ -16,12 +18,6 @@ expLength = zeros(3,1);
 
 for i=1:3
     [expData{i}, expLength(i)] = getIDData(Enderecos{i});
-
-    expData{i}.InputName  = {'VX','VY','VW'};
-    expData{i}.OutputName = {'Posição X', 'Posição Y', 'Angulo'};
-    expData{i}.InputUnit  = {'m/s','m/s','m/s'};
-    expData{i}.OutputUnit = {'m','m','rad'};
-
 %         figure;
 %         plot(expData{i});
 end
@@ -62,7 +58,7 @@ arxModel.Name = strcat("Arx(", string(ordensARX(1)) , ",",...
 for i=1:3
     figure('Name',strcat("Experimento ", string(i)),'NumberTitle','off');                      
     compare(expData{i}, arxModel, armaxModel, 20);
-    xlim([0 expLength(i)*15e-3])
+    xlim([0 expLength(i)*expData{i}.Ts])
     grid on;  
 end
 %% Calculo do MRSE
