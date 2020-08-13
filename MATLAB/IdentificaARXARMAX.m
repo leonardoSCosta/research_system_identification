@@ -2,7 +2,6 @@
 clear; close all; clc;
 %% Adiciona as funções auxiliares
 addpath('importFunctions/');
-addpath('evaluationFunctions/');
 addpath('auxFunctions/');
 %% Carrega os dados do experimento
 Endereco = uigetdir(pwd,"Select the folder containing the experiment data");
@@ -57,18 +56,19 @@ corrcoef(robotData.u(:,1), robotData.u(:,2))
 corrcoef(robotData.u(:,1), robotData.u(:,3))
 corrcoef(robotData.u(:,2), robotData.u(:,3))
 
-%% Calculo da funcao de auto-covariancia dos sinais amostrados
+%% Calculo da funcao de auto-correlação dos sinais amostrados
 %Serve para determinar se houve super-amostragem dos ssdados
 figure;
+subplot(1,3,1);
 [c,lags] = xcorr(robotData.y(:,1), 'normalized');
 plot(lags,c);
-title('Função de auto-covariância da posição X');
-figure;
+title('Função de auto-correlação da posição X');
+subplot(1,3,2);
 [c,lags] = xcorr(robotData.y(:,2), 'normalized');
 plot(lags,c);
-title('Função de auto-covariância da posição Y');
-figure;
+title('Função de auto-correlação da posição Y');
+subplot(1,3,3);
 [c,lags] = xcorr(robotData.y(:,3), 'normalized');
 plot(lags,c);
-title('Função de auto-covariância da posição angular');
+title('Função de auto-correlação da posição angular');
 
