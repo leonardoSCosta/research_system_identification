@@ -5,7 +5,6 @@ Neste repositório será possível encontrar:
 * Os relatórios feitos durante o projeto;
 * Os códigos em MATLAB para realizar a identificação dos modelos ARX, ARMAX e Função de Transferência;
 * Todos os dados obtidos durante o projeto;
-* Os artigos utilizados como referência;
 * O artigo e pôster feitos para o SICFEI;
 * Um tutorial sobre como gerar o código em C++ de um modelo no Simulink;
 * O aplicativo em MATLAB para a identificação dos modelos;
