@@ -1,14 +1,17 @@
+
 # Repositório do projeto de iniciação científica sobre identificação de sistemas para robôs móveis
 
 Neste repositório será possível encontrar:
 
 * Os relatórios feitos durante o projeto;
-* Os códigos em MATLAB para realizar a identificação dos modelos ARX, ARMAX e Função de Transferência;
+* Os códigos em MATLAB para realizar a identificação dos modelos ARX, ARMAX e
+  Função de Transferência;
 * Todos os dados obtidos durante o projeto;
 * O artigo e pôster feitos para o SICFEI;
 * Um tutorial sobre como gerar o código em C++ de um modelo no Simulink;
 * O aplicativo em MATLAB para a identificação dos modelos;
-* Alguns scripts em Python utilizados para gerar os gráficos utilizados no relatório final;
+* Alguns scripts em Python utilizados para gerar os gráficos utilizados no
+  relatório final;
 * O código em C++ de um controlador PID para a posição dos robôs no campo;
 * O modelo em Simulink do controlador PID de posição de posição dos robôs.
 

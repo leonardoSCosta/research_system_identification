@@ -28,24 +28,16 @@ NC  = 2*ones(3,1);
 NKm = 5*ones(3,3);
 
 % Estima os modelos utilizando metade dos dados
-armaxModel = armax(robotData(1:dataLength/2), [NAm NBm NC NKm], OptArmax);
-arxModel = arx(robotData(1:dataLength/2), [NA NB NK]);
+armaxModel = armax(robotData, [NAm NBm NC NKm], OptArmax);
+arxModel = arx(robotData, [NA NB NK]);
 
 %% Testa os modelos
-meio = dataLength;
-if mod(meio,2) ~= 0
-    meio = meio -1;
-    meio = meio/2;
-else
-    meio = meio/2;
-end
-
 % Horizonte de predições utilizado na comparação
 pred = [1,5,10,20];
 for n=1:1:4
     grafico = figure;
     grafico.WindowState = 'maximized';
-    compare(robotData(meio:dataLength), arxModel, armaxModel, pred(n));
+    compare(robotData, arxModel, armaxModel, pred(n));
     grid on;
 end
 
