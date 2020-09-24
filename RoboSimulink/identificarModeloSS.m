@@ -1,5 +1,5 @@
 clear; close all; clc;
-
+addpath("../MATLAB/importFunctions");
 %% Recebe os dados do experimento
 Endereco = uigetdir(pwd, "Selecione a pasta que possui os dados");
 if length(Endereco) < 2

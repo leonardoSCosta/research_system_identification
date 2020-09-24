@@ -1,5 +1,5 @@
 %% Código que realiza a identificação dos modelos de Função de Transferência do SSL
-% 
+clear; close all; clc;
 %% Adiciona as funções auxiliares
 addpath('importFunctions/');
 %% Carrega os dados do experimento
@@ -61,17 +61,17 @@ Options.Display = 'off';
 Options.WeightingFilter = [];
 
  % 2 polos e 0 zeros
-tfPosicaoXRobo = tfest(XRobo, 2, 0, Options, 'Ts', Tsample);
-tfPosicaoYRobo = tfest(YRobo, 2, 0, Options, 'Ts', Tsample);
-tfPosicaoWRobo = tfest(WRobo, 2, 0, Options, 'Ts', Tsample);
+tfPosicaoXRobo = tfest(XRobo, 2, 0, Options, 'Ts', Tsample)
+tfPosicaoYRobo = tfest(YRobo, 2, 0, Options, 'Ts', Tsample)
+tfPosicaoWRobo = tfest(WRobo, 2, 0, Options, 'Ts', Tsample)
 
 %% Mostra as FTs e troca a variável de z^-1 para z
 
-tfRobotX     = tf(tfPosicaoXRobo.Numerator, tfPosicaoXRobo.Denominator,...
+tfRobotX     = tf([tfPosicaoXRobo.Numerator 0 0], tfPosicaoXRobo.Denominator,...
                   Tsample,'Variable','z')
-tfRobotY     = tf(tfPosicaoYRobo.Numerator, tfPosicaoYRobo.Denominator,...
+tfRobotY     = tf([tfPosicaoYRobo.Numerator 0 0], tfPosicaoYRobo.Denominator,...
                   Tsample,'Variable','z')
-tfRobotTheta = tf(tfPosicaoWRobo.Numerator, tfPosicaoWRobo.Denominator,...
+tfRobotTheta = tf([tfPosicaoWRobo.Numerator 0 0], tfPosicaoWRobo.Denominator,...
                   Tsample,'Variable','z')
 
 %% Compara os modelos
