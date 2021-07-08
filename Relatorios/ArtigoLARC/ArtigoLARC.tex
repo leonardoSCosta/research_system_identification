@@ -1,0 +1,98 @@
+%\documentclass[letterpaper, 10 pt, conference]{ieeeconf}  % Comment this line out if you need a4paper
+\documentclass[a4paper, 10pt, conference]{ieeeconf}      % Use this line for a4 paper
+
+\IEEEoverridecommandlockouts                              % This command is only needed if
+                                                          % you want to use the \thanks command
+\overrideIEEEmargins                                      % Needed to meet printer requirements.
+
+% The following packages can be found on http:\\www.ctan.org
+\usepackage{graphics} % for pdf, bitmapped graphics files
+\usepackage{epsfig} % for postscript graphics files
+\usepackage{mathptmx} % assumes new font selection scheme installed
+\usepackage{times} % assumes new font selection scheme installed
+\usepackage{amsmath} % assumes amsmath package installed
+\usepackage{amssymb}  % assumes amsmath package installed
+\bibliographystyle{IEEEtran}
+
+\title{\LARGE \bf
+  Obtaining the ARX model of an omni directional robot of the Small Size League
+}
+
+\author{
+  \authorblockN{Leonardo da Silva Costa$^1$ and Flavio Tonidandel$^2$}
+  \authorblockA{University Center of FEI, São Bernardo do Campo -- SP, Brazil\\
+  Email: unieleocosta@fei.edu.br$^1$\\ flaviot@fei.edu.br$^2$ }
+  \thanks{*This work was supported by Centro Universitario FEI.}%
+}
+
+% Figura -> caption embaixo, Tabela -> caption em cima
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\pagestyle{empty}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{abstract}
+
+\end{abstract}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+
+The Small Size League (SSL) is one of the most dynamic leagues of the RoboCup
+competition, due to it having a very fast paced game play. In order to keep up
+with the speed of the game, the motion control of the robots must be extremely
+well tunned, specifically the position controller. The most important
+parameters are the overshoot, which must be practically zero, and the settling
+time, which must be as low as possible.
+
+However, it is not an easy task to manually tune a controller, like a
+Proportional Integral Derivative (PID), with such characteristics, due to the
+fact that there are many parameters which might change with time, such as,
+friction with the carpet, which can change drastically depending on the carpet
+model; friction in the gears, which can be insignificant but still plays a role
+in the robot's dynamics; and, the case where different robots must be used
+together, e.g. older versions along with new ones. Considering all these
+characteristics increases both the complexity of the robot model, and the time
+needed to estimate the parameters for each robot, thus, making the task of
+having well tunned controllers for each robot extremely time consuming, which
+is a great problem, since teams only have a couple of days to prepare
+everything for the competition.
+
+A few solutions to this problem are: robust controllers, which are capable of
+maintaining the plant dynamics even though the model of the plant changes and
+adaptive controllers, which are capable of self adapting the control effort to
+make the plant have desired dynamics. The problem with these approaches is that
+they become rather complex when considering the SSL robot, which is a Multiple
+Input Multiple Output (MIMO) system with three inputs ($\dot x,\,\dot y,\,\dot
+\theta$) and three outputs ($x, y, \theta$). And, they still require a model of
+the plant, either to design, or to validate the controller.
+
+Therefore, this paper aims to solve the modelling problem by using the System
+Identification technique, which allows for a fast estimation of any kind of
+model for the robot, for example, Transfer Function, State Space, ARX and ARMAX
+models.
+
+\section{Related Work}
+
+\section{Methodology}
+
+\section{Results}
+
+\section{Conclusions}
+
+\addtolength{\textheight}{-12cm}  % This command serves to balance the column lengths
+                                  % on the last page of the document manually. It shortens
+                                  % the textheight of the last page by a suitable amount.
+                                  % This command does not take effect until the next page
+                                  % so it should come on the page before the last. Make
+                                  % sure that you do not shorten the textheight too much.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\bibliography{IEEEabrv,References}
+
+\end{document}
