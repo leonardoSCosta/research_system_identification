@@ -1,5 +1,0 @@
-[0] Config.pm:302> INFO - This is Biber 2.9
-[0] Config.pm:305> INFO - Logfile is 'Referencias.blg'
-[44] biber:313> INFO - === sáb abr 20, 2019, 12:27:14
-[165] Utils.pm:185> ERROR - Cannot find control file 'Referencias.bcf'! - did you pass the "backend=biber" option to BibLaTeX?
-[165] Biber.pm:114> INFO - ERRORS: 1
