@@ -5,26 +5,37 @@ clear; close all;
 addpath('importFunctions/');
 
 %% Lê os dados do teste de linearidade
-Robo = "RoboReal/";
+% Robo = "RoboReal/";
 % Robo = "Final/";
 % Robo = "gRSim/";
 
-Sinal = "SINE/";
+% Sinal = "SINE/";
 % Sinal = "SINE_2/";
 
-nTeste = "Linearidade_2/";
+% nTeste = "Linearidade_2/";
 % nTeste = "";
 
-Endereco = "/home/leonardo/ic_identificacao/Testes/" + Robo + Sinal + nTeste ;
+% Endereco = "/home/leonardo/ic_identificacao/Testes/" + Robo + Sinal + nTeste ;
+Endereco = uigetdir(pwd,"Select the folder containing the experiment data");
 %Carrega os dados do experimento
-[TempoX , VelX, VelXMed, PosXX,   ~  ] = importfileXY(Endereco+"Data_"+"X.csv", [2, Inf]);
-[TempoY , VelY, VelYMed, ~    , PosYY] = importfileXY(Endereco+"Data_"+"Y.csv", [2, Inf]);
-[TempoW , VelW, VelWMed, Angle]        =  importfileW(Endereco+"Data_"+"W.csv", [2, Inf]);
+[TempoX , VelX, VelXMed, PosXX,   ~  ] = importfileXY(Endereco+"/Data_X.csv", [2, Inf]);
+[TempoY , VelY, VelYMed, ~    , PosYY] = importfileXY(Endereco+"/Data_Y.csv", [2, Inf]);
+[TempoW , VelW, VelWMed, Angle]        =  importfileW(Endereco+"/Data_W.csv", [2, Inf]);
 
 %% Ajusta a escala da Velocity enviada
-VelX = VelX * 2.5/100;
-VelY = VelY * 2.5/100;
-VelW = VelW * 6.5/100;
+% VelX = VelX * 2.5/100;
+% VelY = VelY * 2.5/100;
+% VelW = VelW * 6.5/100;
+
+filter = filterData;
+filterCoef = filter.Numerator;
+
+VelXMed = conv(filterCoef, VelXMed);
+VelYMed = conv(filterCoef, VelYMed);
+VelWMed = conv(filterCoef, VelWMed);
+VelXMed = VelXMed(1:length(TempoX));
+VelYMed = VelYMed(1:length(TempoY));
+VelWMed = VelWMed(1:length(TempoW));
 
 %% Gera os gráficos
 
@@ -84,18 +95,18 @@ fsY = 1/(TempoY(end)/length(TempoY));
 fsW = 1/(TempoW(end)/length(TempoW));
 
 % Transformada de Fourier
-fftXMed = fft(VelXMed_ROI);
-fftYMed = fft(VelYMed_ROI);
-fftWMed = fft(VelWMed_ROI);
+fftXMed = fft(VelXMed);
+fftYMed = fft(VelYMed);
+fftWMed = fft(VelWMed);
 
-fftX = fft(VelX_ROI);
-fftY = fft(VelY_ROI);
-fftW = fft(VelW_ROI);
+fftX = fft(VelX);
+fftY = fft(VelY);
+fftW = fft(VelW);
 
 % Frequência em bins
-fBinX = 0:1:length(VelXMed_ROI)-1;
-fBinY = 0:1:length(VelYMed_ROI)-1;
-fBinW = 0:1:length(VelWMed_ROI)-1;
+fBinX = 0:1:length(VelXMed)-1;
+fBinY = 0:1:length(VelYMed)-1;
+fBinW = 0:1:length(VelWMed)-1;
 
 % Gráficos
 % X

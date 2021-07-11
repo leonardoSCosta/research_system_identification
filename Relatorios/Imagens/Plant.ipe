@@ -1,0 +1,356 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70212" creator="Ipe 7.2.13">
+<info created="D:20190826173744" modified="D:20210711165927"/>
+<ipestyle name="basic">
+<symbol name="arrow/arc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/farc(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/ptarc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/fptarc(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="mark/circle(sx)" transformations="translations">
+<path fill="sym-stroke">
+0.6 0 0 0.6 0 0 e
+0.4 0 0 0.4 0 0 e
+</path>
+</symbol>
+<symbol name="mark/disk(sx)" transformations="translations">
+<path fill="sym-stroke">
+0.6 0 0 0.6 0 0 e
+</path>
+</symbol>
+<symbol name="mark/fdisk(sfx)" transformations="translations">
+<group>
+<path fill="sym-fill">
+0.5 0 0 0.5 0 0 e
+</path>
+<path fill="sym-stroke" fillrule="eofill">
+0.6 0 0 0.6 0 0 e
+0.4 0 0 0.4 0 0 e
+</path>
+</group>
+</symbol>
+<symbol name="mark/box(sx)" transformations="translations">
+<path fill="sym-stroke" fillrule="eofill">
+-0.6 -0.6 m
+0.6 -0.6 l
+0.6 0.6 l
+-0.6 0.6 l
+h
+-0.4 -0.4 m
+0.4 -0.4 l
+0.4 0.4 l
+-0.4 0.4 l
+h
+</path>
+</symbol>
+<symbol name="mark/square(sx)" transformations="translations">
+<path fill="sym-stroke">
+-0.6 -0.6 m
+0.6 -0.6 l
+0.6 0.6 l
+-0.6 0.6 l
+h
+</path>
+</symbol>
+<symbol name="mark/fsquare(sfx)" transformations="translations">
+<group>
+<path fill="sym-fill">
+-0.5 -0.5 m
+0.5 -0.5 l
+0.5 0.5 l
+-0.5 0.5 l
+h
+</path>
+<path fill="sym-stroke" fillrule="eofill">
+-0.6 -0.6 m
+0.6 -0.6 l
+0.6 0.6 l
+-0.6 0.6 l
+h
+-0.4 -0.4 m
+0.4 -0.4 l
+0.4 0.4 l
+-0.4 0.4 l
+h
+</path>
+</group>
+</symbol>
+<symbol name="mark/cross(sx)" transformations="translations">
+<group>
+<path fill="sym-stroke">
+-0.43 -0.57 m
+0.57 0.43 l
+0.43 0.57 l
+-0.57 -0.43 l
+h
+</path>
+<path fill="sym-stroke">
+-0.43 0.57 m
+0.57 -0.43 l
+0.43 -0.57 l
+-0.57 0.43 l
+h
+</path>
+</group>
+</symbol>
+<symbol name="arrow/fnormal(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/pointed(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/fpointed(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/linear(spx)">
+<path stroke="sym-stroke" pen="sym-pen">
+-1 0.333 m
+0 0 l
+-1 -0.333 l
+</path>
+</symbol>
+<symbol name="arrow/fdouble(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+-1 0 m
+-2 0.333 l
+-2 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/double(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+-1 0 m
+-2 0.333 l
+-2 -0.333 l
+h
+</path>
+</symbol>
+<pen name="heavier" value="0.8"/>
+<pen name="fat" value="1.2"/>
+<pen name="ultrafat" value="2"/>
+<symbolsize name="large" value="5"/>
+<symbolsize name="small" value="2"/>
+<symbolsize name="tiny" value="1.1"/>
+<arrowsize name="large" value="10"/>
+<arrowsize name="small" value="5"/>
+<arrowsize name="tiny" value="3"/>
+<color name="red" value="1 0 0"/>
+<color name="green" value="0 1 0"/>
+<color name="blue" value="0 0 1"/>
+<color name="yellow" value="1 1 0"/>
+<color name="orange" value="1 0.647 0"/>
+<color name="gold" value="1 0.843 0"/>
+<color name="purple" value="0.627 0.125 0.941"/>
+<color name="gray" value="0.745"/>
+<color name="brown" value="0.647 0.165 0.165"/>
+<color name="navy" value="0 0 0.502"/>
+<color name="pink" value="1 0.753 0.796"/>
+<color name="seagreen" value="0.18 0.545 0.341"/>
+<color name="turquoise" value="0.251 0.878 0.816"/>
+<color name="violet" value="0.933 0.51 0.933"/>
+<color name="darkblue" value="0 0 0.545"/>
+<color name="darkcyan" value="0 0.545 0.545"/>
+<color name="darkgray" value="0.663"/>
+<color name="darkgreen" value="0 0.392 0"/>
+<color name="darkmagenta" value="0.545 0 0.545"/>
+<color name="darkorange" value="1 0.549 0"/>
+<color name="darkred" value="0.545 0 0"/>
+<color name="lightblue" value="0.678 0.847 0.902"/>
+<color name="lightcyan" value="0.878 1 1"/>
+<color name="lightgray" value="0.827"/>
+<color name="lightgreen" value="0.565 0.933 0.565"/>
+<color name="lightyellow" value="1 1 0.878"/>
+<dashstyle name="dashed" value="[4] 0"/>
+<dashstyle name="dotted" value="[1 3] 0"/>
+<dashstyle name="dash dotted" value="[4 2 1 2] 0"/>
+<dashstyle name="dash dot dotted" value="[4 2 1 2 1 2] 0"/>
+<textsize name="large" value="\large"/>
+<textsize name="small" value="\small"/>
+<textsize name="tiny" value="\tiny"/>
+<textsize name="Large" value="\Large"/>
+<textsize name="LARGE" value="\LARGE"/>
+<textsize name="huge" value="\huge"/>
+<textsize name="Huge" value="\Huge"/>
+<textsize name="footnote" value="\footnotesize"/>
+<textstyle name="center" begin="\begin{center}" end="\end{center}"/>
+<textstyle name="itemize" begin="\begin{itemize}" end="\end{itemize}"/>
+<textstyle name="item" begin="\begin{itemize}\item{}" end="\end{itemize}"/>
+<gridsize name="4 pts" value="4"/>
+<gridsize name="8 pts (~3 mm)" value="8"/>
+<gridsize name="16 pts (~6 mm)" value="16"/>
+<gridsize name="32 pts (~12 mm)" value="32"/>
+<gridsize name="10 pts (~3.5 mm)" value="10"/>
+<gridsize name="20 pts (~7 mm)" value="20"/>
+<gridsize name="14 pts (~5 mm)" value="14"/>
+<gridsize name="28 pts (~10 mm)" value="28"/>
+<gridsize name="56 pts (~20 mm)" value="56"/>
+<anglesize name="90 deg" value="90"/>
+<anglesize name="60 deg" value="60"/>
+<anglesize name="45 deg" value="45"/>
+<anglesize name="30 deg" value="30"/>
+<anglesize name="22.5 deg" value="22.5"/>
+<opacity name="10%" value="0.1"/>
+<opacity name="30%" value="0.3"/>
+<opacity name="50%" value="0.5"/>
+<opacity name="75%" value="0.75"/>
+<tiling name="falling" angle="-60" step="4" width="1"/>
+<tiling name="rising" angle="30" step="4" width="1"/>
+</ipestyle>
+<page>
+<layer name="alpha" edit="no"/>
+<layer name="EDIT-GROUP" edit="no"/>
+<layer name="EDIT-GROUP*"/>
+<view layers="alpha EDIT-GROUP EDIT-GROUP*" active="EDIT-GROUP*"/>
+<use layer="alpha" name="mark/disk(sx)" pos="256 640" size="normal" stroke="black"/>
+<path matrix="1 0 0 1 32 32" stroke="black" arrow="normal/normal" rarrow="normal/normal">
+192 512 m
+128 512 l
+128 576 l
+</path>
+<text matrix="1 0 0 1 32 32" transformations="translations" pos="128 576" stroke="black" type="label" width="14.598" height="9.802" depth="4.09" valign="baseline" size="Large" style="math">Y_{f}</text>
+<text matrix="1 0 0 1 32 32" transformations="translations" pos="192 512" stroke="black" type="label" width="18.106" height="9.802" depth="4.09" valign="baseline" size="Large" style="math">X_{f}</text>
+<text matrix="1 0 0 1 31.1055 -0.190961" transformations="translations" pos="160 560" stroke="black" type="label" width="14.324" height="13.854" depth="2.15" valign="baseline" size="Large" style="math">\vec{P}_{r}</text>
+<path stroke="black" arrow="normal/normal">
+160 544 m
+256 640 l
+</path>
+<path stroke="black" dash="dotted" pen="heavier">
+201.754 673.971 m
+246.368 673.971 l
+</path>
+<path stroke="black" pen="heavier">
+231.395 683.433 m
+13.1105 0 0 -13.1105 222.172 674.116 235.281 673.965 a
+</path>
+<text matrix="0.979577 -0.20107 0.20107 0.979577 -132.832 57.6069" transformations="translations" pos="238.022 679.836" stroke="black" type="label" width="15.4" height="11.952" depth="4.91" valign="baseline" size="LARGE" style="math">\theta_f</text>
+<path matrix="0.201902 -0.979406 0.979406 0.201902 -422.507 761.511" stroke="black" dash="dotted" pen="fat">
+256 640 m
+256 704 l
+256 704 l
+256 704 l
+</path>
+<path stroke="black" dash="dashed">
+256 640 m
+312.209 696.926 l
+</path>
+<path matrix="0.70261 0.711575 -0.711575 0.70261 531.54 8.16635" stroke="black" dash="dashed">
+256 560 m
+256 688 l
+</path>
+<text matrix="0.880037 0.474906 -0.474906 0.880037 371.699 -31.5408" transformations="translations" pos="237.449 645.021" stroke="black" type="label" width="8.314" height="9.962" depth="2.79" valign="baseline" size="Large" style="math">\phi</text>
+<path stroke="black">
+275.629 643.482 m
+19.3665 3.69981 -3.69981 19.3665 256.275 639.722 269.924 653.949 a
+</path>
+<path stroke="black" arrow="normal/small">
+259.753 659.349 m
+19.3596 3.69849 3.69849 -19.3596 256 640 269.924 653.949 a
+</path>
+<path matrix="0.982236 0.187648 -0.187648 0.982236 124.642 -36.6692" stroke="black" arrow="normal/small">
+270.564 626.387 m
+19.9358 0 0 19.9358 256 640 275.934 639.737 a
+</path>
+<path layer="EDIT-GROUP" matrix="0.70261 0.711575 -0.711575 0.70261 531.54 8.16635" stroke="black">
+214.234 688.076 m
+298.375 688.007 l
+</path>
+<path layer="EDIT-GROUP*" matrix="0.70261 0.711575 -0.711575 0.70261 531.54 8.16635" stroke="0" pen="fat" arrow="normal/normal" rarrow="normal/normal">
+288 688 m
+256.305 688.042 l
+256 720 l
+</path>
+<text matrix="0.70261 0.711575 -0.711575 0.70261 552.078 33.0199" transformations="translations" pos="240 704" stroke="black" type="label" width="20.089" height="11.766" depth="2.58" valign="baseline" size="LARGE" style="math">X_{r}</text>
+<text matrix="0.70261 0.711575 -0.711575 0.70261 502.094 8.34229" transformations="translations" pos="256.305 704.042" stroke="black" type="label" width="15.879" height="11.766" depth="2.58" valign="baseline" size="LARGE" style="math">Y_{r}</text>
+<path matrix="0.70261 0.711575 -0.711575 0.70261 531.54 8.16635" stroke="black">
+298.375 688.007 m
+64.0143 0 0 -64.0143 256.265 639.793 214.234 688.076 a
+</path>
+<path matrix="-0.711575 0.70261 -0.70261 -0.711575 821.554 919.008" stroke="black" pen="ultrafat">
+256 640 m
+226.514 659.149 l
+</path>
+<path matrix="-0.711575 0.70261 -0.70261 -0.711575 947.088 945.734" stroke="black" pen="ultrafat">
+256 640 m
+226.514 659.149 l
+</path>
+<path matrix="-0.93129 -0.364278 0.364278 -0.93129 256.967 1395.51" stroke="black" pen="ultrafat">
+256 640 m
+226.514 659.149 l
+</path>
+<path matrix="-0.93129 -0.364278 0.364278 -0.93129 231.145 1270.14" stroke="black" pen="ultrafat">
+256 640 m
+226.514 659.149 l
+</path>
+<path matrix="-0.711575 0.70261 -0.70261 -0.711575 819.642 918.589" stroke="black" pen="ultrafat">
+256 640 m
+226.514 659.149 l
+</path>
+<path matrix="-0.93129 -0.364278 0.364278 -0.93129 257.323 1397.28" stroke="black" pen="ultrafat">
+256 640 m
+226.514 659.149 l
+</path>
+<path matrix="-0.711575 0.70261 -0.70261 -0.711575 948.957 946.129" stroke="black" pen="ultrafat">
+256 640 m
+226.514 659.149 l
+</path>
+<path matrix="-0.93129 -0.364278 0.364278 -0.93129 230.763 1268.28" stroke="black" pen="ultrafat">
+256 640 m
+226.514 659.149 l
+</path>
+</page>
+</ipe>

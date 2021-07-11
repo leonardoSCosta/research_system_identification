@@ -15,7 +15,7 @@
 \bibliographystyle{IEEEtran}
 
 \title{\LARGE \bf
-  Obtaining the ARX model of an omni directional robot of the Small Size League
+  Obtaining the ARX and ARMAX models of an omni directional robot of the Small Size League
 }
 
 \author{
@@ -35,7 +35,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{abstract}
-
+  Something
 \end{abstract}
 
 
@@ -44,41 +44,191 @@
 
 The Small Size League (SSL) is one of the most dynamic leagues of the RoboCup
 competition, due to it having a very fast paced game play. In order to keep up
-with the speed of the game, the motion control of the robots must be extremely
-well tunned, specifically the position controller. The most important
+with the speed of the game, the motion control of the robots must be  really
+well tunned, specifically the position controller, due to the fact that the
+robots must be extremely fast and precise, for example, a goalie which has to
+intercept a quick pass and shoot to goal play. Therefore, the most important
 parameters are the overshoot, which must be practically zero, and the settling
 time, which must be as low as possible.
 
-However, it is not an easy task to manually tune a controller, like a
-Proportional Integral Derivative (PID), with such characteristics, due to the
-fact that there are many parameters which might change with time, such as,
+However, tunning a classic controller with such characteristics, like a
+Proportional Integral Derivative (PID), is no easy task, since this type of
+controller requires a rather precise model of the plant, and, there are many
+parameters which change with time and from robot to robot. For example,
 friction with the carpet, which can change drastically depending on the carpet
-model; friction in the gears, which can be insignificant but still plays a role
-in the robot's dynamics; and, the case where different robots must be used
-together, e.g. older versions along with new ones. Considering all these
-characteristics increases both the complexity of the robot model, and the time
-needed to estimate the parameters for each robot, thus, making the task of
-having well tunned controllers for each robot extremely time consuming, which
-is a great problem, since teams only have a couple of days to prepare
-everything for the competition.
+model (the carpet used in competitions usually is different from the one used
+in the lab); friction in the gears and mechanical wear in general, which can be
+insignificant but still plays a role in the robot's dynamics; and, the case
+where different robots must be used together, e.g. older versions along with
+new ones. Considering all these characteristics increases both the complexity
+of the robot model, specially if the model is created using the laws of
+physics, and the time needed to estimate the parameters for each robot. Also,
+by taking into account that teams have only a couple of days to prepare during
+the competition, such time consuming effort usually cannot be made.
 
-A few solutions to this problem are: robust controllers, which are capable of
-maintaining the plant dynamics even though the model of the plant changes and
-adaptive controllers, which are capable of self adapting the control effort to
-make the plant have desired dynamics. The problem with these approaches is that
-they become rather complex when considering the SSL robot, which is a Multiple
-Input Multiple Output (MIMO) system with three inputs ($\dot x,\,\dot y,\,\dot
-\theta$) and three outputs ($x, y, \theta$). And, they still require a model of
-the plant, either to design, or to validate the controller.
+% Therefore, making the task of having well tunned
+% controllers for each robot extremely time consuming, which is a great problem,
+% since teams only have a couple of days to prepare everything for the
+% competition.
 
-Therefore, this paper aims to solve the modelling problem by using the System
-Identification technique, which allows for a fast estimation of any kind of
-model for the robot, for example, Transfer Function, State Space, ARX and ARMAX
-models.
+% A few solutions to this problem are: robust controllers, which are capable of
+% maintaining the plant dynamics even though the plant model changes, adaptive
+% controllers, which are capable of self adapting the control effort to make the
+% plant have desired dynamics, or even fuzzy controllers. The problem with these
+% approaches is that they become rather complex when considering the SSL robot,
+% which is a Multiple Input Multiple Output (MIMO) system with three inputs
+% ($\dot x,\,\dot y,\,\dot \theta$) and three outputs ($x, y, \theta$). And, they
+% still require a model of the plant, either to design, or to validate the
+% controller.
+
+In order to quickly obtain the models of the robots, considering all dynamics
+that might influence the plant, this paper proposes the use of the system
+identification technique. According to \cite{ljung1998system}, by using this
+technique one can identify the models of a plant by using data from the input
+and output of the plant. Furthermore, it is possible to obtain these models in
+many mathematical formats, for example, Transfer Functions, State Space and
+polynomial models.
+
+Therefore, this paper will show the steps needed to perform a proper system
+identification, it will compare both ARX (AutoRegressive with eXtra inputs) and
+ARMAX (AutoRegressive Moving Average with eXtra inputs) models, as well as
+determine their best parameters for the kinematic model of an omni directional
+mobile robot, and, show how practical the system identification technique can
+be when using it to tune a position PID controller for the robots.
+
+\section{System Identification}
+
+System identification is the technique that allows us to estimate the model of
+any plant given the input and output data of an experiment. It is commonly used
+when there is a plant which is hard to model by using the classic methods
+(physics laws), e.g. a distillation column \cite{sriniwas1995nonlinear}.
+According to \cite{aguirre2004introduccao} there are three types of
+identification: white box, grey box and black box, the difference between them
+is how much knowledge of the plant is available, for example, in white box
+modelling the user has complete knowledge of how the plant works, thus, it can
+be modelled using the laws of physics; in grey box modelling the user has some
+knowledge about the plant, like the plant model's order or its mathematical
+format, in this case, the identification is usually used to estimate a few
+parameters, like friction coefficients; at last, there is the black box
+modelling, which there is little to no knowledge of the plant, thus, not only
+the model parameters have to be identified, but also the model type and order
+have to be defined, to some extent this is done by trial and error.
+
+\subsection{Plant}
+
+As previously stated, the plant used in this paper is an omnidirectional robot,
+it is composed of four wheels at an angle $\phi = 33^\circ$ from the robot's
+horizontal axis, as illustrated in Fig. \ref{fig:ssl-robot}, this setup allows
+the robot to move in both x and y directions and spin around its center at the
+same time.
+
+There is a global coordinate system, represented by $X_f,\,Y_f$ and $\theta_f$,
+used to define the position of the robot in the field, $\vec P_r = \left[ x_f,
+y_f, \theta \right]$, and a local coordinate system, represented by $X_r$ and
+$Y_r$, which is used as a reference for the robot to drive himself. The usual
+way this works is: a centralized computer makes the decisions and calculates
+the target position for each robot, then it uses a position controller to
+generate the velocity, $\vec v = \left[ \dot x_r,\,\dot y_r,\, \dot \theta
+\right]$, that each robot must drive to reach its target position.  This
+velocity is converted to the robot's frame of reference and sent via radio
+signal to each robot in the field.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.5\linewidth]{Images/Plant}
+  \caption{SSL omnidirectional robot}\label{fig:ssl-robot}
+\end{figure}
+
+Regarding the plant, there are some characteristics that need to be known
+before choosing a proper model or system identification algorithm, which are:
+system linearity and time (in)variance. These characteristics are important
+because non linear and time variant systems are much harder to identify when
+compared to linear and time-invariant (LTI) systems , with respect to the
+design of the input signal, the model type and the algorithm used to identify
+the model. In \cite{hosseini2011comparison} it is possible to see many
+techniques that can be used to experimentally determine if a system is linear.
+
+The easiest method is the harmonic analysis, where, a sine wave $y(t) =
+A\sin(\omega t)$ is applied to the plant, then, if the system is LTI the output
+should have no more harmonics than the ones present in the input signal. This
+can be confirmed by analyzing the Discrete Fourier Transform (DFT) of the
+experiment data.
+
+The experiment was made using $ V_{i}(t) = 0.75*\sin(t)\; m/s $, where
+$i=x_f,\,y_f$, and $V_{\theta}(t) = 2.6*\sin(t) \; rad/s$, all velocities were
+transformed to $x_r$ and $y_r$ before being sent. The results can be seen on
+
+\section{Plant Excitation}
+
+The input signal used is the most important step in system identification,
+since the dynamics that don't get excited will not be present in the
+input-ouput data, thus, will not be modelled \cite{aguirre2004introduccao}.
+Therefore, the most common family of signals used to use in system
+identification are the pseudo random signals, like the Pseudo Random Binary
+Signal (PRBS) and Generalized Binary Noise (GBN).
+
+\subsection{Pseudo Random Binary Signal - PRBS}
+
+According to \cite{soderstrom1989}, the PRBS is considered a binary and
+deterministic signal, since it only switches between two levels, and, given the
+initial state of its register the whole signal can be determined. Even though
+it is a deterministic signal, its correlation function is really close to the
+white noise's correlation function.  This is important because it makes the
+signal have a practically uniform distribution of the power spectral density,
+allowing it to excite all dynamics present in the plant.
+
+The PRBS signal can be easily generated using a digital circuit like the one
+seen on Fig. \ref{fig:prbs-gen}. It is important to note that the bits used in
+the \textbf{XOR} operation might change depending on the size of the shift
+register.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.7\linewidth]{Images/PRBS_gen}
+  \caption{PRBS Generator.}
+  \label{fig:prbs-gen}
+\end{figure}
+
+In order to use the PRBS one must define its duration, $N$, which can be
+calculated using Equation \eqref{eq:prbs_dur}, and the switching time, $T_b$,
+which is the smallest period where the signal level can change, and can be
+determined using the heuristic shown in Equation \eqref{eq:prbs_tb}
+\cite{aguirre2004introduccao}.
+
+\begin{equation}
+  N = 2^n - 1
+  \label{eq:prbs_dur}
+\end{equation}
+
+Where, $n$ is the size of the shift register and $\tau_{min}$ is the smallest
+time constant of the plant.
+
+There are a few guidelines defined by \cite{aguirre2004introduccao} when
+designing a PRBS for system identification, e.g. $T_b$ cannot be lower than the
+lowest time constant of the plant ($\tau_{min}$), otherwise the signal might
+change too fast, without allowing the plant to respond properly to the changes.
+When dealing with linear systems \cite{aguirre2004introduccao} proposes an
+heuristic, which can be seen on Equation \eqref{eq:prbs_tb}.
+
+\begin{equation}
+  \frac{\tau_{min}}{10} \leq T_{b} \leq \frac{\tau_{min}}{3}
+  \label{eq:prbs_tb}
+\end{equation}
+
+\subsection{Generalized Binary Noise - GBN}
+
+
+\section{Model Types}
+
+\subsection{ARX Models}
+
+\subsection{ARMAX Models}
 
 \section{Related Work}
 
 \section{Methodology}
+
+\subsection{Angle Normalization}
 
 \section{Results}
 
