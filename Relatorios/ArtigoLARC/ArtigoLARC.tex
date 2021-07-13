@@ -1,9 +1,8 @@
-%\documentclass[letterpaper, 10 pt, conference]{ieeeconf}  % Comment this line out if you need a4paper
-\documentclass[a4paper, 10pt, conference]{ieeeconf}      % Use this line for a4 paper
+\documentclass[a4paper, 10pt, conference]{ieeeconf}
 
-\IEEEoverridecommandlockouts                              % This command is only needed if
-                                                          % you want to use the \thanks command
-\overrideIEEEmargins                                      % Needed to meet printer requirements.
+\IEEEoverridecommandlockouts      % This command is only needed if
+                                  % you want to use the \thanks command
+\overrideIEEEmargins              % Needed to meet printer requirements.
 
 % The following packages can be found on http:\\www.ctan.org
 \usepackage{graphics} % for pdf, bitmapped graphics files
@@ -51,20 +50,23 @@ intercept a quick pass and shoot to goal play. Therefore, the most important
 parameters are the overshoot, which must be practically zero, and the settling
 time, which must be as low as possible.
 
-However, tunning a classic controller with such characteristics, like a
-Proportional Integral Derivative (PID), is no easy task, since this type of
-controller requires a rather precise model of the plant, and, there are many
-parameters which change with time and from robot to robot. For example,
-friction with the carpet, which can change drastically depending on the carpet
-model (the carpet used in competitions usually is different from the one used
-in the lab); friction in the gears and mechanical wear in general, which can be
-insignificant but still plays a role in the robot's dynamics; and, the case
-where different robots must be used together, e.g. older versions along with
-new ones. Considering all these characteristics increases both the complexity
-of the robot model, specially if the model is created using the laws of
-physics, and the time needed to estimate the parameters for each robot. Also,
-by taking into account that teams have only a couple of days to prepare during
-the competition, such time consuming effort usually cannot be made.
+However, tunning a any controller with such characteristics, like a
+Proportional Integral Derivative (PID), is no easy task, since it would require
+a rather precise model of the plant to achieve the desired performance. Beyond
+that, there are many parameters which change with time and from robot to robot.
+For example, the carpet friction coefficient, which can change drastically
+depending on the carpet model (the carpet used in competitions usually is
+different from the one used in the lab); friction in the gears and mechanical
+wear in general, which are insignificant in the timespan of a competition, but,
+can be more significant as the years add up; and, the case where different
+robots must be used together, e.g. older versions along with new ones, this has
+a huge impact, specially due to the robots having different mass, maximum speed
+and acceleration.  Considering all these characteristics increases both the
+complexity of the robot model, specially if the model is created using the laws
+of physics, and the time needed to estimate the parameters for each robot.
+Also, by taking into account that teams have only a couple of days to prepare
+during the competition, it is practically impossible to adapt individual models
+for each robot before each competition.
 
 % Therefore, making the task of having well tunned
 % controllers for each robot extremely time consuming, which is a great problem,
@@ -81,20 +83,22 @@ the competition, such time consuming effort usually cannot be made.
 % still require a model of the plant, either to design, or to validate the
 % controller.
 
-In order to quickly obtain the models of the robots, considering all dynamics
-that might influence the plant, this paper proposes the use of the system
-identification technique. According to \cite{ljung1998system}, by using this
-technique one can identify the models of a plant by using data from the input
-and output of the plant. Furthermore, it is possible to obtain these models in
-many mathematical formats, for example, Transfer Functions, State Space and
-polynomial models.
+Therefore, in order to quickly obtain the models of the robots, considering all
+dynamics that might influence the plant, this paper proposes the use of the
+system identification technique. According to \cite{ljung1998system}, by using
+this technique one can identify the models of a plant by using data from the
+input and output of the plant. Furthermore, it is possible to obtain these
+models in many mathematical formats, for example, Transfer Functions, State
+Space and polynomial models.
 
-Therefore, this paper will show the steps needed to perform a proper system
-identification, it will compare both ARX (AutoRegressive with eXtra inputs) and
-ARMAX (AutoRegressive Moving Average with eXtra inputs) models, as well as
-determine their best parameters for the kinematic model of an omni directional
-mobile robot, and, show how practical the system identification technique can
-be when using it to tune a position PID controller for the robots.
+This paper will show the steps needed to perform a proper system
+identification, which includes the design of a input signal and choosing a
+model type and its order. It will also compare both ARX (AutoRegressive with
+eXtra inputs) and ARMAX (AutoRegressive Moving Average with eXtra inputs)
+models, as well as determine their best parameters for the kinematic model of
+an omni directional mobile robot. At last, it will show how practical the
+system identification technique can be when using it to tune a position PID
+controller for the robots.
 
 \section{System Identification}
 
@@ -128,35 +132,104 @@ y_f, \theta \right]$, and a local coordinate system, represented by $X_r$ and
 $Y_r$, which is used as a reference for the robot to drive himself. The usual
 way this works is: a centralized computer makes the decisions and calculates
 the target position for each robot, then it uses a position controller to
-generate the velocity, $\vec v = \left[ \dot x_r,\,\dot y_r,\, \dot \theta
-\right]$, that each robot must drive to reach its target position.  This
+generate the velocity, $\vec v = \left[ \dot x_f,\,\dot y_f,\, \dot \theta
+\right]$, that each robot must drive to reach its target position. This
 velocity is converted to the robot's frame of reference and sent via radio
 signal to each robot in the field.
 
 \begin{figure}[!htb]
   \centering
-  \includegraphics[width=0.5\linewidth]{Images/Plant}
+  \includegraphics[width=0.4\linewidth]{Images/Plant}
   \caption{SSL omnidirectional robot}\label{fig:ssl-robot}
 \end{figure}
 
-Regarding the plant, there are some characteristics that need to be known
-before choosing a proper model or system identification algorithm, which are:
-system linearity and time (in)variance. These characteristics are important
-because non linear and time variant systems are much harder to identify when
-compared to linear and time-invariant (LTI) systems , with respect to the
-design of the input signal, the model type and the algorithm used to identify
-the model. In \cite{hosseini2011comparison} it is possible to see many
-techniques that can be used to experimentally determine if a system is linear.
+\subsubsection{Plant Linearity and Time Invariance}
+
+There are two important characteristics of the plant that need to be know
+before starting the identification of its model, these are: linearity and time
+invariance. These characteristics are important because non linear and time
+variant systems are much harder to identify when compared to linear and
+time-invariant (LTI) systems, with respect to the design of the input signal,
+the model type and the algorithm used to identify the model
+\cite{gondhalekar2009strategies}. In \cite{hosseini2011comparison} it is
+possible to see many techniques that can be used to experimentally determine if
+a system is linear.
 
 The easiest method is the harmonic analysis, where, a sine wave $y(t) =
-A\sin(\omega t)$ is applied to the plant, then, if the system is LTI the output
-should have no more harmonics than the ones present in the input signal. This
-can be confirmed by analyzing the Discrete Fourier Transform (DFT) of the
-experiment data.
+A\sin(\omega t)$ is applied to the plant, then, if the system is LTI and there
+is no noise, the output should have no more harmonics than the ones present in
+the input signal \cite{hosseini2011comparison}. This can be confirmed by
+analyzing the Discrete Fourier Transform (DFT) of the experiment data.
+According to \cite{jenkins1999fourier} the DFT of the signal is the set of
+coefficients of the Fourier Series that represent the signal, thus, it is
+possible to see if there are any harmonics present in the output besides the
+ones in the input.
 
-The experiment was made using $ V_{i}(t) = 0.75*\sin(t)\; m/s $, where
-$i=x_f,\,y_f$, and $V_{\theta}(t) = 2.6*\sin(t) \; rad/s$, all velocities were
-transformed to $x_r$ and $y_r$ before being sent. The results can be seen on
+The input signals used in this experiment can be seen on Equations
+\eqref{eq:sine_xy} and \eqref{eq:sine_w}, all units are in SI and the sampling
+period is $15\;ms$.
+
+\begin{align}
+  V_{i}(t) &= 0.75\sin(2t),\; i=x_f,\,y_f  \label{eq:sine_xy}\\
+  V_{\theta}(t) &= 2.6\sin(2t)  \label{eq:sine_w}
+\end{align}
+
+The result can be seen on Fig. \ref{fig:sine_data}, the red dashed curve is the
+input data, i.e. robot velocity, and the blue curve is the output data, i.e.
+robot position.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{Images/sine_data.pdf}
+  \caption{Harmonic analysis data for each axis.}
+  \label{fig:sine_data}
+\end{figure}
+
+By analyzing Fig. \ref{fig:sine_data} it is possible to see that there is a
+phase shift of around $90^\circ$, which is expected, since the robot doesn't
+respond instantaneously when it receives a command due to its inertia. Another
+
+The DFT of the results for each axis can be seen on Fig. \ref{fig:dft_x},
+\ref{fig:dft_y} and \ref{fig:dft_w}, respectively. Each plot shows the
+magnitude and phase of the DFT, hence, it is possible to see that there are no
+extra components in the output, except for those caused by the noise, however,
+they have a magnitude that is insignificant. Beyond that, there is an inversion
+in the phase graph, most likely caused by the phase shift seen on Fig.
+\ref{fig:sine_data}.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{Images/dft_x.pdf}
+  \caption{DFT of the $x$ axis data.}
+  \label{fig:dft_x}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{Images/dft_y.pdf}
+  \caption{DFT of the $y$ axis data.}
+  \label{fig:dft_y}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{Images/dft_w.pdf}
+  \caption{DFT of the $\theta$ axis data.}
+  \label{fig:dft_w}
+\end{figure}
+
+Therefore, it is feasible to assume that the system is linear, even though the
+noise might create a few extra components, their influence in the system output
+is little.
+
+With respect to the time invariance of the system, \cite{ljung1987system}
+defines that, if the system output isn't influenced by the absolute time, it
+can be considered time-invariant. Therefore, since the models are supposed to
+be correct for around one week, which is the duration of one competition, and
+can be updated within a few minutes, it is reasonable to assume that they don't
+change with the absolute time, or at least, don't change significantly.
+Moreover, the time effects in the mechanic system are only noticeable across
+many years of use. In conclusion, the plant can be considered as LTI.
 
 \section{Plant Excitation}
 
@@ -208,15 +281,27 @@ designing a PRBS for system identification, e.g. $T_b$ cannot be lower than the
 lowest time constant of the plant ($\tau_{min}$), otherwise the signal might
 change too fast, without allowing the plant to respond properly to the changes.
 When dealing with linear systems \cite{aguirre2004introduccao} proposes an
-heuristic, which can be seen on Equation \eqref{eq:prbs_tb}.
+heuristic to determine the value of $T_b$, which can be seen on Equation
+\eqref{eq:prbs_tb}.
 
 \begin{equation}
   \frac{\tau_{min}}{10} \leq T_{b} \leq \frac{\tau_{min}}{3}
   \label{eq:prbs_tb}
 \end{equation}
 
-\subsection{Generalized Binary Noise - GBN}
+Therefore, a step input was applied to the system in a closed loop without
+any controllers and the following time constants were measured.
 
+\begin{itemize}
+  \item \( \tau_{x_r} = 1.01\;s \)
+  \item \( \tau_{y_r} = 1.11\;s \)
+  \item \( \tau_{\theta} = 0.76\;s \)
+\end{itemize}
+
+Thus, by using Equation \eqref{eq:prbs_tb}, $T_b$ must be $0.076 \leq T_b \leq
+0.254$. The exact value will be determined experimentally.
+
+\subsection{Generalized Binary Noise - GBN}
 
 \section{Model Types}
 

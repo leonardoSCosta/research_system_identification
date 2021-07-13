@@ -8,10 +8,10 @@ function Hd = filterData
 % Equiripple Lowpass filter designed using the FIRPM function.
 
 % All frequency values are in Hz.
-Fs = 1000;  % Sampling Frequency
+Fs = 1/0.015;  % Sampling Frequency
 
-Fpass = 50;             % Passband Frequency
-Fstop = 200;             % Stopband Frequency
+Fpass = 4;             % Passband Frequency
+Fstop = 12;             % Stopband Frequency
 Dpass = 0.057501127785;  % Passband Ripple
 Dstop = 0.0001;          % Stopband Attenuation
 dens  = 20;              % Density Factor

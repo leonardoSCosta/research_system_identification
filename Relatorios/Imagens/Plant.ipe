@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!DOCTYPE ipe SYSTEM "ipe.dtd">
 <ipe version="70212" creator="Ipe 7.2.13">
-<info created="D:20190826173744" modified="D:20210711165927"/>
+<info created="D:20190826173744" modified="D:20210713163509"/>
 <ipestyle name="basic">
 <symbol name="arrow/arc(spx)">
 <path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
@@ -252,32 +252,30 @@ h
 <tiling name="rising" angle="30" step="4" width="1"/>
 </ipestyle>
 <page>
-<layer name="alpha" edit="no"/>
-<layer name="EDIT-GROUP" edit="no"/>
-<layer name="EDIT-GROUP*"/>
-<view layers="alpha EDIT-GROUP EDIT-GROUP*" active="EDIT-GROUP*"/>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha"/>
 <use layer="alpha" name="mark/disk(sx)" pos="256 640" size="normal" stroke="black"/>
 <path matrix="1 0 0 1 32 32" stroke="black" arrow="normal/normal" rarrow="normal/normal">
 192 512 m
 128 512 l
 128 576 l
 </path>
-<text matrix="1 0 0 1 32 32" transformations="translations" pos="128 576" stroke="black" type="label" width="14.598" height="9.802" depth="4.09" valign="baseline" size="Large" style="math">Y_{f}</text>
-<text matrix="1 0 0 1 32 32" transformations="translations" pos="192 512" stroke="black" type="label" width="18.106" height="9.802" depth="4.09" valign="baseline" size="Large" style="math">X_{f}</text>
-<text matrix="1 0 0 1 31.1055 -0.190961" transformations="translations" pos="160 560" stroke="black" type="label" width="14.324" height="13.854" depth="2.15" valign="baseline" size="Large" style="math">\vec{P}_{r}</text>
+<text matrix="1 0 0 1 32 32" transformations="translations" pos="128 576" stroke="black" type="label" width="26.758" height="16.927" depth="9.84" valign="baseline" size="Huge" style="math">Y_{f}</text>
+<text matrix="1 0 0 1 32 32" transformations="translations" pos="192 512" stroke="black" type="label" width="32.82" height="16.927" depth="9.84" valign="baseline" size="Huge" style="math">X_{f}</text>
+<text matrix="1 0 0 1 23.5627 -6.93974" transformations="translations" pos="160 560" stroke="black" type="label" width="25.821" height="23.931" depth="3.72" valign="baseline" size="Huge" style="math">\vec{P}_{r}</text>
 <path stroke="black" arrow="normal/normal">
 160 544 m
 256 640 l
 </path>
 <path stroke="black" dash="dotted" pen="heavier">
 201.754 673.971 m
-246.368 673.971 l
+239.035 673.971 l
 </path>
 <path stroke="black" pen="heavier">
 231.395 683.433 m
 13.1105 0 0 -13.1105 222.172 674.116 235.281 673.965 a
 </path>
-<text matrix="0.979577 -0.20107 0.20107 0.979577 -132.832 57.6069" transformations="translations" pos="238.022 679.836" stroke="black" type="label" width="15.4" height="11.952" depth="4.91" valign="baseline" size="LARGE" style="math">\theta_f</text>
+<text matrix="0.979577 -0.20107 0.20107 0.979577 -129.774 55.49" transformations="translations" pos="238.022 679.836" stroke="black" type="label" width="23.987" height="17.202" depth="9.84" valign="baseline" size="Huge" style="math">\theta_f</text>
 <path matrix="0.201902 -0.979406 0.979406 0.201902 -422.507 761.511" stroke="black" dash="dotted" pen="fat">
 256 640 m
 256 704 l
@@ -292,7 +290,7 @@ h
 256 560 m
 256 688 l
 </path>
-<text matrix="0.880037 0.474906 -0.474906 0.880037 371.699 -31.5408" transformations="translations" pos="237.449 645.021" stroke="black" type="label" width="8.314" height="9.962" depth="2.79" valign="baseline" size="Large" style="math">\phi</text>
+<text matrix="0.880037 0.474906 -0.474906 0.880037 371.978 -29.8684" transformations="translations" pos="237.449 645.021" stroke="black" type="label" width="14.364" height="17.213" depth="4.82" valign="baseline" size="Huge" style="math">\phi</text>
 <path stroke="black">
 275.629 643.482 m
 19.3665 3.69981 -3.69981 19.3665 256.275 639.722 269.924 653.949 a
@@ -305,17 +303,19 @@ h
 270.564 626.387 m
 19.9358 0 0 19.9358 256 640 275.934 639.737 a
 </path>
-<path layer="EDIT-GROUP" matrix="0.70261 0.711575 -0.711575 0.70261 531.54 8.16635" stroke="black">
+<group>
+<path matrix="0.70261 0.711575 -0.711575 0.70261 531.54 8.16635" stroke="black">
 214.234 688.076 m
 298.375 688.007 l
 </path>
-<path layer="EDIT-GROUP*" matrix="0.70261 0.711575 -0.711575 0.70261 531.54 8.16635" stroke="0" pen="fat" arrow="normal/normal" rarrow="normal/normal">
+<group>
+<path matrix="0.70261 0.711575 -0.711575 0.70261 531.54 8.16635" stroke="0" pen="fat" arrow="normal/normal" rarrow="normal/normal">
 288 688 m
 256.305 688.042 l
 256 720 l
 </path>
-<text matrix="0.70261 0.711575 -0.711575 0.70261 552.078 33.0199" transformations="translations" pos="240 704" stroke="black" type="label" width="20.089" height="11.766" depth="2.58" valign="baseline" size="LARGE" style="math">X_{r}</text>
-<text matrix="0.70261 0.711575 -0.711575 0.70261 502.094 8.34229" transformations="translations" pos="256.305 704.042" stroke="black" type="label" width="15.879" height="11.766" depth="2.58" valign="baseline" size="LARGE" style="math">Y_{r}</text>
+<text matrix="0.70261 0.711575 -0.711575 0.70261 549.491 36.7833" transformations="translations" pos="240 704" stroke="black" type="label" width="30.321" height="16.936" depth="3.72" valign="baseline" size="Huge" style="math">X_{r}</text>
+<text matrix="0.70261 0.711575 -0.711575 0.70261 494.802 16.3396" transformations="translations" pos="256.305 704.042" stroke="black" type="label" width="24.259" height="16.936" depth="3.72" valign="baseline" size="Huge" style="math">Y_{r}</text>
 <path matrix="0.70261 0.711575 -0.711575 0.70261 531.54 8.16635" stroke="black">
 298.375 688.007 m
 64.0143 0 0 -64.0143 256.265 639.793 214.234 688.076 a
@@ -352,5 +352,7 @@ h
 256 640 m
 226.514 659.149 l
 </path>
+</group>
+</group>
 </page>
 </ipe>
