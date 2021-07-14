@@ -11,6 +11,7 @@
 \usepackage{times} % assumes new font selection scheme installed
 \usepackage{amsmath} % assumes amsmath package installed
 \usepackage{amssymb}  % assumes amsmath package installed
+\usepackage{multicol,multirow,booktabs}
 \bibliographystyle{IEEEtran}
 
 \title{\LARGE \bf
@@ -52,7 +53,7 @@ time, which must be as low as possible.
 
 However, tunning a any controller with such characteristics, like a
 Proportional Integral Derivative (PID), is no easy task, since it would require
-a rather precise model of the plant to achieve the desired performance. Beyond
+a rather precise model of the system to achieve the desired performance. Beyond
 that, there are many parameters which change with time and from robot to robot.
 For example, the carpet friction coefficient, which can change drastically
 depending on the carpet model (the carpet used in competitions usually is
@@ -84,12 +85,12 @@ for each robot before each competition.
 % controller.
 
 Therefore, in order to quickly obtain the models of the robots, considering all
-dynamics that might influence the plant, this paper proposes the use of the
+dynamics that might influence the system, this paper proposes the use of the
 system identification technique. According to \cite{ljung1998system}, by using
-this technique one can identify the models of a plant by using data from the
-input and output of the plant. Furthermore, it is possible to obtain these
-models in many mathematical formats, for example, Transfer Functions, State
-Space and polynomial models.
+this technique one can identify the models of a system by using data from its
+input and output. Furthermore, it is possible to obtain these models in many
+mathematical formats, for example, Transfer Functions (TF), State Space and
+polynomial models.
 
 This paper will show the steps needed to perform a proper system
 identification, which includes the design of a input signal and choosing a
@@ -103,24 +104,24 @@ controller for the robots.
 \section{System Identification}
 
 System identification is the technique that allows us to estimate the model of
-any plant given the input and output data of an experiment. It is commonly used
-when there is a plant which is hard to model by using the classic methods
+any system given the input and output data of an experiment. It is commonly
+used when there is a system which is hard to model by using the classic methods
 (physics laws), e.g. a distillation column \cite{sriniwas1995nonlinear}.
 According to \cite{aguirre2004introduccao} there are three types of
 identification: white box, grey box and black box, the difference between them
-is how much knowledge of the plant is available, for example, in white box
-modelling the user has complete knowledge of how the plant works, thus, it can
+is how much knowledge of the system is available, for example, in white box
+modelling the user has complete knowledge of how the system works, thus, it can
 be modelled using the laws of physics; in grey box modelling the user has some
-knowledge about the plant, like the plant model's order or its mathematical
-format, in this case, the identification is usually used to estimate a few
-parameters, like friction coefficients; at last, there is the black box
-modelling, which there is little to no knowledge of the plant, thus, not only
-the model parameters have to be identified, but also the model type and order
-have to be defined, to some extent this is done by trial and error.
+knowledge about the system, like its model's order or mathematical format, in
+this case, the identification is usually used to estimate a few parameters,
+like friction coefficients; at last, there is the black box modelling, which
+there is little to no knowledge of the system, thus, not only the model
+parameters have to be identified, but also the model type and order have to be
+defined, to some extent this is done by trial and error.
 
 \subsection{Plant}
 
-As previously stated, the plant used in this paper is an omnidirectional robot,
+As previously stated, the system used in this paper is an omnidirectional robot,
 it is composed of four wheels at an angle $\phi = 33^\circ$ from the robot's
 horizontal axis, as illustrated in Fig. \ref{fig:ssl-robot}, this setup allows
 the robot to move in both x and y directions and spin around its center at the
@@ -145,7 +146,7 @@ signal to each robot in the field.
 
 \subsubsection{Plant Linearity and Time Invariance}
 
-There are two important characteristics of the plant that need to be know
+There are two important characteristics of the system that need to be know
 before starting the identification of its model, these are: linearity and time
 invariance. These characteristics are important because non linear and time
 variant systems are much harder to identify when compared to linear and
@@ -156,14 +157,13 @@ possible to see many techniques that can be used to experimentally determine if
 a system is linear.
 
 The easiest method is the harmonic analysis, where, a sine wave $y(t) =
-A\sin(\omega t)$ is applied to the plant, then, if the system is LTI and there
-is no noise, the output should have no more harmonics than the ones present in
-the input signal \cite{hosseini2011comparison}. This can be confirmed by
-analyzing the Discrete Fourier Transform (DFT) of the experiment data.
-According to \cite{jenkins1999fourier} the DFT of the signal is the set of
-coefficients of the Fourier Series that represent the signal, thus, it is
-possible to see if there are any harmonics present in the output besides the
-ones in the input.
+A\sin(\omega t)$ is applied to the system, then, if it is LTI and there is no
+noise, the output should have no more harmonics than the ones present in the
+input signal \cite{hosseini2011comparison}. This can be confirmed by analyzing
+the Discrete Fourier Transform (DFT) of the experiment data.  According to
+\cite{jenkins1999fourier} the DFT of the signal is the set of coefficients of
+the Fourier Series that represent the signal, thus, it is possible to see if
+there are any harmonics present in the output besides the ones in the input.
 
 The input signals used in this experiment can be seen on Equations
 \eqref{eq:sine_xy} and \eqref{eq:sine_w}, all units are in SI and the sampling
@@ -229,7 +229,7 @@ be correct for around one week, which is the duration of one competition, and
 can be updated within a few minutes, it is reasonable to assume that they don't
 change with the absolute time, or at least, don't change significantly.
 Moreover, the time effects in the mechanic system are only noticeable across
-many years of use. In conclusion, the plant can be considered as LTI.
+many years of use. In conclusion, the system can be considered as LTI.
 
 \section{Plant Excitation}
 
@@ -248,7 +248,7 @@ initial state of its register the whole signal can be determined. Even though
 it is a deterministic signal, its correlation function is really close to the
 white noise's correlation function.  This is important because it makes the
 signal have a practically uniform distribution of the power spectral density,
-allowing it to excite all dynamics present in the plant.
+allowing it to excite all dynamics present in the system.
 
 The PRBS signal can be easily generated using a digital circuit like the one
 seen on Fig. \ref{fig:prbs-gen}. It is important to note that the bits used in
@@ -274,12 +274,12 @@ determined using the heuristic shown in Equation \eqref{eq:prbs_tb}
 \end{equation}
 
 Where, $n$ is the size of the shift register and $\tau_{min}$ is the smallest
-time constant of the plant.
+time constant of the system.
 
 There are a few guidelines defined by \cite{aguirre2004introduccao} when
 designing a PRBS for system identification, e.g. $T_b$ cannot be lower than the
-lowest time constant of the plant ($\tau_{min}$), otherwise the signal might
-change too fast, without allowing the plant to respond properly to the changes.
+lowest time constant of the system ($\tau_{min}$), otherwise the signal might
+change too fast, without allowing the system to respond properly to the changes.
 When dealing with linear systems \cite{aguirre2004introduccao} proposes an
 heuristic to determine the value of $T_b$, which can be seen on Equation
 \eqref{eq:prbs_tb}.
@@ -303,17 +303,147 @@ Thus, by using Equation \eqref{eq:prbs_tb}, $T_b$ must be $0.076 \leq T_b \leq
 
 \subsection{Generalized Binary Noise - GBN}
 
+In summary, the generalized binary noise is another type of pseudo random
+signal commonly used for system identification. When compared to the PRBS, the
+GBN has two parameters that compose the signal, the switching probability $p$,
+and the minimum switch period $T^*$, they determine the probability that the
+signal changes in the current time step, and the minimum time that the signal
+must maintain its current value, respectively \cite{orenstein2013procedimento}.
+
+According to \cite{tulleken1990generalized}, binary noise signals are excellent
+for system identification due to its similarity to a white noise. For instance,
+just like the PRBS, its energy is almost evenly distributed along the frequency
+range, allowing a lower signal amplitude to be used. This is important because,
+in some cases, it isn't allowed, or might be dangerous, to excite the system in
+its dominant frequencies during operation \cite{tulleken1990generalized}.
+
+Regarding the parametrization of the signal, \cite{tulleken1990generalized} has
+some guidelines, which depends on the type/order of the system, these can be
+seen on Table \ref{tab:gbn_guide}.
+
+% \multicolumn{2}{c}{texto}
+% \multirow{2}{*}{texto}
+
+\begin{table}[!htb]
+  \centering
+  \caption{GBN design guidelines \cite{tulleken1990generalized}}
+  \label{tab:gbn_guide}
+  \begin{tabular}{clcc}
+    \toprule
+    \multicolumn{2}{c}{System Type} & $T^*/\tau$ & $p$ \\
+    \toprule
+    \multicolumn{2}{c}{First order} & $\frac{1}{32}$ & 0.94 \\
+    \midrule
+    \multirow{2}{7em}{Second order, osc. damped} & min. phase & $1/25$ & $0.8$ \\
+    \cline{2-4}
+    {} & non-min. phase & $1/15$ & $0.8$ \\
+    \midrule
+    \multirow{2}{7em}{Second order, over-damped} & min. phase &
+    \multirow{2}{*}{$\frac{1}{20} \text{ to } \frac{1}{10}$} &
+    \multirow{2}{*}{$0.9-0.95$} \\
+
+    {} & non-min. phase & {} & {} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+In \cite{tulleken1990generalized}, there is a fourth column in that table,
+however, according to the author, that column is just a factor that needs to be
+applied to the switching probability in case the selected sampling time is
+different from $T^*$. Even though the sampling time throughout this whole paper
+is $15\;ms$, the software that generates the input signals guarantees that each
+signal will only be update according to its switching time, i.e. $T^*$ for GBN
+and $T_b$ for PRBS.
+
 \section{Model Types}
+
+After properly selecting and designing the input signal, the model type must be
+chosen. The model type is just how the model is represented mathematically. As
+previously stated, there are many types that can be used during the system
+identification. In this paper, three will be covered: Transfer Function,
+which is useful when dealing with single input single output (SISO) linear
+systems, especially in classic control theory \cite{ogata2002modern}, and,
+ARX/ARMAX models, which are from a family of polynomial models that are
+commonly used in the design of Model Predictive Controllers
+\cite{ghaffari2013model,huusom2012tuning}.
+
+\subsection{Transfer Function}
+
+When considering LIT SISO systems, the TF is one of the most commonly used
+\cite{aguirre2004introduccao}. It is defined as the Laplace transform of the
+impulse response of the system under no initial conditions, and can be
+represented as the relation between the Laplace transform of the output and
+input, as seen on Equation \eqref{eq:tf_def} \cite{ogata2002modern}.
+
+\begin{equation}
+  H(s) = \frac{Y(s)}{X(s)}
+  \label{eq:tf_def}
+\end{equation}
+
+As stated earlier, the TF is a practical type of model because, for first and
+second order systems, it can be obtained by a simple step response experiment.
+Moreover, it allows a quick design of a PID controller when using the MATLAB
+PID Tunner.
+
+One might question the use of the TF for the system considered in this paper,
+due to the fact it is a Multiple Input Multiple Output (MIMO) system (3
+inputs/3 outputs), however, since it is a omnidirectional robot, its inputs and
+outputs can be considered separately for the sake of simplicity.
 
 \subsection{ARX Models}
 
+Both ARX and ARMAX models are based on a more general representation for
+discrete-time systems which can be seen on Equation \eqref{eq:arx_armax_g}
+\cite{aguirre2004introduccao}. In this representation, the $B(q),\,F(q)$ and
+$A(q)$ polynomials are used to model the system's input ($u(k)$), and
+$C(q),\,D(q)$ and $A(q)$ polynomials are used to model the system's noise by
+using a white noise function, $v(k)$.
+
+\begin{equation}
+y(k)=\frac{B(q)}{F(q)A(q)}u(k)+\frac{C(q)}{D(q)A(q)}v(k)
+\label{eq:arx_armax_g}
+\end{equation}
+
+What differs between each type of polynomial model is which polynomials are
+used. For instance, the ARX model only uses $B(q)$ and $A(q)$, it can be seen
+on Equation \eqref{eq:arx_model}.
+
+\begin{equation}
+y(k)=\frac{B(q)}{A(q)}u(k)+\frac{1}{A(q)}v(k)
+\label{eq:arx_model}
+\end{equation}
+
+From now onwards, the ARX models will be referenced using the ARMA notation,
+which is ARX($n_a,n_b$) with delay $n_k$, this notation specifies the order of
+the $A(q)$ ($n_a$) and $B(q)$ ($n_b$) polynomials, as well as the delay,
+specified in number of samples ($n_k$) \cite{tangirala2014principles}.
+
 \subsection{ARMAX Models}
+
+Similarly to the ARX model, the ARMAX models uses the $A(q),\,B(q)$ and $C(q)$
+polynomials and can be seen on Equation \eqref{eq:armax_model}. The difference
+between them is that the ARMAX includes a Moving Average term in the ARX model,
+hence its name \cite{tangirala2014principles}.
+
+\begin{equation}
+y(k)=\frac{B(q)}{A(q)}u(k)+\frac{C(q)}{A(q)}v(k)
+\label{eq:armax_model}
+\end{equation}
+
+The ARMAX model will also be referenced using the ARMA notation, which is
+ARMAX($n_a,n_b,n_c$) with delay $n_k$. Where, $n_c$ is the order of the $C(q)$
+polynomial \cite{tangirala2014principles}.
+
+It is important to note that, since the ARX/ARMAX models will be identified
+considering a single MIMO system, the models will not be a single set
+polynomials, but a matrix of polynomials. Hence, it is possible to specify the
+order of each polynomial in the matrix, but, this is not the case. For the
+sake of simplicity the order of all polynomials in the $A(q)$ matrix, for
+example, will be the same.
 
 \section{Related Work}
 
 \section{Methodology}
-
-\subsection{Angle Normalization}
 
 \section{Results}
 
