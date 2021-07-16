@@ -15,7 +15,9 @@
 \bibliographystyle{IEEEtran}
 
 \title{\LARGE \bf
-  Obtaining the ARX and ARMAX models of an omni directional robot of the Small Size League
+%   Obtaining the ARX and ARMAX models of an omni directional robot of the Small Size League
+  Using system identification to obtain the models of a mobile robot and
+  tunning a PID position controller
 }
 
 \author{
@@ -35,21 +37,31 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{abstract}
-  Something
-\end{abstract}
 
+The Small Size League (SSL) is one of the most dynamic leagues of the RoboCup
+Soccer competition, due to it having a very fast paced game play, given the
+high speed of the robots and the team's size, which goes from 6 to 11 robots.
+In order to keep up with the speed of the game, the motion control of the
+robots must be really well tunned, specifically the position controller, due to
+the fact that the robots must be extremely fast and precise, for example, a
+goalie which has to intercept a quick pass and shoot to goal play.  Therefore,
+the most important parameters are the overshoot, which must be practically
+zero, and the settling time, which must be as low as possible.
+
+\end{abstract}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Introduction}
 
 The Small Size League (SSL) is one of the most dynamic leagues of the RoboCup
-competition, due to it having a very fast paced game play. In order to keep up
-with the speed of the game, the motion control of the robots must be  really
-well tunned, specifically the position controller, due to the fact that the
-robots must be extremely fast and precise, for example, a goalie which has to
-intercept a quick pass and shoot to goal play. Therefore, the most important
-parameters are the overshoot, which must be practically zero, and the settling
-time, which must be as low as possible.
+Soccer competition, due to it having a very fast paced game play, given the
+high speed of the robots and the team's size, which goes from 6 to 11 robots.
+In order to keep up with the speed of the game, the motion control of the
+robots must be really well tunned, specifically the position controller, due to
+the fact that the robots must be extremely fast and precise, for example, a
+goalie which has to intercept a quick pass and shoot to goal play.  Therefore,
+the most important parameters are the overshoot, which must be practically
+zero, and the settling time, which must be as low as possible.
 
 However, tunning a any controller with such characteristics, like a
 Proportional Integral Derivative (PID), is no easy task, since it would require
@@ -103,21 +115,23 @@ controller for the robots.
 
 \section{System Identification}
 
-System identification is the technique that allows us to estimate the model of
-any system given the input and output data of an experiment. It is commonly
-used when there is a system which is hard to model by using the classic methods
-(physics laws), e.g. a distillation column \cite{sriniwas1995nonlinear}.
-According to \cite{aguirre2004introduccao} there are three types of
-identification: white box, grey box and black box, the difference between them
-is how much knowledge of the system is available, for example, in white box
-modelling the user has complete knowledge of how the system works, thus, it can
-be modelled using the laws of physics; in grey box modelling the user has some
-knowledge about the system, like its model's order or mathematical format, in
-this case, the identification is usually used to estimate a few parameters,
-like friction coefficients; at last, there is the black box modelling, which
-there is little to no knowledge of the system, thus, not only the model
-parameters have to be identified, but also the model type and order have to be
-defined, to some extent this is done by trial and error.
+System identification is the technique that allows the user to estimate the
+model of any system given its input and output data. It is commonly used when
+there is a system which is hard to model by using the classic methods (physics
+laws), e.g. a distillation column \cite{sriniwas1995nonlinear}. According to
+\cite{aguirre2004introduccao} there are three types of identification: white
+box, grey box and black box, the difference between them is how much knowledge
+of the system is available, for example, in white box identification the user
+has complete knowledge of how the system works, thus, it can be modelled using
+the laws of physics; in grey box identification the user has some knowledge
+about the system, like its model's order or mathematical format, in this case,
+the identification is usually used to estimate a few parameters, like friction
+coefficients; at last, there is the black box identification, in which there is
+little to no knowledge about the system, thus, not only the model parameters
+have to be identified, but also the model type and order have to be previously
+chosen, to some extent this is done by trial and error, but there are some
+metrics that help to define at least an interval of possible values
+\cite{aguirre2004introduccao}.
 
 \subsection{Plant}
 
@@ -147,7 +161,7 @@ signal to each robot in the field.
 \subsubsection{Plant Linearity and Time Invariance}
 
 There are two important characteristics of the system that need to be know
-before starting the identification of its model, these are: linearity and time
+prior to the identification of its model, they are: linearity and time
 invariance. These characteristics are important because non linear and time
 variant systems are much harder to identify when compared to linear and
 time-invariant (LTI) systems, with respect to the design of the input signal,
@@ -244,7 +258,7 @@ Signal (PRBS) and Generalized Binary Noise (GBN).
 
 According to \cite{soderstrom1989}, the PRBS is considered a binary and
 deterministic signal, since it only switches between two levels, and, given the
-initial state of its register the whole signal can be determined. Even though
+initial state of its register, the whole signal can be determined. Even though
 it is a deterministic signal, its correlation function is really close to the
 white noise's correlation function.  This is important because it makes the
 signal have a practically uniform distribution of the power spectral density,
@@ -253,7 +267,7 @@ allowing it to excite all dynamics present in the system.
 The PRBS signal can be easily generated using a digital circuit like the one
 seen on Fig. \ref{fig:prbs-gen}. It is important to note that the bits used in
 the \textbf{XOR} operation might change depending on the size of the shift
-register.
+register \cite{aguirre2004introduccao}.
 
 \begin{figure}[!htb]
   \centering
@@ -279,10 +293,10 @@ time constant of the system.
 There are a few guidelines defined by \cite{aguirre2004introduccao} when
 designing a PRBS for system identification, e.g. $T_b$ cannot be lower than the
 lowest time constant of the system ($\tau_{min}$), otherwise the signal might
-change too fast, without allowing the system to respond properly to the changes.
-When dealing with linear systems \cite{aguirre2004introduccao} proposes an
-heuristic to determine the value of $T_b$, which can be seen on Equation
-\eqref{eq:prbs_tb}.
+change too fast, without allowing the system to respond properly to the
+changes.  When dealing with linear systems, \cite{aguirre2004introduccao}
+proposes an heuristic to determine the value of $T_b$, which can be seen on
+Equation \eqref{eq:prbs_tb}.
 
 \begin{equation}
   \frac{\tau_{min}}{10} \leq T_{b} \leq \frac{\tau_{min}}{3}
@@ -318,42 +332,43 @@ in some cases, it isn't allowed, or might be dangerous, to excite the system in
 its dominant frequencies during operation \cite{tulleken1990generalized}.
 
 Regarding the parametrization of the signal, \cite{tulleken1990generalized} has
-some guidelines, which depends on the type/order of the system, these can be
-seen on Table \ref{tab:gbn_guide}.
+some guidelines, which depends on the type/order of the system.
+% these can be
+% seen on Table \ref{tab:gbn_guide}.
 
 % \multicolumn{2}{c}{texto}
 % \multirow{2}{*}{texto}
 
-\begin{table}[!htb]
-  \centering
-  \caption{GBN design guidelines \cite{tulleken1990generalized}}
-  \label{tab:gbn_guide}
-  \begin{tabular}{clcc}
-    \toprule
-    \multicolumn{2}{c}{System Type} & $T^*/\tau$ & $p$ \\
-    \toprule
-    \multicolumn{2}{c}{First order} & $\frac{1}{32}$ & 0.94 \\
-    \midrule
-    \multirow{2}{7em}{Second order, osc. damped} & min. phase & $1/25$ & $0.8$ \\
-    \cline{2-4}
-    {} & non-min. phase & $1/15$ & $0.8$ \\
-    \midrule
-    \multirow{2}{7em}{Second order, over-damped} & min. phase &
-    \multirow{2}{*}{$\frac{1}{20} \text{ to } \frac{1}{10}$} &
-    \multirow{2}{*}{$0.9-0.95$} \\
+% \begin{table}[!htb]
+%   \centering
+%   \caption{GBN design guidelines \cite{tulleken1990generalized}}
+%   \label{tab:gbn_guide}
+%   \begin{tabular}{clcc}
+%     \toprule
+%     \multicolumn{2}{c}{System Type} & $T^*/\tau$ & $p$ \\
+%     \toprule
+%     \multicolumn{2}{c}{First order} & $\frac{1}{32}$ & 0.94 \\
+%     \midrule
+%     \multirow{2}{7em}{Second order, osc. damped} & min. phase & $1/25$ & $0.8$ \\
+%     \cline{2-4}
+%     {} & non-min. phase & $1/15$ & $0.8$ \\
+%     \midrule
+%     \multirow{2}{7em}{Second order, over-damped} & min. phase &
+%     \multirow{2}{*}{$\frac{1}{20} \text{ to } \frac{1}{10}$} &
+%     \multirow{2}{*}{$0.9-0.95$} \\
+%
+%     {} & non-min. phase & {} & {} \\
+%     \bottomrule
+%   \end{tabular}
+% \end{table}
 
-    {} & non-min. phase & {} & {} \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-In \cite{tulleken1990generalized}, there is a fourth column in that table,
-however, according to the author, that column is just a factor that needs to be
-applied to the switching probability in case the selected sampling time is
-different from $T^*$. Even though the sampling time throughout this whole paper
-is $15\;ms$, the software that generates the input signals guarantees that each
-signal will only be update according to its switching time, i.e. $T^*$ for GBN
-and $T_b$ for PRBS.
+% In \cite{tulleken1990generalized}, there is a fourth column in that table,
+% however, according to the author, that column is just a factor that needs to be
+% applied to the switching probability in case the selected sampling time is
+% different from $T^*$. Even though the sampling time throughout this whole paper
+% is $15\;ms$, the software that generates the input signals guarantees that each
+% signal will only be update according to its switching time, i.e. $T^*$ for GBN
+% and $T_b$ for PRBS.
 
 \section{Model Types}
 
@@ -365,7 +380,7 @@ which is useful when dealing with single input single output (SISO) linear
 systems, especially in classic control theory \cite{ogata2002modern}, and,
 ARX/ARMAX models, which are from a family of polynomial models that are
 commonly used in the design of Model Predictive Controllers
-\cite{ghaffari2013model,huusom2012tuning}.
+\cite{ghaffari2013model}.
 
 \subsection{Transfer Function}
 
@@ -443,13 +458,297 @@ example, will be the same.
 
 \section{Related Work}
 
+In the SSL the system identification technique isn't commonly used, however,
+there are many studies using it for omnidirectional robots in other
+applications. For example, \cite{amudhan2019design} uses system identification
+to estimate the system dynamics in order to design a Linear Quadratic Tracking
+(LQT) controller for an omnidirectional robot. The author compares the LQT
+against a PI controller, and obtains some interesting results. There is only
+one thing that differs between the approach the author has taken and what is
+done in this paper, which is the system's variables used.
+\cite{amudhan2019design} considered as input the wheel speed and the output as
+the speed measured by the wheel's encoder, while in this paper, the input is
+the robot velocity in the global frame, and the output is the robot position in
+the global frame.
+
+Although the work seen on \cite{xin2020omnidirectional} has some considerable
+differences from what is being developed in this paper, it has an interesting
+comparison between the dynamic model of the system, designed using classic
+physics laws, and a Nonlinear ARX neural network (NARX) model. The comparison
+shows that, in the case where the robot is moving and rotating at the same
+time, the dynamic model isn't capable of accurately representing that behavior.
+Therefore, the author solves this problem by using system identification to
+obtain a NARX model, this way, improving the precision of the simulated robot
+trajectory. Some analysis regarding the model stability are also presented in
+\cite{xin2020omnidirectional}.
+
+A great example of how a grey box identification works can be seen on
+\cite{giro2021dynamic}, the author gracefully explains how the system
+identification technique has used to estimate many parameters of the dynamic
+model of a omnidirectional robot, for instance, its mass, moment of inertia and
+center of mass. The dynamic model was manually designed using Lagrange's
+equations and then, several experiments were made in order to estimate the
+model's parameters for a unloaded and loaded robot. Even though the application
+has a bigger focus on a load-carrying robot, this work has some great
+contributions.
+
+Some similar works have been done in the Very Small Size League (VSSL)
+\cite{verySmallPereira,verySmallMendes}. Although the type of robot might be
+different, i.e. in the VSSL a differential drive non-holonomic robot is used, a
+lot of information can be used from these works. For example, in
+\cite{verySmallPereira}, three ARX($2,2$) with delay $8$ are used to model the
+robot, these models were obtained using a PRBS signal, hence, this work
+provides a starting point for the possible values that might generate a good
+model for the SSL robot.
+
 \section{Methodology}
+
+First of all, a few experiments were made in order to determine the best
+parameters for the PRBS and GBN signals. Then, these signals were used to
+identify the ARX/ARMAX models with the orders seen below.
+
+\begin{itemize}
+  \item $n_a = \left\{ 2,3,4,5,6,7,8 \right\}$
+  \item $n_b = \left\{ 1,2,3,4,5,6,7 \right\}$
+  \item $n_c = \left\{ 1,2,3,4,5,6,7 \right\}$
+  \item $n_k = \left\{ 4,5,6,7,6,5,4 \right\}$
+\end{itemize}
+
+These models were compared using three methods: graphical analysis, Mean
+Relative Squared Error (MRSE) and normalized Root Mean Squared Error (nMRSE).
+The formula for these metrics can be seen on Equations \eqref{eq:MRSE} and
+\eqref{eq:nMRSE}.
+
+\begin{equation}
+MRSE = \frac{1}{k}\sum_{i=1}^{k} \sqrt{\frac{\sum_{j=1}^{N} \hat{e}_{ij}^{2}}{\sum_{j=1}^{N} y_{ij}^{2}}}100\%
+\label{eq:MRSE}
+\end{equation}
+
+\begin{equation}
+nRMSE = \Bigl(1 - \frac{\sqrt{\sum_{j=1}^{N} \hat{e}_{ij}^{2}}}{\sqrt{\sum_{j=1}^{N} (y_{j}-\bar{y})^{2}}}\Bigr)100\%
+\label{eq:nMRSE}
+\end{equation}
+
+Where, $k$ in the number of outputs of the system, $N$ is the number of
+samples, $\hat e$ is the prediction error at sample $j$, $y$ is the output at
+sample $j$ and $\bar y$ is the mean value of the output. A good model will have
+a MRSE closer to $0\%$ and a nMRSE closer to $100\%$, and, a nMRSE close to
+$0\%$ means that an average line is better than the model. One advantage of the
+MRSE is that it will generate a single value for the whole model, while the
+nMRSE will generate a value for each output.
+
+The models were validated using cross validation, where, three experiments were
+made, one was used to identify the model and the other two were used to
+validate the model. Moreover, the models were not only compared regarding their
+capacity to represent the system at the current time, but also for predicting
+the system future states, thus, the 5, 10 and 20 step prediction was used. Last
+but not least, each experiment had different input signal parameters which can
+be seen below.
+
+\begin{itemize}
+    \item Exp. \#1 - Signal PRBS - $T_b = 250\;ms$
+      \begin{itemize}
+        \item Axis amplitudes:
+          \begin{itemize}
+            \item $x_f = 0.25\;m/s$, $y_f = 0.25\;m/s$, $\theta = 1.85\;rad/s$
+          \end{itemize}
+      \end{itemize}
+
+    \item Exp. \#2 - Signal PRBS - $T_b = 250\;ms$
+      \begin{itemize}
+        \item Axis amplitudes:
+          \begin{itemize}
+            \item $x_f = 0.5\;m/s$, $y_f = 0.5\;m/s$, $\theta = 1.85\;rad/s$
+          \end{itemize}
+      \end{itemize}
+
+    \item Exp. \#3 - Signal GBN - $T^* = 70\;ms$
+      \begin{itemize}
+        \item Axis amplitudes and probabilities:
+          \begin{itemize}
+            \item $x_f = 0.3\;m/s,\quad p_{x_f} = 0.35$
+            \item $y_f = 0.3\;m/s,\quad p_{y_f} = 0.35$
+            \item $\theta = 1.25\;rad/s,\quad p_\theta = 0.8$
+          \end{itemize}
+      \end{itemize}
+\end{itemize}
+
+At last, the TF models were also identified, using the step response in each
+axis, and used to tune a PID position controller for each axis of the robot.
+The tunning was made using MATLAB Auto Tunner.
+
+For all the collected data the sampling time was $15\;ms$.
 
 \section{Results}
 
+\subsection{Choosing the Right Model Order}
+
+The graphs and complete analysis made in order to choose which model order to
+use would not fit in this paper, or would be too small, therefore, they are
+available at \cite{identLeonardo}. But, to sumarize the process, all of the
+seven proposed models were identified using the best parametrization of the
+PRBS and GBN signals, then, they were compared using the nMRSE metric. The best
+ones were:
+
+\begin{itemize}
+  \item ARX(6,5) with delay $6$
+  \item ARMAX(3,2,2) with delay $5$
+\end{itemize}
+
+The equation for each model is far too long to be shown in this paper, but, it
+is also available in the appendix of \cite{identLeonardo}.
+
+\subsection{Comparing the Best ARX and ARMAX Models}
+
+As said earlier, the models were identified using one experiment and the other
+two were used for validation, the results using the MRSE can be seen on Fig.
+\ref{fig:mrse_arx} and \ref{fig:mrse_armax} for the ARX and ARMAX models,
+respectively. Each color represents one experiment and the experiment used to
+identify the model is written right above its bar, e.g. the first three
+bars/models (left to right) were identified using experiment 1 and so on.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{Images/MRSE_MRSE_ARX_}
+  \caption{MRSE for the ARX model}
+  \label{fig:mrse_arx}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{Images/MRSE_MRSE_ARMAX_}
+  \caption{MRSE for the ARMAX model}
+  \label{fig:mrse_armax}
+\end{figure}
+
+By analyzing Fig. \ref{fig:mrse_arx} and \ref{fig:mrse_armax} it is possible to
+see that there little to no difference between the models, to be more precise,
+there almost no cases where there is a difference greater than $1\%$ for the
+MRSE. Therefore, both models are perfectly good to represent the system. One
+tiebreaker that could be used is the model order, i.e. the ARX model has
+polynomials with an order up to $6$, while the ARMAX model has polynomials with
+an order up to $3$, thus, the ARMAX model would be a better choice due to it
+needing less parameters to represent the system.
+
+\subsection{Transfer Function Models}
+
+To obtain the TF models for each axis of the robot, a unit step response
+experiment was made for each axis individually. The obtained models can be seen
+on Equations \eqref{eq:tf_x}, \eqref{eq:tf_y} and \eqref{eq:tf_w}. The nMRSE
+for them is $97.63\%,\,98.68\%$ and $98.96\%$ for the $x_f,\,y_f$ and $\theta$
+axis, respectively.
+
+\begin{align}
+  \frac{P_x(z)}{V_x(z)} &= \frac{0.0003494}{ z^{2}-1.97 z+0.97} \label{eq:tf_x}\\
+  \frac{P_y(z)}{V_y(z)} &= \frac{0.0006378}{z^{2} - 1.94 z+0.9399} \label{eq:tf_y}\\
+  \frac{P_\theta(z)}{V_\theta(z)} &= \frac{0.001623}{ z^{2} - 1.901 z+0.9009} \label{eq:tf_w}
+\end{align}
+
+In order to identify these models, the number of poles ($n_p$) and zeros
+($n_z$) had to be specified. In this case they were $n_p = 2$ and $n_z = 0$,
+these values values were determined by trial and error, they were the least
+amount of poles/zeros that resulted in a good fit of the model (nMRSE greater
+than $95\%$).
+
+It is important to note that, when performing the identification of the models,
+the output data must always start from zero, since the TF model doesn't have
+initial conditions, and, given a step signal of the form:
+
+\begin{equation*}
+  u(t) = \begin{cases}
+    0,\; t < t_s \\
+    1,\; t \geq t_s
+  \end{cases}
+\end{equation*}
+
+There should be a small period before the step begins ($t_s$), in this case,
+all step commands had $0.4 \leq t_s \leq 0.6\;s$.
+
+% \begin{equation}
+%   \begin{bmatrix}
+%     P_x(z)/V_x(z) \\ P_y(z)/V_y(z) \\ P_\theta(z)/V_\theta(z)
+%   \end{bmatrix} =
+%   \begin{bmatrix}
+%     \frac{0.0003494}{ z^{2}-1.97 z+0.97} \\[6pt]
+%     \frac{0.0006378}{z^{2} - 1.94 z+0.9399} \\[6pt]
+%    \frac{0.001623}{ z^{2} - 1.901 z+0.9009}
+%   \end{bmatrix}
+% \label{eq:tfs}
+% \end{equation}
+
+\subsection{Design of the PID}
+
+In order to design the PID controller for each axis, a Simulink diagram was
+built with the control loop for each axis, one example of these control loops
+can be seen on Fig. \ref{fig:control_x}.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{Images/PIDTunBlockDiag}
+  \caption{Control loop for the $x$ axis}
+  \label{fig:control_x}
+\end{figure}
+
+The controllers were tunned in order to have the least amount of overshoot and
+settling time as possible. What limits this is how much control effort is
+necessary, when considering the SSL robot, its maximum speed is around
+$2.5\;m/s$ (linear) and $6.25\;rad/s$ (rotation). Therefore, the models were tunned
+and their performance parameters can be seen on Table \ref{tab:systemParam}.
+
+\begin{table}[!htb]
+	\centering
+	\caption{Tunned system performance parameters}
+	\label{tab:systemParam}
+	\begin{tabular}{cccc}
+		\toprule
+		Axis & Rise time [s] & Settling time [s] & Overshoot [\%] \\
+        \toprule
+		$x_f$ & 1.05 & 3.48 & 9.8 \\
+		$y_f$ & 0.795 & 2.19 & 3.84 \\
+		$\theta$ & 0.165 & 0.525 & 7.03 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Finally, the controllers were deployed in the team's software and they were
+tested in the actual robot. The step response can be seen on Fig.
+\ref{fig:resultController} and the measured performance parameters can be seen
+on Table \ref{tab:measSystemParam}.
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=1\linewidth]{Images/resultController.png}
+    \caption{Step response of the robot}
+	\label{fig:resultController}
+\end{figure}
+
+\begin{table}[!htb]
+	\centering
+	\caption{Measured system performance parameters}
+	\label{tab:measSystemParam}
+	\begin{tabular}{cccc}
+		\toprule
+		Axis & Rise time [s] & Settling time [s] & Overshoot [\%] \\
+		\toprule
+		$x_f$ & 1.785 & 3.299 & 0 \\
+		$y_f$ & 1.275 & 3.210 & 0 \\
+		$\theta$ & 0.150 & 0.735 & 9.287 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+There are some noticeable differences between the tunned values and what was
+actually measured, but they are still acceptable. One possible reason for the
+deviation between these values, specially the $x_f$ rise time and $y_f$
+settling time, is that, since the robot doesn't have a proper controller for
+the wheels, there is no limit to its acceleration, resulting in a small wheel
+slippage. In general, these new controllers improved significantly the
+performance of the team, specially because they were capable of completely
+removing the steady state error.
+
 \section{Conclusions}
 
-\addtolength{\textheight}{-12cm}  % This command serves to balance the column lengths
+\addtolength{\textheight}{-0cm}  % This command serves to balance the column lengths
                                   % on the last page of the document manually. It shortens
                                   % the textheight of the last page by a suitable amount.
                                   % This command does not take effect until the next page

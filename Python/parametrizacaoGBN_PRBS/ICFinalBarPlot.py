@@ -1,3 +1,4 @@
+#!/usr/bin/python3
 import matplotlib.pyplot as plt
 import pandas as pd
 import sys
@@ -51,7 +52,7 @@ def generateBarCharts(offsetText, BAR_LIM, plotName, fitARXName, fitARMAXName, l
     NC = [1,2,3,4,5,6,7]
     NK = [4,5,6,7,6,5,4]
 
-    modelNames = ["ARX({0},{1}) ARMAX({0},{1},{2})nK={3}".format(i,j,k,z) for i,j,k,z in zip(NA,NB,NC,NK)]*4
+    modelNames = ["ARX({0},{1}) ARMAX({0},{1},{2}) $n_k$={3}".format(i,j,k,z) for i,j,k,z in zip(NA,NB,NC,NK)]*4
 
     df_both = pd.DataFrame({'$X_{ARX}$':list(df_arx.X), '$Y_{ARX}$':list(df_arx.Y), '$\\theta_{ARX}$':list(df_arx.iloc[:,2]),
                             '$X_{ARMAX}$':list(df_armax.X), '$Y_{ARMAX}$':list(df_armax.Y), '$\\theta_{ARMAX}$':list(df_armax.iloc[:,2])},
@@ -71,17 +72,17 @@ def generateBarCharts(offsetText, BAR_LIM, plotName, fitARXName, fitARMAXName, l
 
     plt.ylim(BAR_LIM)
     plt.grid(b=True)
-    plt.ylabel("NRMSE [%]", rotation=0, ha='right', rotation_mode='anchor')
+    plt.ylabel("nRMSE [%]", rotation=0, ha='right', rotation_mode='anchor')
 
     for i,j,k in zip(range(0,22,7), [1,5,10,20], range(0,4,1)):
         anotatePlot(*(i, Y[k]), *(i+6, Y[k]), '{0} Step Prediction'.format(j), offsetText)
 
     plt.subplots_adjust(left=0.12, bottom=0.25, right=0.99, top=0.98)
     plt.legend(loc=legendLoc)
-    plt.savefig('/home/leonardo/Python/ICFInal/' + plotName + '.png')
+    plt.savefig('/home/leonardo/Python/ICFInal/' + plotName + '_all.png')
 
     # plt.show(block=False)
-    Y = [list(df_both.iloc[i:i+7,0:6].max() + 2) for i in range(0,22,7)]
+    Y = [list(df_both.iloc[i:i+7,0:6].max() + 0.3) for i in range(0,22,7)]
     Yaux = []
     for listMax in Y:
         listMax = [max([listMax[i],listMax[i+3]]) for i in range(0,3,1)]
@@ -96,12 +97,12 @@ def generateBarCharts(offsetText, BAR_LIM, plotName, fitARXName, fitARMAXName, l
     for i in range(0,3,1):
         df_both.iloc[:,[0+i,3+i]].plot(kind='area', stacked=False, ax=plots[i], figsize=(18,7))
         plots[i].set_xticks(range(0,28,1))
-        # plots[i].set_xticklabels(["#{0}".format(i) for i in range(0,28,1)], rotation=90)
-        plots[i].set_ylim(BAR_LIM) 
+        plots[i].set_xticklabels(["#{0}".format(i) for i in range(0,28,1)], rotation=90)
+        plots[i].set_ylim(BAR_LIM)
         plots[i].grid(True)
         plots[i].set_ylabel("NRMSE [%]")
-        plots[i].set_xlabel("Modelos")
-        plt.subplots_adjust(left=0.05, bottom=0.06, right=0.98, top=0.98)
+        plots[i].set_xlabel("Models")
+        plt.subplots_adjust(left=0.05, bottom=0.071, right=0.98, top=0.98)
 
         for z in range(0,3,1):
             for i,j,k in zip(range(0,22,7), [1,5,10,20], range(0,4,1)):

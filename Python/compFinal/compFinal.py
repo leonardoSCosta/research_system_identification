@@ -43,7 +43,7 @@ def createFitBarChart(dfFit, axisLabels, chartYLim, legendLoc, modelType, fitTyp
                 xArrow = xArrow[3:]
                 yArrow = yArrow[3:]
 
-        plt.title( "$" + axis + "$")
+#          plt.title( "$" + axis + "$")
 
         plt.ylim(chartYLim)
         plt.ylabel(fitType + " $[\%]$")
@@ -53,7 +53,7 @@ def createFitBarChart(dfFit, axisLabels, chartYLim, legendLoc, modelType, fitTyp
             yTick = 0.5
         plt.yticks(list(np.arange(*chartYLim, yTick)))
 
-        plt.xlabel("Limite de predição [Passos]")
+        plt.xlabel("Prediction limit [Steps]")
         plt.xticks(list(range(0,16,5)), [n for n in [1,5,10,20]])
 
 
@@ -99,7 +99,7 @@ def compFinalMRSE(modelType):
         fitFiles = ["mrseARX{0}_.csv".format(n) for n in range(1,4)]
     elif modelType == "ARMAX":
         fitFiles = ["mrseARMAX{0}_.csv".format(n) for n in range(1,4)]
-    
+
     dfFitFiles = [pd.read_csv(filename, header=None) for filename in fitFiles]
     dfFit = pd.DataFrame()
     dfFit["MRSE"] = []
@@ -114,7 +114,7 @@ def compFinalMRSE(modelType):
         for valList in dfFitFiles[n].iloc[:,:].values:
             for val in valList:
                 data.append(val)
-        dfAux = pd.DataFrame({"MRSE":data, 
+        dfAux = pd.DataFrame({"MRSE":data,
                               "ExpName":expNames,
                               "ExpIdent":[n+1 for j in range(0,12)],
                               "StepPred":list(range(0,16,5))*3
@@ -124,8 +124,9 @@ def compFinalMRSE(modelType):
 
     dfFit.sort_values(['StepPred','ExpIdent'], inplace=True)
     dfFit.reset_index(inplace=True, drop=True)
-    # print(dfFit.head(36))
-    
+#      print(dfFit.head(36))
+#      print(dfFit.describe(), end="\n\n")
+
     createFitBarChart(dfFit, ['MRSE'], (0, 5), 'upper left', modelType, "MRSE")
 
 if __name__ == "__main__":
