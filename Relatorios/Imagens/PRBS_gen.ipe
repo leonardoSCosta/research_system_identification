@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!DOCTYPE ipe SYSTEM "ipe.dtd">
 <ipe version="70212" creator="Ipe 7.2.13">
-<info created="D:20210711180125" modified="D:20210711180926"/>
+<info created="D:20210711180125" modified="D:20210716115808"/>
 <ipestyle name="basic">
 <symbol name="arrow/arc(spx)">
 <path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
@@ -220,13 +220,13 @@ h
 <dashstyle name="dash dotted" value="[4 2 1 2] 0"/>
 <dashstyle name="dash dot dotted" value="[4 2 1 2 1 2] 0"/>
 <textsize name="large" value="\large"/>
+<textsize name="small" value="\small"/>
+<textsize name="tiny" value="\tiny"/>
 <textsize name="Large" value="\Large"/>
 <textsize name="LARGE" value="\LARGE"/>
 <textsize name="huge" value="\huge"/>
 <textsize name="Huge" value="\Huge"/>
-<textsize name="small" value="\small"/>
 <textsize name="footnote" value="\footnotesize"/>
-<textsize name="tiny" value="\tiny"/>
 <textstyle name="center" begin="\begin{center}" end="\end{center}"/>
 <textstyle name="itemize" begin="\begin{itemize}" end="\end{itemize}"/>
 <textstyle name="item" begin="\begin{itemize}\item{}" end="\end{itemize}"/>
@@ -334,11 +334,11 @@ h
 <path stroke="black" pen="fat">
 16 0 0 16 96 752 e
 </path>
-<text matrix="1 0 0 1 -13.2455 -4.0845" transformations="translations" pos="96 752" stroke="black" type="label" width="26.491" height="8.169" depth="0" valign="baseline" size="large">AND</text>
+<text matrix="1 0 0 1 -15.4905 -4.1015" transformations="translations" pos="96 752" stroke="black" type="label" width="30.981" height="8.203" depth="0" valign="baseline" size="large">\textbf{AND}</text>
 <path matrix="1 0 0 1 192 -48" stroke="black" pen="fat">
 16 0 0 16 96 752 e
 </path>
-<text matrix="1 0 0 1 178.755 -52.0845" transformations="translations" pos="96 752" stroke="black" type="label" width="26.17" height="8.169" depth="0" valign="baseline" size="large">XOR</text>
+<text matrix="1 0 0 1 177.042 -52.1015" transformations="translations" pos="96 752" stroke="black" type="label" width="29.916" height="8.203" depth="0" valign="baseline" size="large">\textbf{XOR}</text>
 <path stroke="black" pen="fat" arrow="normal/normal">
 96 784 m
 96 768 l
@@ -363,8 +363,8 @@ h
 304 724 l
 299.314 715.314 l
 </path>
-<text matrix="1 0 0 1 -29.2455 35.9155" transformations="translations" pos="96 752" stroke="black" type="label" width="28.94" height="8.302" depth="0" valign="baseline" size="large">Clock</text>
-<text matrix="1 0 0 1 230.755 7.9155" transformations="translations" pos="96 752" stroke="black" type="label" width="37.719" height="8.174" depth="2.32" valign="baseline" size="large">Output</text>
-<text matrix="1 0 0 1 50.7545 -28.0845" transformations="translations" pos="96 752" stroke="black" type="label" width="70.136" height="8.307" depth="2.32" valign="baseline" size="large">Shift Register</text>
+<text matrix="1 0 0 1 -29.2455 35.9155" transformations="translations" pos="96 752" stroke="black" type="label" width="56.191" height="17.213" depth="0" valign="baseline" size="Huge">Clock</text>
+<text matrix="1 0 0 1 224.566 4.3053" transformations="translations" pos="96 752" stroke="black" type="label" width="73.387" height="16.936" depth="4.82" valign="baseline" size="Huge">Output</text>
+<text matrix="1 0 0 1 32.6155 -37.0562" transformations="translations" pos="96 752" stroke="black" type="label" width="135.64" height="17.215" depth="4.82" valign="baseline" size="Huge">Shift Register</text>
 </page>
 </ipe>
