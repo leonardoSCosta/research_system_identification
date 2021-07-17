@@ -12,24 +12,34 @@
 \usepackage{amsmath} % assumes amsmath package installed
 \usepackage{amssymb}  % assumes amsmath package installed
 \usepackage{multicol,multirow,booktabs}
+\usepackage{textcomp}
+
+\newcommand{\matlab}{MATLAB\textsuperscript{\textregistered}}
+\newcommand{\simulink}{Simulink\textsuperscript{\textregistered}}
+
 \bibliographystyle{IEEEtran}
 
 \title{\LARGE \bf
-  Using system identification to obtain the models of a mobile robot and
-  tunning a PID position controller
+
+Using system identification to obtain the dynamic models of a mobile robot and
+tunning a PID position controller
+
 }
 
 \author{
   % Revisão double blinded
-  \authorblockN{Author A$^1$ and Author B$^2$}
-  \authorblockA{University Something, Somewhere -- XX, XXXXX\\
-  Email: authorA@e.mail$^1$\\ authorB@e.mail$^2$ }
-  \thanks{*This work was supported by someone.}
+  \authorblockN{XXXXXXXX XX XXXXX XXXXX$^1$ XXX XXXXXX XXXXXXXXXX$^2$}
+
+  \authorblockN{XXXXXXXX XX XXXXX XXXXX$^1$ and XXXXXX XXXXXXXXXX$^2$}
+  \authorblockA{XXXXXXXXXX XXXXXX XX XXX, XXX XXXXXXXX XX XXXXX -- XX, XXXXXX\\
+  Email: XXXXXXXXXXXX@XXX.XXX.XX$^1$\\ XXXXXXX@XXX.XXX.XX$^2$ }
+  \thanks{*XXXX XXXX XXX XXXXXXXXX XX XXXXXX XXXXXXXXXXXXX XXX.}% Revisão double blinded
 
 %   \authorblockN{Leonardo da Silva Costa$^1$ and Flavio Tonidandel$^2$}
 %   \authorblockA{University Center of FEI, São Bernardo do Campo -- SP, Brazil\\
 %   Email: unieleocosta@fei.edu.br$^1$\\ flaviot@fei.edu.br$^2$ }
 %   \thanks{*This work was supported by Centro Universitario FEI.}% Revisão double blinded
+
 }
 
 % Figura -> caption embaixo, Tabela -> caption em cima
@@ -43,20 +53,21 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{abstract}
 
-A system identification approach is proposed to solve the modelling problem for
-the robots in the Small Size League (SSL), due to its capacity to capture all
-effects/parameters that influence the system, such as the friction
-coefficients. First, a short investigation about the system linearity and time
-invariance is made, then, a short overview about the design of the PRBS and GBN
-input signals is shown. The ARX/ARMAX models also had a short overview, were
-identified and compared with respect to their capacity to represent the
-system, and to predict its future states. The Transfer Function models also
-were identified, via a step response experiment, and, were used to tune PID
-position controllers for the robot. In conclusion, the performance of both
-ARX/ARMAX models was similar, but, due to its reduced polynomial order, the
-ARMAX is a better choice over ARX.  Finally, given the last in-person
-competition, the estimated transfer functions proved to be a reasonable way to
-design the PID controllers, providing a good performance for the robots.
+A system identification approach is proposed to solve the problem of obtaining
+the dynamic models of the robots in the Small Size League (SSL), due to its
+capacity to capture all effects/parameters that influence the system, such as
+the friction coefficients. First, an investigation about the system linearity
+and time invariance is made, after that, a short overview about the design of
+the PRBS and GBN input signals is shown. Secondly, the ARX/ARMAX models were
+presented and identified using the parametrized PRBS/GBN signals. The models
+were compared regarding their capacity to represent the system and to predict
+the system's future states. The Transfer Function models also were identified,
+via a step response experiment, and, were used to tune PID position controllers
+for the robot. In conclusion, the performance of both ARX/ARMAX models was
+similar, but, due to its reduced polynomial order, the ARMAX is a better choice
+over ARX.  Finally, given the last in-person competition, the estimated
+transfer functions proved to be a reasonable way to design the PID controllers,
+providing a good performance for the robots.
 
 \end{abstract}
 
@@ -71,11 +82,11 @@ robots must be really well tunned, specifically the position controller, given
 that the robots must be extremely fast and precise, for example, a goalie which
 has to intercept a quick pass and shoot to goal play.
 
-However, tunning a any controller for this purpose, like a Proportional
-Integral Derivative (PID), is no easy task, since it requires a rather precise
-model of the system to achieve the desired performance. Beyond that, there are
-many parameters which change with time and from robot to robot.  For example,
-the carpet friction coefficient; friction in the gears and mechanical wear in
+However, tunning any controller for this purpose, like a Proportional Integral
+Derivative (PID), is not an easy task, since it requires a rather precise model
+of the system to achieve the desired performance. Beyond that, there are many
+parameters which change with time and from robot to robot.  For example, the
+carpet friction coefficient; friction in the gears and mechanical wear in
 general, which are insignificant in the timespan of a competition, but, can be
 more significant as the years add up; and, the case where different robots must
 be used together, e.g. older versions along with new ones, this has a huge
@@ -105,28 +116,29 @@ system identification technique.
 This paper will show the steps needed to perform a proper system
 identification, which includes the design of a input signal and choosing a
 model type and its order. It will also compare both ARX (AutoRegressive with
-eXtra inputs) and ARMAX (AutoRegressive Moving Average with eXtra inputs)
-models, as well as determine their best parameters for the model of an
-omnidirectional mobile robot. At last, it will show how practical the system
-identification technique can be when using it to tune a position PID controller
-for the robots.
+eXtra inputs)\cite{tangirala2014principles} and ARMAX (AutoRegressive Moving
+Average with eXtra inputs)\cite{tangirala2014principles} models, as well as
+determine their best parameters for the model of an omnidirectional mobile
+robot. At last, it will show how practical the system identification technique
+can be when using it to tune a position PID controller for the robots.
 
 \section{System Identification}
 
 System identification is the technique that allows the user to estimate the
 model of any system given its input and output data. It is commonly used when
-there is a system which is hard to model by using the classic methods (physics
-laws). According to \cite{ljung1998system}, through system identification one
-can obtain the model of a system in many mathematical formats, the most common
-are, Transfer Functions (TF), State Space and polynomial models.
+there is a system which is hard to model by using the classic methods, e.g.
+physics laws. According to \cite{ljung1998system}, through system
+identification one can obtain the model of a system in many mathematical
+formats. Transfer Functions (TF), State Space and polynomial models are the
+most common.
 
 \subsection{The Robot}
 
-As previously stated, the system used in this paper is an omnidirectional
-robot, it is composed of four swedish wheels at an angle $\phi = 33^\circ$ from
-the robot's horizontal axis, as illustrated in Fig. \ref{fig:ssl-robot}, this
-setup allows the robot to move in both $x$ and $y$ directions and spin around
-its center at the same time.
+The system used in this paper is an omnidirectional robot, it is composed of
+four swedish wheels at an angle $\phi = 33^\circ$ from the robot's horizontal
+axis, as illustrated in Fig. \ref{fig:ssl-robot}, this setup allows the robot
+to move in both $x$ and $y$ directions and spin around its center at the same
+time.
 
 There is a global coordinate system, represented by $X_f,\,Y_f$ and $\theta_f$,
 used to define the position of the robot in the field, $\vec P_r = \left[ x_f,
@@ -151,9 +163,10 @@ it is possible to see many techniques that can be used to experimentally
 determine if a system is linear.
 
 The technique that was used is the harmonic analysis, which consists of
-applying a sine wave $y(t) = A\sin(\omega t)$ to the system's input, then, if
-it is LTI and there is no noise, the output should have no more harmonics than
-the ones present in the input signal \cite{hosseini2011comparison}. This can be
+applying a sine wave $y(t) = A\sin(\omega t)$ to the system's input, where, $A$
+is the amplitude and $\omega$ is the angular frequency. Then, if the system is
+LTI and there is no noise, the output should have no more harmonics than the
+ones present in the input signal \cite{hosseini2011comparison}. This can be
 confirmed by analyzing the Discrete Fourier Transform (DFT)
 \cite{jenkins1999fourier} of the experiment data.
 
@@ -192,21 +205,21 @@ in the phase graph, most likely caused by the phase shift seen on Fig.
 
 \begin{figure}[!htb]
   \centering
-  \includegraphics[width=\linewidth]{Images/dft_x.pdf}
+  \includegraphics[width=0.9\linewidth]{Images/dft_x.pdf}
   \caption{DFT of the $x$ axis data.}
   \label{fig:dft_x}
 \end{figure}
 
 \begin{figure}[!htb]
   \centering
-  \includegraphics[width=\linewidth]{Images/dft_y.pdf}
+  \includegraphics[width=0.9\linewidth]{Images/dft_y.pdf}
   \caption{DFT of the $y$ axis data.}
   \label{fig:dft_y}
 \end{figure}
 
 \begin{figure}[!htb]
   \centering
-  \includegraphics[width=\linewidth]{Images/dft_w.pdf}
+  \includegraphics[width=0.9\linewidth]{Images/dft_w.pdf}
   \caption{DFT of the $\theta$ axis data.}
   \label{fig:dft_w}
 \end{figure}
@@ -215,14 +228,12 @@ Therefore, it is feasible to assume that the system is linear, even though the
 noise might create a few extra components, their influence in the system output
 is little.
 
-With respect to the time invariance of the system, \cite{ljung1987system}
-defines that, if the system output isn't influenced by the absolute time, it
-can be considered time-invariant. Therefore, since the models are supposed to
-be correct for around one week, which is the duration of one competition, and
-can be updated within a few minutes, it is reasonable to assume that they don't
-change with the absolute time.  Moreover, the aging effects in the mechanic
-system are only noticeable across many years of use. In conclusion, the system
-can be considered as LTI.
+With respect to the time invariance of the system, if the output isn't
+influenced by the absolute time, it can be considered time-invariant
+\cite{ljung1987system}. Therefore, since the models are supposed to be correct
+for around one week, which is the duration of one competition, and it can be
+updated within a few minutes, it is reasonable to assume that they don't change
+with the absolute time. In conclusion, the system can be considered as LTI.
 
 \section{Plant Excitation}
 
@@ -235,15 +246,15 @@ to see if any of those is more suited to this application.
 
 \subsection{Pseudo Random Binary Signal - PRBS}
 
-The main advantage of the PRBS signal is that, its correlation function is
-really close to the white noise's correlation function.  This is important
-because it makes the signal have a practically uniform distribution of the
-power spectral density, allowing it to excite all dynamics present in the
-system \cite{soderstrom1989}.
+The main advantage of the PRBS signal is that its correlation function is
+really close to the white noise's correlation function. This is important
+because it gives the signal a practically uniform distribution of the power
+spectral density, allowing it to excite all dynamics present in the system's
+frequency range \cite{soderstrom1989}.
 
-The PRBS signal can be easily generated using a digital circuit like the one
-seen on Fig. \ref{fig:prbs-gen}. Note that, the bits used in the \textbf{XOR}
-operation might change with $N$ \cite{aguirre2004introduccao}.
+The PRBS signal can be easily generated using a digital circuit (Fig.
+\ref{fig:prbs-gen}). Note that, the bits used in the \textbf{XOR} operation
+might change with $N$ \cite{aguirre2004introduccao}.
 
 \begin{figure}[!htb]
   \centering
@@ -278,9 +289,9 @@ and the results can be seen in Equation \eqref{eq:t_b_eq}.
 
 \subsection{Generalized Binary Noise - GBN}
 
-The GBN has some similar properties to the PRBS \cite{tulleken1990generalized}
-and it also has two parameters, the switching probability $p$, and the minimum
-switch period $T^*$, they determine the probability that the signal changes in
+The GBN \cite{tulleken1990generalized} has some similar properties to the PRBS
+and it also has two parameters: the switching probability $p$, and the minimum
+switch period $T^*$. They determine the probability that the signal changes in
 the current time step, and the minimum time that the signal must maintain its
 current value, respectively \cite{orenstein2013procedimento}. Regarding the
 parametrization of the signal, \cite{tulleken1990generalized} has some
@@ -345,20 +356,21 @@ commonly used in the design of Model Predictive Controllers
 
 \subsection{Transfer Function}
 
-When considering LIT SISO systems, the TF is one of the most commonly used
-\cite{aguirre2004introduccao}. It is defined as the Laplace transform of the
-impulse response of the system under no initial conditions, and can be
-represented as the relation between the Laplace transform of the output and
-input, as seen on Equation \eqref{eq:tf_def} \cite{ogata2002modern}.
+When considering LIT SISO systems, the TF ($H(s)$) is one of the most commonly
+used \cite{aguirre2004introduccao}. It is defined as the Laplace transform of
+the impulse response of the system under no initial conditions, and can be
+represented as the relation between the Laplace transform of the output
+($Y(s)$) and input ($X(s)$), as seen on Equation \eqref{eq:tf_def}
+\cite{ogata2002modern}.
 
 \begin{equation}
   H(s) = \frac{Y(s)}{X(s)}
   \label{eq:tf_def}
 \end{equation}
 
-As stated earlier, the TF is a practical type of model because, for first and
+As stated earlier, the TF is a versatile type of model because, for first and
 second order systems, it can be obtained by a simple step response experiment.
-Moreover, it allows a quick design of a PID controller when using the MATLAB
+Moreover, it allows a quick design of a PID controller when using the \matlab
 PID Tunner.
 
 One might question the use of the TF for the system considered in this paper,
@@ -366,7 +378,7 @@ due to the fact it is a Multiple Input Multiple Output (MIMO) system (3
 inputs/3 outputs), however, since it is a omnidirectional and holonomic system,
 its inputs and outputs can be considered separately.
 
-\subsection{ARX Models}
+\subsection{ARX Model}
 
 Both ARX and ARMAX models are based on a more general representation for
 discrete-time systems which can be seen on Equation \eqref{eq:arx_armax_g}
@@ -394,12 +406,12 @@ which is ARX($n_a,n_b$) with delay $n_k$, this notation specifies the order of
 the $A(q)$ ($n_a$) and $B(q)$ ($n_b$) polynomials, as well as the delay,
 specified in number of samples ($n_k$) \cite{tangirala2014principles}.
 
-\subsection{ARMAX Models}
+\subsection{ARMAX Model}
 
-Similarly to the ARX model, the ARMAX models uses the $A(q),\,B(q)$ and $C(q)$
-polynomials and can be seen on Equation \eqref{eq:armax_model}. The difference
-between them is that the ARMAX includes a Moving Average term in the ARX model,
-hence its name \cite{tangirala2014principles}.
+Similarly to the ARX model, the ARMAX model uses the $A(q),\,B(q)$ and $C(q)$
+polynomials and it can be seen on Equation \eqref{eq:armax_model}. The
+difference between them is that the ARMAX includes a Moving Average term in the
+ARX model \cite{tangirala2014principles}.
 
 \begin{equation}
 y(k)=\frac{B(q)}{A(q)}u(k)+\frac{C(q)}{A(q)}v(k)
@@ -465,12 +477,15 @@ model for the SSL robot.
 \section{Methodology}
 
 First of all, a few experiments were made in order to determine the best
-parameters for the PRBS and GBN signals. Then, these signals were used to
-identify the ARX/ARMAX models with polynomial orders ranging from 1 to 8, and
-delay ranging from 4 to 7.
+parameters for the PRBS and GBN signals. After that, these signals were sent
+simultaneously to the robot's inputs and the input-output data was measured.
+The collected data was then used to identify the ARX/ARMAX models with its
+polynomial orders ranging from 1 to 8, and delay ranging from 4 to 7. The
+identification process was done using the \matlab System Identification
+Toolbox.
 
-These models were compared using two metrics: Mean Relative Squared Error
-(MRSE) and normalized Root Mean Squared Error (nMRSE), seen on Equations
+The ARX/ARMAX models were compared using two metrics: Mean Relative Squared
+Error (MRSE) and normalized Root Mean Squared Error (nMRSE), seen on Equations
 \eqref{eq:MRSE} and \eqref{eq:nMRSE}, respectively.
 
 \begin{equation}
@@ -569,7 +584,7 @@ parameters for each experiment can be seen in Table \ref{tab:exp_params}.
 
 At last, the TF models were also identified, through the unit step response in
 each axis, and used to tune a PID position controller for each axis of the
-robot. The controller tunning was made using MATLAB Auto Tunner.
+robot. The controller tunning was made using \matlab Auto Tunner.
 
 For all the collected data the sampling time was $15\;ms$.
 
@@ -577,11 +592,10 @@ For all the collected data the sampling time was $15\;ms$.
 
 \subsection{Choosing the Right Model Order}
 
-The graphs and complete analysis made in order to choose which model order to
-use would not fit in this paper, or would be too small, therefore, they are
-available at \cite{identLeonardo}. But, to sumarize the process, all of the
-proposed models were identified using the best parametrization of the PRBS and
-GBN signals, then, they were compared and the best ones are:
+A complete analysis was made in order to choose which model order to use. In
+this paper, a small part of it will be shown. To summarize the process, all of
+the proposed models were identified using the best parametrization of the PRBS
+and GBN signals, then, they were compared and the best ones are:
 
 \begin{itemize}
   \item ARX(6,5) with delay $6$
@@ -611,13 +625,13 @@ right) were identified using experiment 1 and so on.
 \end{figure}
 
 By analyzing Fig. \ref{fig:mrse_arx} and \ref{fig:mrse_armax} it is possible to
-see that there little to no difference between the models, there are almost no
-cases where there is a difference greater than $1\%$ in the MRSE. Therefore,
-both models are perfectly good to represent the system.  One tiebreaker that
-could be used is the model order, i.e. the ARX model has polynomials with an
-order up to $6$, while the ARMAX model has polynomials with an order up to $3$,
-thus, the ARMAX model would be a better choice due to it needing less
-parameters to represent the system.
+see that there is a little to no difference between the models, there are
+almost no cases where there is a difference greater than $1\%$ in the MRSE.
+Therefore, both models are perfectly good to represent the system.  One
+tiebreaker that could be used is the model order, i.e. the ARX model has
+polynomials with an order up to $6$, while the ARMAX model has polynomials with
+an order up to $3$, thus, the ARMAX model would be a better choice, since it
+demands less parameters to represent the system.
 
 \subsection{Transfer Function Models}
 
@@ -667,7 +681,7 @@ all step commands had $0.4 \leq t_s \leq 0.6\;s$.
 
 \subsection{Design of the PID}
 
-In order to design the PID controller for each axis, a Simulink diagram was
+In order to design the PID controller for each axis, a \simulink diagram was
 built with the control loop for each axis, one example of these control loops
 can be seen on Fig. \ref{fig:control_x}.
 
@@ -736,11 +750,11 @@ slippage.
 \section{Conclusions}
 
 From the results shown previously, it is possible to confirm that the ARX/ARMAX
-models were successfully identified, providing really good predictions of the
-system's states, i.e. an MRSE lower than $3.5\%$ for 20 step prediction, which
-is around $0.3s$ in the future. Moreover, even though the performance of both
-models is similar, the ARMAX model is preferred over ARX due to its reduced
-order of polynomials.
+models were successfully identified, providing good predictions of the system's
+states, i.e. an MRSE lower than $3.5\%$ for 20 step prediction, which is around
+$0.3s$ in the future. Moreover, even though the performance of both models is
+similar, the ARMAX model is preferred over ARX due to its reduced order of
+polynomials.
 
 Regarding the identification and use of the TF models, some interesting results
 have been achieved, specially due to it allowing the design of the PID
@@ -750,7 +764,7 @@ in-person competition.
 
 Now, the next steps for this project is to utilize the ARMAX model in the
 design of even more sophisticated control systems, pushing the performance of
-the team even further.
+the robots even further.
 
 % \addtolength{\textheight}{-0cm}  % This command serves to balance the column lengths
 %                                   % on the last page of the document manually. It shortens
