@@ -24,15 +24,15 @@ if nargin < 2
 end
 
 %% Setup the Import Options
-opts = delimitedTextImportOptions("NumVariables", 4);
+opts = delimitedTextImportOptions("NumVariables", 6);
 
 % Specify range and delimiter
 opts.DataLines = dataLines;
 opts.Delimiter = ";";
 
 % Specify column names and types
-opts.VariableNames = ["Time", "Vsent", "VMeasured", "Rotation"];
-opts.VariableTypes = ["double", "double", "double", "double"];
+opts.VariableNames = ["Time", "Vsent", "VMeasured", "PosX", "PosY", "Rotation"];
+opts.VariableTypes = ["double", "double", "double", "double", "double", "double"];
 opts.ExtraColumnsRule = "ignore";
 opts.EmptyLineRule = "read";
 

@@ -1381,6 +1381,16 @@ function rtwHilite(aBlock,aParentSID) {
     }
 }
 
+function rtwHiliteMultiple(sids, action) {
+	//For new Code Gen report
+	if (top.slwebview) {
+        // webview 2.x
+        if (top.codeToWebViewArray(sids, action) === -1) {
+            alert("Cannot highlight block(s) in model Web view. It may not be exported.");
+        }
+    }
+}
+
 function str2StrVar(str) {
     return str.replace(/'/g,"''");
 }

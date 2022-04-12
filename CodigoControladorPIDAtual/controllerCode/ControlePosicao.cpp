@@ -7,9 +7,9 @@
  *
  * Code generation for model "ControlePosicao".
  *
- * Model version              : 1.110
- * Simulink Coder version : 9.3 (R2020a) 18-Nov-2019
- * C++ source code generated on : Thu Sep 24 14:05:30 2020
+ * Model version              : 2.3
+ * Simulink Coder version : 9.4 (R2020b) 29-Jul-2020
+ * C++ source code generated on : Tue Apr 12 13:27:39 2022
  *
  * Target selection: grt.tlc
  * Note: GRT includes extra infrastructure and instrumentation for prototyping
@@ -27,11 +27,13 @@
  *    '<S4>/If Action Subsystem1'
  *    '<S5>/If Action Subsystem'
  *    '<S5>/If Action Subsystem1'
+ *    '<S6>/If Action Subsystem'
+ *    '<S6>/If Action Subsystem1'
  */
 void ControlePosicaoModelClass::ControlePosic_IfActionSubsystem(real_T rtu_In1,
   real_T *rty_Out1)
 {
-  /* Inport: '<S150>/In1' */
+  /* Inport: '<S157>/In1' */
   *rty_Out1 = rtu_In1;
 }
 
@@ -41,19 +43,20 @@ void ControlePosicaoModelClass::step()
   real_T denAccum;
   real_T denAccum_0;
   real_T denAccum_1;
-  real_T rtb_Integrator_p;
-  real_T rtb_Merge;
   real_T rtb_FilterCoefficient;
-  real_T rtb_Integrator_d;
-  boolean_T rtb_NotEqual;
-  boolean_T rtb_Equal1;
-  real_T rtb_Merge_j;
+  real_T rtb_FilterCoefficient_f;
   real_T rtb_FilterCoefficient_l;
   real_T rtb_IntegralGain;
-  boolean_T rtb_NotEqual_o;
-  boolean_T rtb_Equal1_lz;
-  real_T rtb_FilterCoefficient_f;
+  real_T rtb_Integrator_d;
+  real_T rtb_Integrator_p;
+  real_T rtb_Merge;
+  real_T rtb_Merge_h;
+  real_T rtb_Merge_j;
   real_T rtb_SignPreIntegrator;
+  boolean_T rtb_Equal1;
+  boolean_T rtb_Equal1_lz;
+  boolean_T rtb_NotEqual;
+  boolean_T rtb_NotEqual_o;
   boolean_T rtb_NotEqual_p2;
 
   /* Sum: '<Root>/Sum2' incorporates:
@@ -68,14 +71,14 @@ void ControlePosicaoModelClass::step()
    */
   if (rtb_Integrator_p <= 0.001) {
     /* Outputs for IfAction SubSystem: '<S4>/If Action Subsystem' incorporates:
-     *  ActionPort: '<S150>/Action Port'
+     *  ActionPort: '<S157>/Action Port'
      */
     ControlePosic_IfActionSubsystem(1.0, &rtb_Merge);
 
     /* End of Outputs for SubSystem: '<S4>/If Action Subsystem' */
   } else {
     /* Outputs for IfAction SubSystem: '<S4>/If Action Subsystem1' incorporates:
-     *  ActionPort: '<S151>/Action Port'
+     *  ActionPort: '<S158>/Action Port'
      */
     ControlePosic_IfActionSubsystem(0.0, &rtb_Merge);
 
@@ -84,54 +87,57 @@ void ControlePosicaoModelClass::step()
 
   /* End of If: '<S4>/If' */
 
-  /* DiscreteIntegrator: '<S85>/Integrator' */
+  /* DiscreteIntegrator: '<S90>/Integrator' */
   if ((rtb_Merge > 0.0) && (ControlePosicao_DW.Integrator_PrevResetState <= 0))
   {
     ControlePosicao_DW.Integrator_DSTATE = 0.0;
   }
 
-  /* DiscreteIntegrator: '<S80>/Filter' */
+  /* DiscreteIntegrator: '<S85>/Filter' */
   if ((rtb_Merge > 0.0) && (ControlePosicao_DW.Filter_PrevResetState <= 0)) {
     ControlePosicao_DW.Filter_DSTATE = 0.0;
   }
 
-  /* Gain: '<S88>/Filter Coefficient' incorporates:
-   *  DiscreteIntegrator: '<S80>/Filter'
-   *  Gain: '<S79>/Derivative Gain'
-   *  Sum: '<S80>/SumD'
+  /* Gain: '<S93>/Filter Coefficient' incorporates:
+   *  DiscreteIntegrator: '<S85>/Filter'
+   *  Gain: '<S84>/Derivative Gain'
+   *  Sum: '<S85>/SumD'
    */
-  rtb_FilterCoefficient = (0.102966199285408 * rtb_Integrator_p -
-    ControlePosicao_DW.Filter_DSTATE) * 1.22722477558936;
+  rtb_FilterCoefficient = (0.950066222168132 * rtb_Integrator_p -
+    ControlePosicao_DW.Filter_DSTATE) * 2.53882579194084;
 
-  /* Sum: '<S94>/Sum' incorporates:
-   *  DiscreteIntegrator: '<S85>/Integrator'
-   *  Gain: '<S90>/Proportional Gain'
+  /* Sum: '<S99>/Sum' incorporates:
+   *  DiscreteIntegrator: '<S90>/Integrator'
+   *  Gain: '<S95>/Proportional Gain'
    */
-  rtb_Integrator_d = (1.80266580450494 * rtb_Integrator_p +
+  rtb_Integrator_d = (4.03320739846769 * rtb_Integrator_p +
                       ControlePosicao_DW.Integrator_DSTATE) +
     rtb_FilterCoefficient;
 
-  /* Saturate: '<S92>/Saturation' incorporates:
-   *  DeadZone: '<S78>/DeadZone'
+  /* Saturate: '<S97>/Saturation' incorporates:
+   *  DeadZone: '<S83>/DeadZone'
    */
-  if (rtb_Integrator_d > 1.75) {
-    ControlePosicao_Y.SinalControleX = 1.75;
-    rtb_Integrator_d -= 1.75;
+  if (rtb_Integrator_d > 3.0) {
+    /* Saturate: '<S97>/Saturation' */
+    ControlePosicao_Y.SinalControleX = 3.0;
+    rtb_Integrator_d -= 3.0;
   } else {
-    if (rtb_Integrator_d < -1.75) {
-      ControlePosicao_Y.SinalControleX = -1.75;
+    if (rtb_Integrator_d < -3.0) {
+      /* Saturate: '<S97>/Saturation' */
+      ControlePosicao_Y.SinalControleX = -3.0;
     } else {
+      /* Saturate: '<S97>/Saturation' */
       ControlePosicao_Y.SinalControleX = rtb_Integrator_d;
     }
 
-    if (rtb_Integrator_d >= -1.75) {
+    if (rtb_Integrator_d >= -3.0) {
       rtb_Integrator_d = 0.0;
     } else {
-      rtb_Integrator_d -= -1.75;
+      rtb_Integrator_d -= -3.0;
     }
   }
 
-  /* End of Saturate: '<S92>/Saturation' */
+  /* End of Saturate: '<S97>/Saturation' */
 
   /* DiscreteTransferFcn: '<Root>/TFPosicaoX' */
   denAccum = (ControlePosicao_Y.SinalControleX - -1.97003408267869 *
@@ -146,10 +152,10 @@ void ControlePosicaoModelClass::step()
   /* Outport: '<Root>/ErroX' */
   ControlePosicao_Y.ErroX = rtb_Integrator_p;
 
-  /* RelationalOperator: '<S78>/NotEqual' */
+  /* RelationalOperator: '<S81>/NotEqual' */
   rtb_NotEqual = (0.0 != rtb_Integrator_d);
 
-  /* Signum: '<S78>/SignPreSat' */
+  /* Signum: '<S81>/SignPreSat' */
   if (rtb_Integrator_d < 0.0) {
     rtb_Integrator_d = -1.0;
   } else {
@@ -158,12 +164,12 @@ void ControlePosicaoModelClass::step()
     }
   }
 
-  /* End of Signum: '<S78>/SignPreSat' */
+  /* End of Signum: '<S81>/SignPreSat' */
 
-  /* Gain: '<S82>/Integral Gain' */
-  rtb_Integrator_p *= 0.0195239502119297;
+  /* Gain: '<S87>/Integral Gain' */
+  rtb_Integrator_p *= 0.0908310845428691;
 
-  /* Signum: '<S78>/SignPreIntegrator' */
+  /* Signum: '<S81>/SignPreIntegrator' */
   if (rtb_Integrator_p < 0.0) {
     rtb_IntegralGain = -1.0;
   } else if (rtb_Integrator_p > 0.0) {
@@ -172,11 +178,11 @@ void ControlePosicaoModelClass::step()
     rtb_IntegralGain = rtb_Integrator_p;
   }
 
-  /* End of Signum: '<S78>/SignPreIntegrator' */
+  /* End of Signum: '<S81>/SignPreIntegrator' */
 
-  /* RelationalOperator: '<S78>/Equal1' incorporates:
-   *  DataTypeConversion: '<S78>/DataTypeConv1'
-   *  DataTypeConversion: '<S78>/DataTypeConv2'
+  /* RelationalOperator: '<S81>/Equal1' incorporates:
+   *  DataTypeConversion: '<S81>/DataTypeConv1'
+   *  DataTypeConversion: '<S81>/DataTypeConv2'
    */
   rtb_Equal1 = (static_cast<int8_T>(rtb_Integrator_d) == static_cast<int8_T>
                 (rtb_IntegralGain));
@@ -193,14 +199,14 @@ void ControlePosicaoModelClass::step()
    */
   if (rtb_Integrator_d <= 0.001) {
     /* Outputs for IfAction SubSystem: '<S5>/If Action Subsystem' incorporates:
-     *  ActionPort: '<S152>/Action Port'
+     *  ActionPort: '<S159>/Action Port'
      */
     ControlePosic_IfActionSubsystem(1.0, &rtb_Merge_j);
 
     /* End of Outputs for SubSystem: '<S5>/If Action Subsystem' */
   } else {
     /* Outputs for IfAction SubSystem: '<S5>/If Action Subsystem1' incorporates:
-     *  ActionPort: '<S153>/Action Port'
+     *  ActionPort: '<S160>/Action Port'
      */
     ControlePosic_IfActionSubsystem(0.0, &rtb_Merge_j);
 
@@ -209,68 +215,76 @@ void ControlePosicaoModelClass::step()
 
   /* End of If: '<S5>/If' */
 
-  /* DiscreteIntegrator: '<S133>/Integrator' */
+  /* DiscreteIntegrator: '<S140>/Integrator' */
   if ((rtb_Merge_j > 0.0) && (ControlePosicao_DW.Integrator_PrevResetState_p <=
        0)) {
     ControlePosicao_DW.Integrator_DSTATE_i = 0.0;
   }
 
-  /* DiscreteIntegrator: '<S128>/Filter' */
+  /* DiscreteIntegrator: '<S135>/Filter' */
   if ((rtb_Merge_j > 0.0) && (ControlePosicao_DW.Filter_PrevResetState_o <= 0))
   {
     ControlePosicao_DW.Filter_DSTATE_b = 0.0;
   }
 
-  /* Gain: '<S136>/Filter Coefficient' incorporates:
-   *  DiscreteIntegrator: '<S128>/Filter'
-   *  Gain: '<S127>/Derivative Gain'
-   *  Sum: '<S128>/SumD'
+  /* Gain: '<S143>/Filter Coefficient' incorporates:
+   *  DiscreteIntegrator: '<S135>/Filter'
+   *  Gain: '<S134>/Derivative Gain'
+   *  Sum: '<S135>/SumD'
    */
-  rtb_FilterCoefficient_l = (0.0252510897395415 * rtb_Integrator_d -
-    ControlePosicao_DW.Filter_DSTATE_b) * 1.70599272259623;
+  rtb_FilterCoefficient_l = (-0.0145517288009754 * rtb_Integrator_d -
+    ControlePosicao_DW.Filter_DSTATE_b) * 91.7808071829848;
 
-  /* Sum: '<S142>/Sum' incorporates:
-   *  DiscreteIntegrator: '<S133>/Integrator'
-   *  Gain: '<S138>/Proportional Gain'
+  /* Sum: '<S149>/Sum' incorporates:
+   *  DiscreteIntegrator: '<S140>/Integrator'
+   *  Gain: '<S145>/Proportional Gain'
    */
-  rtb_IntegralGain = (2.62167273219043 * rtb_Integrator_d +
+  rtb_IntegralGain = (4.28628670468869 * rtb_Integrator_d +
                       ControlePosicao_DW.Integrator_DSTATE_i) +
     rtb_FilterCoefficient_l;
 
-  /* Saturate: '<S140>/Saturation' incorporates:
-   *  DeadZone: '<S126>/DeadZone'
+  /* Saturate: '<S147>/Saturation' incorporates:
+   *  DeadZone: '<S133>/DeadZone'
    */
-  if (rtb_IntegralGain > 1.75) {
-    ControlePosicao_Y.SinalControleY = 1.75;
-    rtb_IntegralGain -= 1.75;
+  if (rtb_IntegralGain > 3.0) {
+    /* Saturate: '<S147>/Saturation' */
+    ControlePosicao_Y.SinalControleY = 3.0;
+    rtb_IntegralGain -= 3.0;
   } else {
-    if (rtb_IntegralGain < -1.75) {
-      ControlePosicao_Y.SinalControleY = -1.75;
+    if (rtb_IntegralGain < -3.0) {
+      /* Saturate: '<S147>/Saturation' */
+      ControlePosicao_Y.SinalControleY = -3.0;
     } else {
+      /* Saturate: '<S147>/Saturation' */
       ControlePosicao_Y.SinalControleY = rtb_IntegralGain;
     }
 
-    if (rtb_IntegralGain >= -1.75) {
+    if (rtb_IntegralGain >= -3.0) {
       rtb_IntegralGain = 0.0;
     } else {
-      rtb_IntegralGain -= -1.75;
+      rtb_IntegralGain -= -3.0;
     }
   }
 
-  /* End of Saturate: '<S140>/Saturation' */
+  /* End of Saturate: '<S147>/Saturation' */
 
   /* DiscreteTransferFcn: '<Root>/TFPosicaoY' */
   denAccum_0 = (ControlePosicao_Y.SinalControleY - -1.93989434819277 *
                 ControlePosicao_DW.TFPosicaoY_states[0]) - 0.939900946935122 *
     ControlePosicao_DW.TFPosicaoY_states[1];
 
+  /* Outport: '<Root>/PosRoboY' incorporates:
+   *  DiscreteTransferFcn: '<Root>/TFPosicaoY'
+   */
+  ControlePosicao_Y.PosRoboY = 0.000637817571138752 * denAccum_0;
+
   /* Outport: '<Root>/ErroY' */
   ControlePosicao_Y.ErroY = rtb_Integrator_d;
 
-  /* RelationalOperator: '<S126>/NotEqual' */
+  /* RelationalOperator: '<S131>/NotEqual' */
   rtb_NotEqual_o = (0.0 != rtb_IntegralGain);
 
-  /* Signum: '<S126>/SignPreSat' */
+  /* Signum: '<S131>/SignPreSat' */
   if (rtb_IntegralGain < 0.0) {
     rtb_IntegralGain = -1.0;
   } else {
@@ -279,28 +293,28 @@ void ControlePosicaoModelClass::step()
     }
   }
 
-  /* End of Signum: '<S126>/SignPreSat' */
+  /* End of Signum: '<S131>/SignPreSat' */
 
-  /* Gain: '<S130>/Integral Gain' */
-  rtb_Integrator_d *= 0.0396327631747005;
+  /* Gain: '<S137>/Integral Gain' */
+  rtb_Integrator_d *= 0.0966434611911266;
 
-  /* Signum: '<S126>/SignPreIntegrator' */
+  /* Signum: '<S131>/SignPreIntegrator' */
   if (rtb_Integrator_d < 0.0) {
-    rtb_FilterCoefficient_f = -1.0;
+    rtb_Merge_h = -1.0;
   } else if (rtb_Integrator_d > 0.0) {
-    rtb_FilterCoefficient_f = 1.0;
+    rtb_Merge_h = 1.0;
   } else {
-    rtb_FilterCoefficient_f = rtb_Integrator_d;
+    rtb_Merge_h = rtb_Integrator_d;
   }
 
-  /* End of Signum: '<S126>/SignPreIntegrator' */
+  /* End of Signum: '<S131>/SignPreIntegrator' */
 
-  /* RelationalOperator: '<S126>/Equal1' incorporates:
-   *  DataTypeConversion: '<S126>/DataTypeConv1'
-   *  DataTypeConversion: '<S126>/DataTypeConv2'
+  /* RelationalOperator: '<S131>/Equal1' incorporates:
+   *  DataTypeConversion: '<S131>/DataTypeConv1'
+   *  DataTypeConversion: '<S131>/DataTypeConv2'
    */
   rtb_Equal1_lz = (static_cast<int8_T>(rtb_IntegralGain) == static_cast<int8_T>
-                   (rtb_FilterCoefficient_f));
+                   (rtb_Merge_h));
 
   /* Sum: '<Root>/Sum1' incorporates:
    *  Inport: '<Root>/PosAngular'
@@ -309,52 +323,84 @@ void ControlePosicaoModelClass::step()
   rtb_IntegralGain = ControlePosicao_U.PosAngular -
     ControlePosicao_U.ReAlimAngular;
 
-  /* Gain: '<S40>/Filter Coefficient' incorporates:
-   *  DiscreteIntegrator: '<S32>/Filter'
-   *  Gain: '<S31>/Derivative Gain'
-   *  Sum: '<S32>/SumD'
+  /* If: '<S6>/If' incorporates:
+   *  Constant: '<S6>/Constant'
+   *  Constant: '<S6>/Constant1'
    */
-  rtb_FilterCoefficient_f = (0.648198669917731 * rtb_IntegralGain -
-    ControlePosicao_DW.Filter_DSTATE_d) * 13.765961843175;
+  if (rtb_IntegralGain < 0.005) {
+    /* Outputs for IfAction SubSystem: '<S6>/If Action Subsystem' incorporates:
+     *  ActionPort: '<S161>/Action Port'
+     */
+    ControlePosic_IfActionSubsystem(1.0, &rtb_Merge_h);
 
-  /* Sum: '<S46>/Sum' incorporates:
-   *  DiscreteIntegrator: '<S37>/Integrator'
-   *  Gain: '<S42>/Proportional Gain'
+    /* End of Outputs for SubSystem: '<S6>/If Action Subsystem' */
+  } else {
+    /* Outputs for IfAction SubSystem: '<S6>/If Action Subsystem1' incorporates:
+     *  ActionPort: '<S162>/Action Port'
+     */
+    ControlePosic_IfActionSubsystem(0.0, &rtb_Merge_h);
+
+    /* End of Outputs for SubSystem: '<S6>/If Action Subsystem1' */
+  }
+
+  /* End of If: '<S6>/If' */
+
+  /* DiscreteIntegrator: '<S40>/Integrator' */
+  if ((rtb_Merge_h > 0.0) && (ControlePosicao_DW.Integrator_PrevResetState_m <=
+       0)) {
+    ControlePosicao_DW.Integrator_DSTATE_b = 0.0;
+  }
+
+  /* DiscreteIntegrator: '<S35>/Filter' */
+  if ((rtb_Merge_h > 0.0) && (ControlePosicao_DW.Filter_PrevResetState_p <= 0))
+  {
+    ControlePosicao_DW.Filter_DSTATE_d = 0.0;
+  }
+
+  /* Gain: '<S43>/Filter Coefficient' incorporates:
+   *  DiscreteIntegrator: '<S35>/Filter'
+   *  Gain: '<S34>/Derivative Gain'
+   *  Sum: '<S35>/SumD'
    */
-  rtb_SignPreIntegrator = (6.94202553376377 * rtb_IntegralGain +
+  rtb_FilterCoefficient_f = (-0.00855752029519657 * rtb_IntegralGain -
+    ControlePosicao_DW.Filter_DSTATE_d) * 92.2874642458144;
+
+  /* Sum: '<S49>/Sum' incorporates:
+   *  DiscreteIntegrator: '<S40>/Integrator'
+   *  Gain: '<S45>/Proportional Gain'
+   */
+  rtb_SignPreIntegrator = (2.56587027614655 * rtb_IntegralGain +
     ControlePosicao_DW.Integrator_DSTATE_b) + rtb_FilterCoefficient_f;
 
-  /* Saturate: '<S44>/Saturation' incorporates:
-   *  DeadZone: '<S30>/DeadZone'
+  /* Saturate: '<S47>/Saturation' incorporates:
+   *  DeadZone: '<S33>/DeadZone'
    */
-  if (rtb_SignPreIntegrator > 6.25) {
-    ControlePosicao_Y.SinalControleW = 6.25;
-    rtb_SignPreIntegrator -= 6.25;
+  if (rtb_SignPreIntegrator > 8.0) {
+    /* Saturate: '<S47>/Saturation' */
+    ControlePosicao_Y.SinalControleW = 8.0;
+    rtb_SignPreIntegrator -= 8.0;
   } else {
-    if (rtb_SignPreIntegrator < -6.25) {
-      ControlePosicao_Y.SinalControleW = -6.25;
+    if (rtb_SignPreIntegrator < -8.0) {
+      /* Saturate: '<S47>/Saturation' */
+      ControlePosicao_Y.SinalControleW = -8.0;
     } else {
+      /* Saturate: '<S47>/Saturation' */
       ControlePosicao_Y.SinalControleW = rtb_SignPreIntegrator;
     }
 
-    if (rtb_SignPreIntegrator >= -6.25) {
+    if (rtb_SignPreIntegrator >= -8.0) {
       rtb_SignPreIntegrator = 0.0;
     } else {
-      rtb_SignPreIntegrator -= -6.25;
+      rtb_SignPreIntegrator -= -8.0;
     }
   }
 
-  /* End of Saturate: '<S44>/Saturation' */
+  /* End of Saturate: '<S47>/Saturation' */
 
   /* DiscreteTransferFcn: '<Root>/TFPosicaoAngular' */
   denAccum_1 = (ControlePosicao_Y.SinalControleW - -1.90090134081304 *
                 ControlePosicao_DW.TFPosicaoAngular_states[0]) -
     0.900906322193617 * ControlePosicao_DW.TFPosicaoAngular_states[1];
-
-  /* Outport: '<Root>/PosRoboY' incorporates:
-   *  DiscreteTransferFcn: '<Root>/TFPosicaoY'
-   */
-  ControlePosicao_Y.PosRoboY = 0.000637817571138752 * denAccum_0;
 
   /* Outport: '<Root>/PosRoboAngular' incorporates:
    *  DiscreteTransferFcn: '<Root>/TFPosicaoAngular'
@@ -364,10 +410,10 @@ void ControlePosicaoModelClass::step()
   /* Outport: '<Root>/ErroW' */
   ControlePosicao_Y.ErroW = rtb_IntegralGain;
 
-  /* RelationalOperator: '<S30>/NotEqual' */
+  /* RelationalOperator: '<S31>/NotEqual' */
   rtb_NotEqual_p2 = (0.0 != rtb_SignPreIntegrator);
 
-  /* Signum: '<S30>/SignPreSat' */
+  /* Signum: '<S31>/SignPreSat' */
   if (rtb_SignPreIntegrator < 0.0) {
     rtb_SignPreIntegrator = -1.0;
   } else {
@@ -376,22 +422,22 @@ void ControlePosicaoModelClass::step()
     }
   }
 
-  /* End of Signum: '<S30>/SignPreSat' */
+  /* End of Signum: '<S31>/SignPreSat' */
 
-  /* Gain: '<S34>/Integral Gain' */
-  rtb_IntegralGain *= 0.436430943774027;
+  /* Gain: '<S37>/Integral Gain' */
+  rtb_IntegralGain *= 0.0588902574914038;
 
-  /* Switch: '<S78>/Switch' incorporates:
-   *  Constant: '<S78>/Constant1'
-   *  Logic: '<S78>/AND3'
+  /* Switch: '<S81>/Switch' incorporates:
+   *  Constant: '<S81>/Constant1'
+   *  Logic: '<S81>/AND3'
    */
   if (rtb_NotEqual && rtb_Equal1) {
     rtb_Integrator_p = 0.0;
   }
 
-  /* End of Switch: '<S78>/Switch' */
+  /* End of Switch: '<S81>/Switch' */
 
-  /* Update for DiscreteIntegrator: '<S85>/Integrator' */
+  /* Update for DiscreteIntegrator: '<S90>/Integrator' */
   ControlePosicao_DW.Integrator_DSTATE += 0.015 * rtb_Integrator_p;
   if (rtb_Merge > 0.0) {
     ControlePosicao_DW.Integrator_PrevResetState = 1;
@@ -403,9 +449,9 @@ void ControlePosicaoModelClass::step()
     ControlePosicao_DW.Integrator_PrevResetState = 2;
   }
 
-  /* End of Update for DiscreteIntegrator: '<S85>/Integrator' */
+  /* End of Update for DiscreteIntegrator: '<S90>/Integrator' */
 
-  /* Update for DiscreteIntegrator: '<S80>/Filter' */
+  /* Update for DiscreteIntegrator: '<S85>/Filter' */
   ControlePosicao_DW.Filter_DSTATE += 0.015 * rtb_FilterCoefficient;
   if (rtb_Merge > 0.0) {
     ControlePosicao_DW.Filter_PrevResetState = 1;
@@ -417,24 +463,24 @@ void ControlePosicaoModelClass::step()
     ControlePosicao_DW.Filter_PrevResetState = 2;
   }
 
-  /* End of Update for DiscreteIntegrator: '<S80>/Filter' */
+  /* End of Update for DiscreteIntegrator: '<S85>/Filter' */
 
   /* Update for DiscreteTransferFcn: '<Root>/TFPosicaoX' */
   ControlePosicao_DW.TFPosicaoX_states[1] =
     ControlePosicao_DW.TFPosicaoX_states[0];
   ControlePosicao_DW.TFPosicaoX_states[0] = denAccum;
 
-  /* Switch: '<S126>/Switch' incorporates:
-   *  Constant: '<S126>/Constant1'
-   *  Logic: '<S126>/AND3'
+  /* Switch: '<S131>/Switch' incorporates:
+   *  Constant: '<S131>/Constant1'
+   *  Logic: '<S131>/AND3'
    */
   if (rtb_NotEqual_o && rtb_Equal1_lz) {
     rtb_Integrator_d = 0.0;
   }
 
-  /* End of Switch: '<S126>/Switch' */
+  /* End of Switch: '<S131>/Switch' */
 
-  /* Update for DiscreteIntegrator: '<S133>/Integrator' */
+  /* Update for DiscreteIntegrator: '<S140>/Integrator' */
   ControlePosicao_DW.Integrator_DSTATE_i += 0.015 * rtb_Integrator_d;
   if (rtb_Merge_j > 0.0) {
     ControlePosicao_DW.Integrator_PrevResetState_p = 1;
@@ -446,9 +492,9 @@ void ControlePosicaoModelClass::step()
     ControlePosicao_DW.Integrator_PrevResetState_p = 2;
   }
 
-  /* End of Update for DiscreteIntegrator: '<S133>/Integrator' */
+  /* End of Update for DiscreteIntegrator: '<S140>/Integrator' */
 
-  /* Update for DiscreteIntegrator: '<S128>/Filter' */
+  /* Update for DiscreteIntegrator: '<S135>/Filter' */
   ControlePosicao_DW.Filter_DSTATE_b += 0.015 * rtb_FilterCoefficient_l;
   if (rtb_Merge_j > 0.0) {
     ControlePosicao_DW.Filter_PrevResetState_o = 1;
@@ -460,14 +506,14 @@ void ControlePosicaoModelClass::step()
     ControlePosicao_DW.Filter_PrevResetState_o = 2;
   }
 
-  /* End of Update for DiscreteIntegrator: '<S128>/Filter' */
+  /* End of Update for DiscreteIntegrator: '<S135>/Filter' */
 
   /* Update for DiscreteTransferFcn: '<Root>/TFPosicaoY' */
   ControlePosicao_DW.TFPosicaoY_states[1] =
     ControlePosicao_DW.TFPosicaoY_states[0];
   ControlePosicao_DW.TFPosicaoY_states[0] = denAccum_0;
 
-  /* Signum: '<S30>/SignPreIntegrator' */
+  /* Signum: '<S31>/SignPreIntegrator' */
   if (rtb_IntegralGain < 0.0) {
     rtb_Integrator_p = -1.0;
   } else if (rtb_IntegralGain > 0.0) {
@@ -476,26 +522,50 @@ void ControlePosicaoModelClass::step()
     rtb_Integrator_p = rtb_IntegralGain;
   }
 
-  /* End of Signum: '<S30>/SignPreIntegrator' */
+  /* End of Signum: '<S31>/SignPreIntegrator' */
 
-  /* Switch: '<S30>/Switch' incorporates:
-   *  Constant: '<S30>/Constant1'
-   *  DataTypeConversion: '<S30>/DataTypeConv1'
-   *  DataTypeConversion: '<S30>/DataTypeConv2'
-   *  Logic: '<S30>/AND3'
-   *  RelationalOperator: '<S30>/Equal1'
+  /* Switch: '<S31>/Switch' incorporates:
+   *  Constant: '<S31>/Constant1'
+   *  DataTypeConversion: '<S31>/DataTypeConv1'
+   *  DataTypeConversion: '<S31>/DataTypeConv2'
+   *  Logic: '<S31>/AND3'
+   *  RelationalOperator: '<S31>/Equal1'
    */
   if (rtb_NotEqual_p2 && (static_cast<int8_T>(rtb_SignPreIntegrator) ==
                           static_cast<int8_T>(rtb_Integrator_p))) {
     rtb_IntegralGain = 0.0;
   }
 
-  /* End of Switch: '<S30>/Switch' */
+  /* End of Switch: '<S31>/Switch' */
 
-  /* Update for DiscreteIntegrator: '<S37>/Integrator' */
+  /* Update for DiscreteIntegrator: '<S40>/Integrator' incorporates:
+   *  DiscreteIntegrator: '<S35>/Filter'
+   */
   ControlePosicao_DW.Integrator_DSTATE_b += 0.015 * rtb_IntegralGain;
+  if (rtb_Merge_h > 0.0) {
+    ControlePosicao_DW.Integrator_PrevResetState_m = 1;
+    ControlePosicao_DW.Filter_PrevResetState_p = 1;
+  } else {
+    if (rtb_Merge_h < 0.0) {
+      ControlePosicao_DW.Integrator_PrevResetState_m = -1;
+    } else if (rtb_Merge_h == 0.0) {
+      ControlePosicao_DW.Integrator_PrevResetState_m = 0;
+    } else {
+      ControlePosicao_DW.Integrator_PrevResetState_m = 2;
+    }
 
-  /* Update for DiscreteIntegrator: '<S32>/Filter' */
+    if (rtb_Merge_h < 0.0) {
+      ControlePosicao_DW.Filter_PrevResetState_p = -1;
+    } else if (rtb_Merge_h == 0.0) {
+      ControlePosicao_DW.Filter_PrevResetState_p = 0;
+    } else {
+      ControlePosicao_DW.Filter_PrevResetState_p = 2;
+    }
+  }
+
+  /* End of Update for DiscreteIntegrator: '<S40>/Integrator' */
+
+  /* Update for DiscreteIntegrator: '<S35>/Filter' */
   ControlePosicao_DW.Filter_DSTATE_d += 0.015 * rtb_FilterCoefficient_f;
 
   /* Update for DiscreteTransferFcn: '<Root>/TFPosicaoAngular' */
@@ -507,17 +577,23 @@ void ControlePosicaoModelClass::step()
 /* Model initialize function */
 void ControlePosicaoModelClass::initialize()
 {
-  /* InitializeConditions for DiscreteIntegrator: '<S85>/Integrator' */
+  /* InitializeConditions for DiscreteIntegrator: '<S90>/Integrator' */
   ControlePosicao_DW.Integrator_PrevResetState = 2;
 
-  /* InitializeConditions for DiscreteIntegrator: '<S80>/Filter' */
+  /* InitializeConditions for DiscreteIntegrator: '<S85>/Filter' */
   ControlePosicao_DW.Filter_PrevResetState = 2;
 
-  /* InitializeConditions for DiscreteIntegrator: '<S133>/Integrator' */
+  /* InitializeConditions for DiscreteIntegrator: '<S140>/Integrator' */
   ControlePosicao_DW.Integrator_PrevResetState_p = 2;
 
-  /* InitializeConditions for DiscreteIntegrator: '<S128>/Filter' */
+  /* InitializeConditions for DiscreteIntegrator: '<S135>/Filter' */
   ControlePosicao_DW.Filter_PrevResetState_o = 2;
+
+  /* InitializeConditions for DiscreteIntegrator: '<S40>/Integrator' */
+  ControlePosicao_DW.Integrator_PrevResetState_m = 2;
+
+  /* InitializeConditions for DiscreteIntegrator: '<S35>/Filter' */
+  ControlePosicao_DW.Filter_PrevResetState_p = 2;
 }
 
 /* Model terminate function */
@@ -527,11 +603,11 @@ void ControlePosicaoModelClass::terminate()
 }
 
 /* Constructor */
-ControlePosicaoModelClass::ControlePosicaoModelClass():
-  ControlePosicao_DW()
-  ,ControlePosicao_U()
-  ,ControlePosicao_Y()
-  ,ControlePosicao_M()
+ControlePosicaoModelClass::ControlePosicaoModelClass() :
+  ControlePosicao_DW(),
+  ControlePosicao_U(),
+  ControlePosicao_Y(),
+  ControlePosicao_M()
 {
   /* Currently there is no constructor body generated.*/
 }

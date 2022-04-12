@@ -107,9 +107,9 @@ function updateTokenLink(id) {
         for (var i=0; i<els.length; i++) {
             defObj = null;
             if (codeDef) {
-                if (codeDef.def[srcFilename + ":" + els[i].text]) {
+                if (codeDef.def.hasOwnProperty(srcFilename + ":" + els[i].text)) {
                     defObj = codeDef.def[srcFilename + ":" + els[i].text];
-                } else if (codeDef.def[els[i].text]) {
+                } else if (codeDef.def.hasOwnProperty(els[i].text)) {
                     defObj = codeDef.def[els[i].text];
                 }
             } 

@@ -1,15 +1,10 @@
 ###########################################################################
-## Makefile generated for Simulink model 'ControlePosicao'. 
+## Makefile generated for component 'ControlePosicao'. 
 ## 
 ## Makefile     : ControlePosicao.mk
-## Generated on : Thu Sep 24 14:05:37 2020
-## MATLAB Coder version: 5.0 (R2020a)
-## 
-## Build Info:
-## 
+## Generated on : Fri Mar 25 13:09:19 2022
 ## Final product: $(RELATIVE_PATH_TO_ANCHOR)/ControlePosicao
 ## Product type : executable
-## Build type   : Top-Level Standalone Executable
 ## 
 ###########################################################################
 
@@ -23,11 +18,10 @@
 
 PRODUCT_NAME              = ControlePosicao
 MAKEFILE                  = ControlePosicao.mk
-MATLAB_ROOT               = /home/leonardo/MATLAB/R2020a
-MATLAB_BIN                = /home/leonardo/MATLAB/R2020a/bin
+MATLAB_ROOT               = /home/leonardo/MATLAB/R2020b
+MATLAB_BIN                = /home/leonardo/MATLAB/R2020b/bin
 MATLAB_ARCH_BIN           = $(MATLAB_BIN)/glnxa64
-MASTER_ANCHOR_DIR         = 
-START_DIR                 = /home/leonardo/Repositorios/SSL_PID_PositionController
+START_DIR                 = /home/leonardo/Repositorios/ic_identificacao/RoboSimulink
 SOLVER                    = 
 SOLVER_OBJ                = 
 CLASSIC_INTERFACE         = 0
@@ -43,7 +37,7 @@ CPP_STANDARD_OPTS         = -fwrapv -std=c++03 -pedantic -Wno-long-long
 
 # Toolchain Name:          GNU gcc/g++ | gmake (64-bit Linux)
 # Supported Version(s):    
-# ToolchainInfo Version:   2020a
+# ToolchainInfo Version:   2020b
 # Specification Revision:  1.0
 # 
 #-------------------------------------------
@@ -206,7 +200,7 @@ LIBS =
 ## SYSTEM LIBRARIES
 ###########################################################################
 
-SYSTEM_LIBS =  -lm
+SYSTEM_LIBS = 
 
 ###########################################################################
 ## ADDITIONAL TOOLCHAIN FLAGS

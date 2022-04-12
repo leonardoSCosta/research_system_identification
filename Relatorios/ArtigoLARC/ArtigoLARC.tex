@@ -86,7 +86,7 @@ However, tunning any controller for this purpose, like a Proportional Integral
 Derivative (PID), is not an easy task, since it requires a rather precise model
 of the system to achieve the desired performance. Beyond that, there are many
 parameters which change with time and from robot to robot.  For example, the
-carpet friction coefficient; friction in the gears and mechanical wear in
+carpet friction coefficient, friction in the gears and mechanical wear in
 general, which are insignificant in the timespan of a competition, but, can be
 more significant as the years add up; and, the case where different robots must
 be used together, e.g. older versions along with new ones, this has a huge
@@ -254,12 +254,12 @@ frequency range \cite{soderstrom1989}.
 
 The PRBS signal can be easily generated using a digital circuit (Fig.
 \ref{fig:prbs-gen}). Note that, the bits used in the \textbf{XOR} operation
-might change with $N$ \cite{aguirre2004introduccao}.
+might change with $n$ \cite{aguirre2004introduccao}.
 
 \begin{figure}[!htb]
   \centering
   \includegraphics[width=0.55\linewidth]{Images/PRBS_gen}
-  \caption{PRBS Generator for $N = 6$ \cite{aguirre2004introduccao}}
+  \caption{PRBS Generator for $n = 6$ \cite{aguirre2004introduccao}}
   \label{fig:prbs-gen}
 \end{figure}
 
@@ -275,8 +275,8 @@ shown in Equation \eqref{eq:prbs_tb} \cite{aguirre2004introduccao}.
 
 Where, $n$ is the size of the shift register and $\tau_{min}$ is the smallest
 time constant of the system. Using \cite{ogata2002modern} as reference, the
-time constants of the system were measured using a simple unit step response
-and the results can be seen in Equation \eqref{eq:t_b_eq}.
+time constants of the system were measured using a unit step response and the
+results can be seen in Equation \eqref{eq:t_b_eq}.
 
 \begin{equation}
   \left.\begin{aligned}
@@ -368,7 +368,7 @@ represented as the relation between the Laplace transform of the output
   \label{eq:tf_def}
 \end{equation}
 
-As stated earlier, the TF is a versatile type of model because, for first and
+As stated earlier, the TF is a versatile type of model, because, for first and
 second order systems, it can be obtained by a simple step response experiment.
 Moreover, it allows a quick design of a PID controller when using the \matlab
 PID Tunner.
@@ -393,8 +393,8 @@ y(k)=\frac{B(q)}{F(q)A(q)}u(k)+\frac{C(q)}{D(q)A(q)}v(k)
 \end{equation}
 
 What differs between each type of polynomial model is which polynomials are
-used. For instance, the ARX model only uses $B(q)$ and $A(q)$, it can be seen
-on Equation \eqref{eq:arx_model}.
+used. For instance, the ARX model only uses $B(q)$ and $A(q)$, as seen in
+Equation \eqref{eq:arx_model}.
 
 \begin{equation}
 y(k)=\frac{B(q)}{A(q)}u(k)+\frac{1}{A(q)}v(k)
@@ -498,7 +498,7 @@ nRMSE = \Bigl(1 - \frac{\sqrt{\sum_{j=1}^{N} \hat{e}_{ij}^{2}}}{\sqrt{\sum_{j=1}
 \label{eq:nMRSE}
 \end{equation}
 
-Where, $k$ in the number of outputs of the system, $N$ is the number of
+Where, $k$ is the number of outputs in the system, $N$ is the number of
 samples, $\hat e$ is the prediction error at sample $j$, $y$ is the output at
 sample $j$ and $\bar y$ is the mean value of the output.
 
@@ -515,10 +515,10 @@ average line (nMRSE $\approx 0\%$).
 
 The models were tested using the cross validation method, where, three
 experiments were made, one was used to identify the model and the other two
-were used to validate the model. The models were compared regarding their
-capacity to represent the system at the current time, and to predict the
-system's future states, thus, the 5, 10 and 20 step predictions were used. The
-parameters for each experiment can be seen in Table \ref{tab:exp_params}.
+were used for validation. The models were compared regarding their capacity to
+represent the system at the current time, and to predict the system's future
+states, thus, the 5, 10 and 20 step predictions were used. The parameters for
+each experiment can be seen in Table \ref{tab:exp_params}.
 
 % \begin{table}[!htb]
 %   \centering
@@ -586,7 +586,9 @@ At last, the TF models were also identified, through the unit step response in
 each axis, and used to tune a PID position controller for each axis of the
 robot. The controller tunning was made using \matlab Auto Tunner.
 
-For all the collected data the sampling time was $15\;ms$.
+For all the collected data the sampling time was $15\;ms$. And the PRBS signal
+used has $n = 8$.
+
 
 \section{Results}
 
@@ -635,11 +637,16 @@ demands less parameters to represent the system.
 
 \subsection{Transfer Function Models}
 
-To obtain the TF models for each axis of the robot, a unit step response
-experiment was made for each axis individually. The obtained models can be seen
-on Equations \eqref{eq:tf_x}, \eqref{eq:tf_y} and \eqref{eq:tf_w}. The nMRSE
-for them is $97.63\%,\,98.68\%$ and $98.96\%$ for the $x_f,\,y_f$ and $\theta$
-axis, respectively.
+% To obtain the TF models for each axis of the robot, a unit step response
+% experiment was made for each axis individually. The obtained models can be seen
+% on Equations \eqref{eq:tf_x}, \eqref{eq:tf_y} and \eqref{eq:tf_w}. The nMRSE
+% for them is $97.63\%,\,98.68\%$ and $98.96\%$ for the $x_f,\,y_f$ and $\theta$
+% axis, respectively.
+
+The obtained TF models for each axis of the robot can be seen in Equations
+\eqref{eq:tf_x}, \eqref{eq:tf_y} and \eqref{eq:tf_w}. The nMRSE for them is
+$97.63\%,\,98.68\%$ and $98.96\%$ for the $x_f,\,y_f$ and $\theta$ axis,
+respectively.
 
 \begin{align}
   \frac{P_x(z)}{V_x(z)} &= \frac{0.0003494}{ z^{2}-1.97 z+0.97} \label{eq:tf_x}\\
@@ -649,9 +656,9 @@ axis, respectively.
 
 In order to identify these models, the number of poles ($n_p$) and zeros
 ($n_z$) had to be specified. In this case they were $n_p = 2$ and $n_z = 0$,
-these values values were determined by trial and error, they were the least
-amount of poles/zeros that resulted in a good fit of the model (nMRSE greater
-than $95\%$).
+these values values were determined by trial and error, and, they were the
+least amount of poles/zeros that resulted in a good fit of the model (nMRSE
+greater than $95\%$).
 
 It is important to note that, when performing the identification of the models,
 the output data must always start from zero, since the TF model doesn't have
@@ -683,7 +690,7 @@ all step commands had $0.4 \leq t_s \leq 0.6\;s$.
 
 In order to design the PID controller for each axis, a \simulink diagram was
 built with the control loop for each axis, one example of these control loops
-can be seen on Fig. \ref{fig:control_x}.
+can be seen on Fig.~\ref{fig:control_x}.
 
 \begin{figure}[!htb]
   \centering
@@ -694,9 +701,10 @@ can be seen on Fig. \ref{fig:control_x}.
 
 The controllers were tunned in order to have the least amount of overshoot and
 settling time as possible. What limits this is how much control effort is
-necessary, when considering the SSL robot, its maximum speed is around
-$2.5\;m/s$ (linear) and $6.25\;rad/s$ (rotation). Therefore, the models were tunned
-and their performance parameters can be seen on Table \ref{tab:systemParam}.
+necessary, when considering the team's SSL robot, its maximum speed is around
+$2.5\;m/s$ (linear) and $6.25\;rad/s$ (rotation). Therefore, the models were
+tunned accordingly to that. The performance parameters of the controllers can
+be seen on Table \ref{tab:systemParam}.
 
 \begin{table}[!htb]
   \centering
@@ -713,7 +721,7 @@ and their performance parameters can be seen on Table \ref{tab:systemParam}.
   \end{tabular}
 \end{table}
 
-Finally, the controllers were deployed in the team's software and they were
+Finally, the controllers were deployed into the team's software and they were
 tested in the actual robot. The step response can be seen on Fig.
 \ref{fig:resultController} and the measured performance parameters can be seen
 on Table \ref{tab:measSystemParam}.
@@ -742,7 +750,7 @@ on Table \ref{tab:measSystemParam}.
 
 There are some noticeable differences between the tunned values and what was
 actually measured, but they are still acceptable. One possible reason for the
-deviation between these values, specially the $x_f$ rise time and $y_f$
+deviation between these values, especially the $x_f$ rise time and $y_f$
 settling time, is that, since the robot doesn't have a proper controller for
 the wheels, there is no limit to its acceleration, resulting in a small wheel
 slippage.

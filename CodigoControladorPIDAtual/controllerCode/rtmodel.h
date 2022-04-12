@@ -7,9 +7,9 @@
  *
  * Code generation for model "ControlePosicao".
  *
- * Model version              : 1.110
- * Simulink Coder version : 9.3 (R2020a) 18-Nov-2019
- * C++ source code generated on : Thu Sep 24 14:05:30 2020
+ * Model version              : 2.3
+ * Simulink Coder version : 9.4 (R2020b) 29-Jul-2020
+ * C++ source code generated on : Tue Apr 12 13:27:39 2022
  *
  * Target selection: grt.tlc
  * Note: GRT includes extra infrastructure and instrumentation for prototyping
@@ -25,6 +25,8 @@
  *  Includes the appropriate headers when we are using rtModel
  */
 #include "ControlePosicao.h"
+#define MODEL_CLASSNAME                ControlePosicaoModelClass
+#define MODEL_STEPNAME                 step
 #define GRTINTERFACE                   0
 
 /*
@@ -32,13 +34,10 @@
  * ROOT_IO_FORMAT: 1 (Structure reference)
  * ROOT_IO_FORMAT: 2 (Part of model data structure)
  */
-# define ROOT_IO_FORMAT                2
+#define ROOT_IO_FORMAT                 2
 
 /* Macros generated for backwards compatibility  */
 #ifndef rtmGetStopRequested
-# define rtmGetStopRequested(rtm)      ((void*) 0)
+#define rtmGetStopRequested(rtm)       ((void*) 0)
 #endif
-
-#define MODEL_CLASSNAME                ControlePosicaoModelClass
-#define MODEL_STEPNAME                 step
 #endif                                 /* RTW_HEADER_rtmodel_h_ */
